@@ -2,11 +2,11 @@
 
 Especificação v1.0 · 30/11/2026 · planejamento visual aprovado, Hero bilíngue implementado (5/20).
 
-Stage 00 organizou este workspace de preparação. Contém a documentação de referência, os assets recuperados e derivados web, e o primeiro prompt de implementação. O site tem repositório Git local próprio. Não sobrescreva arquivos existentes sem revisar.
+Stage 00 organizou este workspace de preparação. Contém a documentação de referência e os assets recuperados e derivados web. O site tem repositório Git local próprio. Não sobrescreva arquivos existentes sem revisar.
 
 ## Como começar
 1. Abra a raiz do repositório `devsee-website`. Preserve o app e o motion em seus próprios repositórios.
-2. O Starter Pack já foi integrado à raiz com `AGENTS.md`, `docs/`, `public/`, `assets-review/` e `prompts/`.
+2. O Starter Pack já foi integrado à raiz com `docs/`, `public/` e `assets-review/`.
 3. Confira `docs/ASSET_INVENTORY.md`. Os arquivos em `assets-review/` são candidatos; não publicar até aprovação. Os masters de vídeo devem ficar guardados fora do site.
 4. As etapas 01 a 05 foram concluídas tecnicamente. Consulte os relatórios da fundação, do design system e da biblioteca bilíngue em `docs/`.
 5. Avance apenas com autorização explícita e atualize `docs/DEVELOPMENT_PROGRESS.md`.
@@ -14,7 +14,6 @@ Stage 00 organizou este workspace de preparação. Contém a documentação de r
 Hospedagem deliberadamente indefinida. Não criar projeto remoto, configurar adapter de produção, enviar e-mail real ou publicar nada nesta etapa. As páginas jurídicas finais dependem da infraestrutura real e revisão.
 
 ## Mapa de leitura
-- `AGENTS.md`: regras obrigatórias para agentes.
 - `docs/PROJECT_OVERVIEW.md`: visão, escopo e decisões.
 - `docs/ARCHITECTURE.md`: estrutura e contrato de arquitetura.
 - `docs/DESIGN_SYSTEM.md`: tokens e componentes.

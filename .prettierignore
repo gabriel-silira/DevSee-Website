@@ -4,10 +4,8 @@ dist
 coverage
 package-lock.json
 docs
-prompts
 public
 assets-originals
 assets-review
 src/assets
-AGENTS.md
 README.md

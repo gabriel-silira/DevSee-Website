@@ -61,4 +61,4 @@ Em 16 carregamentos do preview estático no Edge local, com viewports emulados e
 
 Componentes novos em `src/components/home/` e `src/components/global/SmartphoneMockup.astro`. Alterações nas duas rotas, nos dicionários, na disponibilidade de navegação, em TextLink, no fallback de GradientText e nos testes de i18n. Os únicos consumidores de FoundationPage e FoundationCheck eram a página temporária e suas duas rotas. Ambos os componentes, os estilos locais, a tradução temporária e a hidratação do contador foram removidos. A integração React permanece configurada.
 
-O briefing está em [prompts/05-immersive-hero.md](../prompts/05-immersive-hero.md). A próxima etapa, Responsive Brand Film, aguarda autorização explícita.
+A próxima etapa, Responsive Brand Film, aguarda autorização explícita.

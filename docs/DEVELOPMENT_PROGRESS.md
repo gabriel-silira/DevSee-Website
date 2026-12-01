@@ -8,7 +8,7 @@ Completed on 2026-11-30. Validated the Starter ZIP against its nine original SHA
 
 ## Implementation roadmap
 
-Complete stages in order, one Codex prompt per stage. After each stage record date, files, commands/results, screenshots if relevant, blockers and next step. Do not mark completed without verification.
+Complete stages in order. After each stage record date, files, commands/results, screenshots if relevant, blockers and next step. Do not mark completed without verification.
 
 | Stage | Phase | Task | Acceptance | State |
 |---|---|---|---|---|

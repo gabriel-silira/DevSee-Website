@@ -8,10 +8,8 @@ EN `/`, `/features`, `/roadmap`, `/devlogs`, `/devlogs/:slug`, `/changelog`, `/a
 
 ## Estrutura de referência
 ```
-AGENTS.md
 README.md
 docs/
-prompts/
 public/{brand,videos,posters,icons,og,fonts}/
 src/
   assets/{brand,screenshots/v0.1,images,illustrations}/

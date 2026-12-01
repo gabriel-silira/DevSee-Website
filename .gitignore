@@ -18,3 +18,8 @@ Thumbs.db
 playwright-report/
 test-results/
 .tmp/
+
+# Instruções locais de assistentes
+AGENTS.md
+/prompts/
+/.codex/
