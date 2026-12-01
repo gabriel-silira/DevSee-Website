@@ -1,0 +1,28 @@
+@import "tailwindcss" source(none);
+@import "./tokens.css";
+@import "./typography.css";
+@import "./motion.css";
+@import "./utilities.css";
+@source "../pages";
+@source "../components";
+@source "../layouts";
+@source "../dev";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-page);
+    color: var(--color-foreground);
+  }
+  body {
+    min-height: 100svh;
+  }
+  :where(:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-on-accent);
+  }
+}

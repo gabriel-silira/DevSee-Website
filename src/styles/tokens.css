@@ -1,0 +1,239 @@
+/* Tailwind's static theme emits the same custom properties for plain CSS and islands. */
+@theme static {
+  --color-midnight-navy: #0d1020;
+  --color-deep-slate: #1b2035;
+  --color-neon-purple: #a277ff;
+  --color-electric-blue: #568dff;
+  --color-luminous-mint: #58dfb2;
+  --color-soft-white: #f5f6ff;
+  --color-secondary-text: #a8aec6;
+  --color-page: var(--color-midnight-navy);
+  --color-surface: var(--color-deep-slate);
+  --color-foreground: var(--color-soft-white);
+  --color-secondary: var(--color-secondary-text);
+  --color-muted: var(--color-secondary-text);
+  --color-accent: var(--color-neon-purple);
+  --color-accent-secondary: var(--color-electric-blue);
+  --color-highlight: var(--color-luminous-mint);
+  --color-focus: var(--color-luminous-mint);
+  --color-border-interactive: var(--color-secondary-text);
+  --color-border-highlight: var(--color-neon-purple);
+  --color-success: var(--color-luminous-mint);
+  --color-info: var(--color-electric-blue);
+  --color-disabled: var(--color-secondary-text);
+  --color-selected: var(--color-neon-purple);
+  --color-on-accent: var(--color-midnight-navy);
+  --color-elevated: color-mix(
+    in srgb,
+    var(--color-surface) 97%,
+    var(--color-foreground)
+  );
+  --color-border: color-mix(
+    in srgb,
+    var(--color-secondary) 28%,
+    var(--color-surface)
+  );
+  --color-border-elevated: color-mix(
+    in srgb,
+    var(--color-secondary) 46%,
+    var(--color-surface)
+  );
+  --color-hover: color-mix(
+    in srgb,
+    var(--color-accent) 84%,
+    var(--color-foreground)
+  );
+  --color-active: color-mix(
+    in srgb,
+    var(--color-accent) 88%,
+    var(--color-page)
+  );
+  --color-warning: #f4c879;
+  --color-error: #ff9ea9;
+  --color-overlay: color-mix(in srgb, var(--color-page) 80%, transparent);
+  --color-glass: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  --color-glass-border: var(--color-border-elevated);
+
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --text-display: clamp(3rem, 1.75rem + 5vw, 5.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.055em;
+
+  --text-h1: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.045em;
+
+  --text-h2: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.04em;
+
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.025em;
+
+  --text-h4: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+  --text-h4--letter-spacing: -0.02em;
+
+  --text-body-lg: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: normal;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: normal;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: normal;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+  --text-caption--letter-spacing: 0.01em;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.5;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.09em;
+
+  --text-technical: 0.8125rem;
+  --text-technical--line-height: 1.55;
+  --text-technical--font-weight: 500;
+  --text-technical--letter-spacing: 0.015em;
+
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.6;
+  --text-code--font-weight: 400;
+  --text-code--letter-spacing: normal;
+
+  --text-editorial: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  --text-editorial--line-height: 1.75;
+  --text-editorial--font-weight: 400;
+  --text-editorial--letter-spacing: normal;
+
+  --spacing: 0.25rem;
+  --container-standard: 80rem;
+  --container-wide: 90rem;
+  --container-reading: 47.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 2px 5px rgb(0 0 0 / 16%);
+  --shadow-standard: 0 6px 18px rgb(0 0 0 / 22%);
+  --shadow-floating: 0 12px 36px rgb(0 0 0 / 32%);
+  --shadow-overlay: 0 20px 64px rgb(0 0 0 / 46%);
+  --shadow-glow-purple: 0 0 20px
+    color-mix(in srgb, var(--color-accent) 16%, transparent);
+  --shadow-glow-blue: 0 0 20px
+    color-mix(in srgb, var(--color-accent-secondary) 16%, transparent);
+  --shadow-glow-mint: 0 0 20px
+    color-mix(in srgb, var(--color-highlight) 16%, transparent);
+  --blur-glass-sm: 6px;
+  --blur-glass-lg: 14px;
+
+  --background-image-brand-primary: linear-gradient(
+    105deg,
+    var(--color-accent),
+    var(--color-accent-secondary)
+  );
+  --background-image-brand-secondary: linear-gradient(
+    105deg,
+    var(--color-accent-secondary),
+    var(--color-highlight)
+  );
+  --background-image-brand-full: linear-gradient(
+    105deg,
+    var(--color-accent),
+    var(--color-accent-secondary),
+    var(--color-highlight)
+  );
+  --background-image-ambient:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--color-accent-secondary) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      color-mix(in srgb, var(--color-accent) 10%, transparent),
+      transparent 66%
+    );
+}
+
+:root {
+  --space-1: calc(var(--spacing) * 1);
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-8: calc(var(--spacing) * 8);
+  --space-10: calc(var(--spacing) * 10);
+  --space-12: calc(var(--spacing) * 12);
+  --space-14: calc(var(--spacing) * 14);
+  --space-16: calc(var(--spacing) * 16);
+  --space-20: calc(var(--spacing) * 20);
+  --space-24: calc(var(--spacing) * 24);
+  --space-32: calc(var(--spacing) * 32);
+  --space-40: calc(var(--spacing) * 40);
+  --space-inline: var(--space-2);
+  --space-component: var(--space-3);
+  --space-card: var(--space-5);
+  --space-grid: var(--space-4);
+  --space-layout: var(--space-8);
+  --space-section: clamp(var(--space-14), 8vw, var(--space-20));
+  --page-gutter: var(--space-5);
+  --space-paragraph: 1em;
+  --measure-copy: 65ch;
+  --grid-columns: 12;
+  --target-size: 2.75rem;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: var(--space-1);
+  --layer-decoration: 0;
+  --layer-content: 1;
+  --layer-elevated: 2;
+  --layer-sticky: 10;
+  --layer-navigation: 20;
+  --layer-dropdown: 30;
+  --layer-overlay: 40;
+  --layer-dialog: 50;
+  --layer-notification: 60;
+}
+@media (width >= theme(--breakpoint-md)) {
+  :root {
+    --page-gutter: var(--space-8);
+    --space-grid: var(--space-6);
+    --space-card: var(--space-6);
+  }
+}
+@media (width >= theme(--breakpoint-lg)) {
+  :root {
+    --page-gutter: var(--space-12);
+    --space-layout: var(--space-16);
+    --space-section: clamp(var(--space-24), 9vw, var(--space-40));
+  }
+}
+@theme inline {
+  --spacing-inline: var(--space-inline);
+  --spacing-component: var(--space-component);
+  --spacing-card: var(--space-card);
+  --spacing-grid: var(--space-grid);
+  --spacing-section: var(--space-section);
+  --spacing-layout: var(--space-layout);
+  --spacing-gutter: var(--page-gutter);
+  --spacing-target: var(--target-size);
+}

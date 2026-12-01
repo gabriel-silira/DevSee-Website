@@ -1,0 +1,16 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Hero from "./hero/Hero.astro";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<WebsiteLayout
+  title={t(locale, "metadata", "title")}
+  description={t(locale, "hero", "description")}
+  page={{ route: "home" }}
+  anchors={["page-title"]}
+>
+  <Hero {locale} />
+</WebsiteLayout>

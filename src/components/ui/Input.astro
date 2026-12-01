@@ -1,0 +1,31 @@
+---
+import FieldFrame from "./FieldFrame.astro";
+import { fieldAttributes, controlClasses } from "./field-attributes";
+import type { InputProps as Props } from "./field-types";
+const {
+  id,
+  label,
+  hint,
+  error,
+  optionalLabel,
+  required,
+  type = "text",
+  class: classes,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
+  ...attrs
+} = Astro.props;
+const field = fieldAttributes(id, hint, error, describedBy);
+const invalid = error ? true : ariaInvalid;
+---
+
+<FieldFrame id={field.id} {label} {hint} {error} {required} {optionalLabel}>
+  <input
+    {...attrs}
+    {...field}
+    {type}
+    {required}
+    aria-invalid={invalid}
+    class:list={[controlClasses, classes]}
+  />
+</FieldFrame>

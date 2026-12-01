@@ -1,0 +1,37 @@
+{
+  "name": "devsee-website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:i18n": "node --test tests/i18n.test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@lucide/astro": "1.84.0",
+    "astro": "7.4.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "8.74.0"
+  }
+}

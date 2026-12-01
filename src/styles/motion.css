@@ -1,0 +1,40 @@
+:root {
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-hover: 240ms;
+  --motion-slow: 320ms;
+  --motion-entrance: 500ms;
+  --motion-stagger: 60ms;
+}
+@theme static {
+  --default-transition-duration: var(--motion-standard);
+  --default-transition-timing-function: var(--ease-standard);
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+@utility duration-fast {
+  transition-duration: var(--motion-fast);
+}
+@utility duration-standard {
+  transition-duration: var(--motion-standard);
+}
+@utility duration-hover {
+  transition-duration: var(--motion-hover);
+}
+@utility duration-slow {
+  transition-duration: var(--motion-slow);
+}
+@utility duration-entrance {
+  transition-duration: var(--motion-entrance);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-hover: 0ms;
+    --motion-slow: 0ms;
+    --motion-entrance: 0ms;
+    --motion-stagger: 0ms;
+  }
+}

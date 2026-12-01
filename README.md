@@ -1,0 +1,51 @@
+# DevSee Website — Development Starter
+
+Especificação v1.0 · 30/11/2026 · planejamento visual aprovado, Hero bilíngue implementado (5/20).
+
+Stage 00 organizou este workspace de preparação. Contém a documentação de referência, os assets recuperados e derivados web, e o primeiro prompt de implementação. O site tem repositório Git local próprio. Não sobrescreva arquivos existentes sem revisar.
+
+## Como começar
+1. Abra a raiz do repositório `devsee-website`. Preserve o app e o motion em seus próprios repositórios.
+2. O Starter Pack já foi integrado à raiz com `AGENTS.md`, `docs/`, `public/`, `assets-review/` e `prompts/`.
+3. Confira `docs/ASSET_INVENTORY.md`. Os arquivos em `assets-review/` são candidatos; não publicar até aprovação. Os masters de vídeo devem ficar guardados fora do site.
+4. As etapas 01 a 05 foram concluídas tecnicamente. Consulte os relatórios da fundação, do design system e da biblioteca bilíngue em `docs/`.
+5. Avance apenas com autorização explícita e atualize `docs/DEVELOPMENT_PROGRESS.md`.
+
+Hospedagem deliberadamente indefinida. Não criar projeto remoto, configurar adapter de produção, enviar e-mail real ou publicar nada nesta etapa. As páginas jurídicas finais dependem da infraestrutura real e revisão.
+
+## Mapa de leitura
+- `AGENTS.md`: regras obrigatórias para agentes.
+- `docs/PROJECT_OVERVIEW.md`: visão, escopo e decisões.
+- `docs/ARCHITECTURE.md`: estrutura e contrato de arquitetura.
+- `docs/DESIGN_SYSTEM.md`: tokens e componentes.
+- `docs/MOTION_SYSTEM.md`: especificação de movimento.
+- `docs/PAGE_SPECIFICATIONS.md`: 11 seções da Home e 9 templates internos.
+- `docs/ASSET_INVENTORY.md` e `docs/asset-manifest.csv`: arquivos reais e pendências.
+- `docs/CONTENT_GUIDELINES.md`: DevLogs, changelog e documentos legais.
+- `docs/SEO_STRATEGY.md`: SEO, acessibilidade e desempenho.
+- `docs/WAITLIST_SPEC.md`: backend e privacidade.
+- `docs/DEVELOPMENT_PROGRESS.md`: 20 etapas com critérios de aceite.
+- `docs/DECISIONS.md`: decisões aprovadas e decisões abertas.
+
+## Desenvolvimento local
+
+Na raiz de devsee-website, use Node 24.19.0 e npm 12.2.3, versões verificadas nesta etapa.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra o endereço local indicado pelo Astro. A Home abre com o Hero e a captura real do feed do protótipo.
+
+Use `npm run check` para TypeScript e Astro, `npm run lint` para ESLint e `npm run format:check` para conferir formatação. `npm run format` aplica o Prettier. Gere a versão estática com `npm run build` e confira com `npm run preview`. As versões instaladas e os resultados estão no [relatório da Etapa 01](docs/STAGE_01_REPORT.md).
+
+## Referências locais e idiomas
+
+Execute `npm run dev -- --host 127.0.0.1 --port 4341`. As páginas iniciais estão em [inglês](http://127.0.0.1:4341/) e [português brasileiro](http://127.0.0.1:4341/pt-br/). As referências de [componentes](http://127.0.0.1:4341/pt-br/components) e do [Design System](http://127.0.0.1:4341/design-system) ficam disponíveis em desenvolvimento. O build gera as duas Homes estáticas.
+
+Execute `npm run test:i18n` para verificar dicionários, disponibilidade de rotas, relações editoriais e SEO condicional. [Biblioteca de componentes](docs/COMPONENT_LIBRARY.md) · [Guia de i18n](docs/I18N_GUIDE.md) · [Relatório e capturas da etapa 03](docs/STAGE_03_REPORT.md)
+
+As duas Homes usam Header, menu móvel e Footer. Consulte a [prévia de layouts em português](http://127.0.0.1:4341/pt-br/layouts), a [versão inglesa](http://127.0.0.1:4341/layouts) e o [relatório com as sete capturas](docs/STAGE_04_REPORT.md).
+
+O progresso de implementação é 5/20. O Header usa as variantes transparentes já existentes. O Footer combina a marca transparente com o slogan em texto. Consulte a [revisão visual da etapa 04.1](docs/STAGE_04_1_REPORT.md). O Hero aguarda aprovação visual. A etapa 06 aguarda autorização. [Relatório, capturas e gravação da etapa 05](docs/STAGE_05_REPORT.md).

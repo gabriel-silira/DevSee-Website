@@ -1,0 +1,23 @@
+---
+import Badge from "../ui/Badge.astro";
+import { product } from "@/data/product";
+import { localeFromPath, type Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import type { Dictionary } from "@/i18n/en";
+interface Props {
+  status?: keyof Dictionary["status"];
+  locale?: Locale;
+}
+const { status = product.status, locale = localeFromPath(Astro.url.pathname) } =
+  Astro.props;
+const tones = {
+  prototype: "info",
+  completed: "success",
+  next: "brand",
+  development: "brand",
+  planned: "neutral",
+  implemented: "success",
+} as const;
+---
+
+<Badge tone={tones[status]}>{t(locale, "status", status)}</Badge>

@@ -1,0 +1,32 @@
+# Motion system
+
+CSS/SVG primeiro; Motion em islands quando necessário. Durações propostas: micro 120–180ms, hover 180–250ms, transições 250–400ms, reveal 400–700ms, cinematic 1–3s. Ease-out na entrada; transform/opacity preferidos. Sem flash intenso, scroll trap, autoplay de áudio ou bloqueio de navegação. `prefers-reduced-motion` sempre com conteúdo estático completo. Pausar offscreen; preservar layout, foco e legibilidade.
+
+| Área | Comportamento |
+|---|---|
+| Header | Glass discreto; sticky, menu mobile acessível |
+| Home Hero | Smartphone real Home Feed, profundidade e cards flutuantes discretos; mobile simplificado |
+| Brand Film | Modal e seção com player compartilhado, poster real; landscape desktop, portrait mobile conforme aspect ratio; carregar fonte só sob demanda; controles, play/pause/volume, sem autoplay áudio |
+| Core Features | Microanimações ao entrar no viewport; Projects e DevLogs em destaque |
+| App Showcase | Sticky phone + troca natural por scroll, sem bloquear rolagem; tabs no mobile; reduced motion estático |
+| Waitlist | Ambient glow e linhas discretas; sem bloquear formulário |
+| Roadmap | The Path Forward (abaixo) |
+| 404 | Searching for Signal (abaixo) |
+| About | Formação suave do símbolo somente se asset permitir, reveals discretos; não repetir Roadmap |
+| DevLogs, artigos, Changelog, legal | Movimento mínimo; leitura prioritária |
+
+## The Path Forward (aprovada)
+Hero Roadmap. Linha luminosa parte da v0.1 e percorre todos os pontos v0.2…v0.9, termina v1.0. Gradiente mint/purple/blue. 0–0.3s revelar hero; 0.3–0.6s v0.1; 0.6–1s v0.2; 1–2.4s demais pontos; 2.4–2.7s v1.0; 2.7–3s estabilizar. SVG path drawing + pulso discreto. Desktop horizontal; mobile vertical simplificado; replay manual, sem loop. Status finais reais: v0.1 completed, v0.2 up next, demais planned e v1.0 target; iluminar não significa concluir. Sem bloqueio.
+
+## Searching for Signal (aprovada)
+404 com olho oficial substituindo zero em 4–olho–4. 0–0.3s símbolo, 0.3–1.3s scan luminosa, 1.3–1.7s revelar dígitos, 1.7–2.2s texto; estabilizar. CTA e identificação 404 disponíveis imediatamente (revelação decorativa não deve ocultar mensagem acessível). Sem loop, áudio ou glitch intenso; reduced motion estático; não alterar símbolo oficial.
+
+## Tokens de fundação implementados
+
+`src/styles/motion.css` define `--motion-fast` (120 ms), `--motion-standard` (180 ms), `--motion-hover` (240 ms), `--motion-slow` (320 ms), `--motion-entrance` (500 ms) e `--motion-stagger` (60 ms). Os primeiros cinco têm classes `duration-*` correspondentes. `--ease-standard`, `--ease-entrance` e `--ease-exit` são acessíveis também por `ease-*`. A duração e curva padrão das transições Tailwind consultam os tokens. Por exemplo, `transition-transform duration-slow ease-entrance` anima uma mudança de posição.
+
+As durações de interação, entrada e stagger passam a 0 ms em movimento reduzido. A amostra de seleção passa diretamente ao estado final, com o estado nativo do controle presente. Sequências futuras que usem keyframes, temporizadores ou rolagem têm de tratar a preferência no próprio mecanismo. A implementação da etapa 02 cobre apenas as primitivas e uma amostra local.
+
+## Entrada do Hero da Home
+
+O ambiente aparece no instante inicial. A chamada de status, o H1, a descrição, as ações e o smartphone começam aos 60, 120, 180, 240 e 300 ms. Cada entrada dura 500 ms com `--ease-entrance`. O ambiente usa opacidade. Os demais elementos combinam opacidade e deslocamento de 12 px até a posição final. A composição se estabiliza em 800 ms. A animação CSS ocorre ao carregar a página e a rolagem comum preserva a posição final. Com `prefers-reduced-motion: reduce`, a composição já aparece completa. Nenhum script ou temporizador controla a visibilidade.

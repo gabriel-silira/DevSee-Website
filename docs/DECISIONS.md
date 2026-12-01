@@ -1,0 +1,55 @@
+# Decision register
+
+## Aprovado pelo usuário
+- Astro + React + TypeScript; repositórios independentes; hospedagem a definir posteriormente.
+- Home: Immersive Experience; About B; Core Features Bento; Showcase C; Building in Public B; Roadmap Preview A; Meet the Creators C; Waitlist C com headline E; Footer B. Header floating glass e Brand Film responsivo fazem parte do plano consolidado.
+- Features C / A; Roadmap C / A + The Path Forward; DevLogs B / A; DevLog Article C; Changelog B / A exclusivamente App (sem seletor App/Website); About C / A; Legal B; 404 C / A + Searching for Signal como parte da proposta aprovada.
+- Identidade aprovada e slogan preservados. EN e PT-BR. App v0.1 é UI prototype, não public release.
+
+- Meet the Creators e Behind DevSee usam símbolo neutro para o fundador, @oliveiraslr e identidade oficial WebNest. Retrato pessoal excluído.
+- Stage 00 adota public/brand para originais, src/assets para derivados importáveis e assets-review para candidatos.
+
+## Propostas técnicas de referência
+Tailwind + CSS, Motion + SVG, MDX, content collections, Lucide, Zod, Shiki, npm, Vitest, Playwright, axe-core. Supabase privado para Waitlist. URLs PT-BR prefixadas; idioma EN na raiz. Metas de qualidade e etapas conforme documentação. Nomes de arquivos, tokens de espaçamento, duração de microinterações e detalhes de implementação podem ser refinados sem mudar o conceito aprovado; registrar ajustes.
+
+## A decidir antes de lançamento
+- Hosting, domínio e adapter de produção, custos e limites de distribuição de mídia, redirects/status HTTP.
+- Projeto Supabase (separação de dados/ambientes), provider de e-mail (Resend candidato), anti-spam (Turnstile candidato), rate limit persistente.
+- Identidade formal do controlador, e-mail de privacidade e remetente, políticas de retenção e menores, transferência internacional, bases legais e revisão jurídica, textos legais EN/PT-BR.
+- Assets pendentes: variantes transparentes revisadas, favicon e ícones web, fontes e licenças, capas e OG. Conferir vídeo, áudio e licenças. Não usar candidatos em produção até aprovação.
+- Confirmar nome técnico da versão no Git (v0.1 ou v0.1.0), mudanças efetivamente entregues, datas e autores de artigos, status dos próximos marcos.
+- Analytics (nenhum rastreamento não essencial por padrão), canais sociais adicionais, textos finais, testes e data real de lançamento.
+
+Não existe autorização para publicar, alterar repositórios remotos ou definir unilateralmente essas pendências.
+
+## Decisões da Etapa 01
+
+O pedido aprovado desta etapa antecipou a integração básica do Tailwind 4 pelo Vite. Os tokens e o design system continuam na Etapa 02. O repositório local do site usa main e permanece independente do app. A página temporária e o contador React serão substituídos quando começar a Home. O lockfile fixa a resolução das dependências, com TypeScript 6.0 compatível com as ferramentas instaladas.
+
+## Decisões de implementação da Etapa 02
+
+Mantivemos as sete cores oficiais e os papéis das três famílias. Entre os valores de partida do prompt e os já registrados no Design System, prevaleceram o container padrão de 1280 px, a grade de 12 colunas, os raios de 8/12/24 px e a leitura editorial a 17–18 px com entrelinha 1,75. O limite de leitura adotado é 760 px, dentro da faixa documentada.
+
+Os novos defaults técnicos incluem gutters de 20/32/48 px, raio adicional de 32 px e cápsula, tokens funcionais de aviso e erro, mistura elevada de 97% Deep Slate, primitivas de elevação e níveis de empilhamento. Escolhemos cinco durações dentro das faixas do Motion System e stagger de 60 ms. As três fontes usam o subconjunto latino variável WOFF2 com licença OFL. A prévia é injetada por comando Astro e mantém as amostras fora da árvore de rotas públicas. [Especificação e exemplos](DESIGN_SYSTEM.md)
+
+## Decisões de implementação da etapa 03
+
+Preservamos as duas línguas aprovadas, a URL como seleção explícita, o design system da etapa 02 e o estado real do produto. São defaults desta implementação o catálogo privado em dois idiomas, os SVGs via imports por ícone de `@lucide/astro`, a política de caminhos com a barra nas raízes e o fallback informado para a Home do idioma solicitado. As âncoras estáticas permitem trocar o idioma sem JavaScript. O aprimoramento de URL conserva parâmetros permitidos e fragmentos compartilhados nas páginas equivalentes.
+
+Os componentes de formulário geram IDs por instância e aceitam IDs explícitos. Os testes de i18n usam o runner do Node já instalado. As datas usam UTC por padrão para builds reproduzíveis. O logo compacto transparente segue pendente de aprovação para o Header. [Resultados e limites de validação](STAGE_03_REPORT.md)
+
+## Decisões da etapa 04
+
+O conceito Floating Glass e a organização do rodapé vieram das especificações aprovadas. Os defaults técnicos desta etapa são o disclosure nativo não modal, a consulta de largura no container da barra (70rem), o painel com rolagem própria em alturas reduzidas e a mudança de sombra observada por IntersectionObserver. Em viewports de até 14rem de altura a barra permanece no fluxo, dando espaço ao conteúdo. O ano do copyright corresponde ao ano UTC do build.
+
+Para preservar a hierarquia planejada, os destinos indisponíveis aparecem com semântica desabilitada e sem URL. A Waitlist aguarda a existência da seção na Home localizada. Os perfis externos e a atribuição usam os endereços expressamente confirmados na etapa. O ícone oficial do app é o fallback temporário do Header. A aprovação visual do logo transparente cabe ao responsável pelo projeto. [Relatório e capturas](STAGE_04_REPORT.md)
+
+## Decisão da etapa 04.1
+
+O responsável autorizou o uso das variantes transparentes existentes. O Header usa o horizontal compacto no desktop e o olho isolado na apresentação móvel. O Footer usa o horizontal transparente com o slogan em texto até existir um horizontal transparente com slogan incorporado. A aprovação visual da composição segue pendente. [Relatório](STAGE_04_1_REPORT.md)
+
+## Decisões da etapa 05
+
+O Hero ocupa duas colunas a partir de 48rem. No celular, texto e ações precedem o smartphone. A legenda de status flutua abaixo da moldura para manter a navegação do aplicativo visível. Os dois contornos e a luz ao redor do aparelho são decorativos e usam CSS.
+
+O filme ganha um destino localizado quando o player acessível existir na etapa 06. A seção deverá funcionar como destino estático e a ação poderá abrir o player compartilhado. A lista de espera usa o registro da seção da etapa 10. O CTA de roadmap aponta para a página completa prevista na etapa 12, conforme a especificação aprovada. A prévia da etapa 09 terá seu próprio lugar na Home. Até a publicação dos destinos, os três controles informam indisponibilidade. [Relatório da etapa](STAGE_05_REPORT.md)

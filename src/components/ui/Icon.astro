@@ -1,0 +1,49 @@
+---
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Check from "@lucide/astro/icons/check";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import ExternalLink from "@lucide/astro/icons/external-link";
+import Globe from "@lucide/astro/icons/globe";
+import Info from "@lucide/astro/icons/info";
+import LoaderCircle from "@lucide/astro/icons/loader-circle";
+import Play from "@lucide/astro/icons/play";
+import X from "@lucide/astro/icons/x";
+
+const icons = {
+  "arrow-left": ArrowLeft,
+  "arrow-right": ArrowRight,
+  "arrow-up-right": ArrowUpRight,
+  check: Check,
+  "chevron-down": ChevronDown,
+  "external-link": ExternalLink,
+  globe: Globe,
+  info: Info,
+  "loader-circle": LoaderCircle,
+  play: Play,
+  x: X,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: "sm" | "md" | "lg";
+  label?: string;
+  class?: string;
+}
+
+const { name, size = "md", label, class: className } = Astro.props;
+const glyphSizes = { sm: "size-4", md: "size-5", lg: "size-6" };
+const Glyph = icons[name];
+---
+
+<Glyph
+  class={["shrink-0", glyphSizes[size], className].filter(Boolean).join(" ")}
+  stroke-width={2}
+  focusable="false"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+/>

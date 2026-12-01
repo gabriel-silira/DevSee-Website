@@ -1,0 +1,17 @@
+@utility layout-container {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--container-standard));
+  margin-inline: auto;
+}
+@utility layout-wide {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--container-wide));
+  margin-inline: auto;
+}
+@utility layout-reading {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--container-reading));
+  margin-inline: auto;
+}
+@utility layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-grid);
+}

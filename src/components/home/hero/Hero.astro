@@ -1,0 +1,255 @@
+---
+import LockKeyhole from "@lucide/astro/icons/lock-keyhole";
+import Layers from "@lucide/astro/icons/layers";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import SmartphoneMockup from "@/components/global/SmartphoneMockup.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import feed from "@/assets/screenshots/v0.1/home-feed.webp";
+import { navigationItem } from "@/data/navigation";
+import { product } from "@/data/product";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const page = { route: "home" } as const;
+const waitlist = navigationItem("waitlist", locale, page);
+const film = navigationItem("film", locale, page);
+const roadmap = navigationItem("roadmap", locale, page);
+const pending = t(locale, "shell", "unavailable");
+---
+
+<section class="hero" aria-labelledby="page-title">
+  <Container class="hero-layout">
+    <div class="copy">
+      <div class="eyebrow enter">
+        <Eyebrow>
+          {t(locale, "hero", "eyebrow")} · {product.version.toUpperCase()}
+        </Eyebrow>
+      </div>
+      <h1 class="enter font-display text-display" id="page-title">
+        {t(locale, "hero", "lead")}{" "}
+        <GradientText>{t(locale, "hero", "emphasis")}</GradientText>
+      </h1>
+      <p class="description enter text-body-lg text-secondary">
+        {t(locale, "hero", "description")}
+      </p>
+      <div class="actions enter">
+        <Button
+          href={waitlist.href}
+          disabled={!waitlist.href}
+          title={waitlist.href ? undefined : pending}
+          class="join disabled:border-solid disabled:border-accent disabled:bg-accent disabled:text-on-accent"
+        >
+          {!waitlist.href && (
+            <LockKeyhole class="size-4 shrink-0" aria-hidden="true" />
+          )}
+          {waitlist.label}
+        </Button>
+        <Button
+          href={film.href}
+          disabled={!film.href}
+          title={film.href ? undefined : pending}
+          leading="play"
+          variant="outline"
+          class="disabled:border-solid disabled:border-border-elevated disabled:bg-transparent"
+        >
+          {film.label}
+        </Button>
+        <TextLink
+          href={roadmap.href}
+          arrow="right"
+          title={roadmap.href ? undefined : pending}
+        >
+          {t(locale, "actions", "roadmap")}
+        </TextLink>
+      </div>
+    </div>
+    <figure class="showcase enter">
+      <div class="field" aria-hidden="true"></div>
+      <SmartphoneMockup
+        src={feed}
+        alt={t(locale, "hero", "feedAlt")}
+        lighting
+        priority
+      />
+      <figcaption>
+        <Layers class="size-4 shrink-0 text-highlight" aria-hidden="true" />
+        <span>{t(locale, "status", product.status)}</span>
+        <span class="version">{product.version}</span>
+      </figcaption>
+    </figure>
+  </Container>
+</section>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse at 78% 48%,
+        color-mix(in srgb, var(--color-accent) 12%, transparent),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 91% 56%,
+        color-mix(in srgb, var(--color-accent-secondary) 10%, transparent),
+        transparent 40%
+      );
+  }
+  .hero :global(.hero-layout) {
+    display: grid;
+    align-items: center;
+    gap: var(--space-10);
+    padding-block: var(--space-10) var(--space-14);
+  }
+  .copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .eyebrow::before {
+    content: "";
+    width: var(--space-6);
+    height: 2px;
+    flex: none;
+    background: var(--background-image-brand-full);
+  }
+  h1 {
+    max-inline-size: 10ch;
+    margin-block: var(--space-5);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .description {
+    max-width: 43ch;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+  .actions :global([role="link"]) {
+    font-size: var(--text-body-sm);
+  }
+  .showcase {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .field {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(155%, 40rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        closest-side,
+        transparent 64%,
+        color-mix(in srgb, var(--color-accent) 18%, transparent) 64.3%,
+        transparent 64.8%,
+        transparent 88%,
+        color-mix(in srgb, var(--color-accent-secondary) 17%, transparent) 88.3%,
+        transparent 88.8%
+      ),
+      radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--color-accent-secondary) 15%, transparent),
+        transparent 70%
+      );
+  }
+  figcaption {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-wrap: anywhere;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    font: var(--text-technical)/1.5 var(--font-mono);
+    box-shadow: var(--shadow-subtle);
+  }
+  .version {
+    padding-inline-start: var(--space-2);
+    border-inline-start: 1px solid var(--color-border-elevated);
+    color: var(--color-secondary);
+  }
+  @media (min-width: 48rem) {
+    .hero :global(.hero-layout) {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-block: clamp(var(--space-8), 4vw, var(--space-16)) var(--space-16);
+    }
+    .actions {
+      column-gap: var(--space-4);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enter,
+    .hero::before {
+      animation: arrive var(--motion-entrance) var(--ease-entrance) backwards;
+      animation-delay: calc(var(--step, 0) * var(--motion-stagger));
+    }
+    .hero::before {
+      animation-name: illuminate;
+    }
+    .eyebrow {
+      --step: 1;
+    }
+    h1 {
+      --step: 2;
+    }
+    .description {
+      --step: 3;
+    }
+    .actions {
+      --step: 4;
+    }
+    .showcase {
+      --step: 5;
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(var(--space-3));
+      }
+    }
+    @keyframes illuminate {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>

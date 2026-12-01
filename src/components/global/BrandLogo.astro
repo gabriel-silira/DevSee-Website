@@ -1,0 +1,90 @@
+---
+const artwork = {
+  "compact-transparent": {
+    file: "devsee-logo-horizontal-transparente.png",
+    width: 2172,
+    height: 724,
+    alt: "DevSee",
+  },
+  "symbol-transparent": {
+    file: "devsee-simbolo-transparente.png",
+    width: 1254,
+    height: 1254,
+    alt: "DevSee",
+  },
+  "vertical-transparent": {
+    file: "devsee-logo-vertical-slogan-transparente.png",
+    width: 1254,
+    height: 1254,
+    alt: "DevSee — See what devs build.",
+  },
+  "webnest-transparent": {
+    file: "webnest-logo-transparente.png",
+    width: 1254,
+    height: 1254,
+    alt: "WebNest",
+  },
+  horizontal: {
+    file: "devsee-horizontal.png",
+    width: 2172,
+    height: 724,
+    alt: "DevSee — See what devs build.",
+  },
+  vertical: {
+    file: "devsee-vertical.png",
+    width: 1254,
+    height: 1254,
+    alt: "DevSee",
+  },
+  icon: {
+    file: "devsee-app-icon.png",
+    width: 1024,
+    height: 1024,
+    alt: "DevSee",
+  },
+  "webnest-logo": {
+    file: "webnest-logo.png",
+    width: 1254,
+    height: 1254,
+    alt: "WebNest",
+  },
+  "webnest-symbol": {
+    file: "webnest-symbol.png",
+    width: 1774,
+    height: 887,
+    alt: "WebNest",
+  },
+};
+
+export type BrandVariant = keyof typeof artwork;
+
+interface Props {
+  variant?: BrandVariant;
+  width?: number;
+  alt?: string;
+  loading?: "eager" | "lazy";
+
+  class?: string;
+}
+
+const {
+  variant = "horizontal",
+  width,
+  alt,
+  loading,
+
+  class: className,
+} = Astro.props;
+const asset = artwork[variant];
+---
+
+<img
+  src={`/brand/${asset.file}`}
+  width={asset.width}
+  height={asset.height}
+  alt={alt ?? asset.alt}
+  loading={loading}
+  decoding="async"
+  class:list={["block h-auto max-w-full", className]}
+  style={width === undefined ? undefined : { width: `${width}px` }}
+/>

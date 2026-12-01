@@ -1,0 +1,12 @@
+---
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-(--layer-dropdown) focus:rounded-sm focus:bg-page focus:px-4 focus:py-3 focus:text-highlight"
+>
+  {t(locale, "accessibility", "skip")}
+</a>

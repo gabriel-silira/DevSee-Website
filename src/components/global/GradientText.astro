@@ -1,0 +1,34 @@
+---
+interface Props {
+  variant?: "primary" | "secondary" | "full";
+}
+const { variant = "full" } = Astro.props;
+const backgrounds = {
+  primary: "bg-brand-primary",
+  secondary: "bg-brand-secondary",
+  full: "bg-brand-full",
+};
+---
+
+<span class:list={["gradient-text text-accent", backgrounds[variant]]}>
+  <slot />
+</span>
+<style>
+  @supports (background-clip: text) {
+    .gradient-text {
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  @supports not (background-clip: text) {
+    .gradient-text {
+      background-image: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .gradient-text {
+      background: none;
+      color: CanvasText;
+    }
+  }
+</style>

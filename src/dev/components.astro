@@ -1,0 +1,319 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/ui/Button.astro";
+import IconButton from "@/components/ui/IconButton.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Card from "@/components/ui/Card.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Input from "@/components/ui/Input.astro";
+import Textarea from "@/components/ui/Textarea.astro";
+import Checkbox from "@/components/ui/Checkbox.astro";
+import Select from "@/components/ui/Select.astro";
+import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
+import Section from "@/components/global/Section.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import BrandLogo from "@/components/global/BrandLogo.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import Divider from "@/components/global/Divider.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import Container from "@/components/global/Container.astro";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const pt = locale === "pt-br";
+const sections = [
+  ["actions", pt ? "Ações" : "Actions"],
+  ["surfaces", pt ? "Superfícies" : "Surfaces"],
+  ["fields", pt ? "Campos" : "Fields"],
+  ["status", "Status"],
+  ["brand", pt ? "Marca" : "Brand"],
+  ["layout", "Layout"],
+];
+const variants = ["primary", "secondary", "outline", "ghost"] as const;
+const sizes = ["sm", "md", "lg"] as const;
+const tones = [
+  "neutral",
+  "brand",
+  "success",
+  "warning",
+  "error",
+  "info",
+] as const;
+const logos = [
+  "horizontal",
+  "vertical",
+  "icon",
+  "webnest-logo",
+  "webnest-symbol",
+] as const;
+const anchors = ["main-content", ...sections.map(([id]) => id)];
+---
+
+<BaseLayout
+  title={
+    pt ? "Biblioteca de componentes · DevSee" : "Component library · DevSee"
+  }
+>
+  <Container class="wrap-anywhere pb-section">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+      <span class="font-display text-h4">DevSee</span>
+      <LanguageSwitcher page={{ route: "home" }} preview {anchors} />
+    </div>
+    <div class="grid grid-cols-1 gap-4 py-layout">
+      <Eyebrow>
+        {pt ? "Referência interna / Etapa 03" : "Internal reference / Stage 03"}
+      </Eyebrow>
+      <h1 class="font-display text-display">
+        {pt ? "Biblioteca de componentes" : "Component library"}
+      </h1>
+      <p class="max-w-(--measure-copy) text-body-lg text-secondary">
+        {pt
+          ? "Controles, estados e elementos de layout usados nas duas versões do site."
+          : "Controls, states and layout elements shared across both languages."}
+      </p>
+    </div>
+    <nav
+      aria-label={pt ? "Seções da referência" : "Reference sections"}
+      class="flex flex-wrap gap-x-5 border-y border-border py-1"
+    >
+      {sections.map(([id, label]) => (
+        <TextLink href={`#${id}`}>{label}</TextLink>
+      ))}
+    </nav>
+    <section id="actions" aria-labelledby="actions-heading" class="spec">
+      <SectionHeading id="actions-heading" heading={sections[0][1]} />
+      <div class="pair">
+        <Card>
+          <h3>{pt ? "Variantes" : "Variants"}</h3>
+          <div class="row">
+            {variants.map((variant) => (
+              <Button {variant} data-demo={variant}>
+                {variant}
+              </Button>
+            ))}
+          </div>
+        </Card>
+        <Card>
+          <h3>{pt ? "Tamanhos" : "Sizes"}</h3>
+          <div class="row">
+            {sizes.map((size) => (
+              <Button {size} variant="outline" data-demo={size}>
+                {size}
+              </Button>
+            ))}
+          </div>
+        </Card>
+      </div>
+      <div class="row">
+        <Button leading="play" href="#brand">
+          {pt ? "Ver marcas" : "View brands"}
+        </Button>
+        <Button disabled>{pt ? "Indisponível" : "Unavailable"}</Button>
+        <Button loading>{t(locale, "actions", "loading")}</Button>
+        <IconButton
+          variant="outline"
+          icon="check"
+          label={pt ? "Confirmar seleção" : "Confirm selection"}
+          data-demo={pt ? "Confirmado" : "Confirmed"}
+        />
+        <TextLink href="#fields" arrow="right">
+          {pt ? "Ir para campos" : "Explore fields"}
+        </TextLink>
+        <TextLink href="https://lucide.dev" target="_blank" arrow="external">
+          Lucide
+        </TextLink>
+      </div>
+      <Button
+        fullWidth
+        trailing="arrow-right"
+        variant="secondary"
+        href="#layout"
+      >
+        {pt
+          ? "Consultar os exemplos de contêineres e alinhamento dos títulos"
+          : "View container and heading alignment examples"}
+      </Button>
+      <output
+        class="block min-h-target text-body-sm text-secondary"
+        aria-live="polite"
+        data-result
+        data-prefix={pt ? "Seleção" : "Selected"}
+      >
+        {pt
+          ? "Escolha uma variante ou tamanho para testar."
+          : "Select a variant or size to test it."}
+      </output>
+    </section>
+    <section id="surfaces" class="spec">
+      <SectionHeading heading={sections[1][1]} />
+      <div class="tiles">
+        {(["default", "elevated", "glass"] as const).map((surface, i) => (
+          <Card {surface} accent={i === 1} radius={i === 2 ? "lg" : "md"}>
+            <h3>{surface}</h3>
+            <TextLink href="#layout">
+              {pt ? "Ver layout" : "View layout"}
+            </TextLink>
+          </Card>
+        ))}
+      </div>
+    </section>
+    <section id="fields" class="spec">
+      <SectionHeading heading={sections[2][1]} />
+      <div class="pair">
+        <Card class="grid content-start gap-4">
+          <Input
+            label={pt ? "Nome do exemplo" : "Example name"}
+            required
+            hint={pt ? "Use um nome fictício." : "Use a fictional name."}
+            placeholder={pt ? "Exemplo local" : "Local example"}
+            autocomplete="off"
+          />
+          <Input
+            label={pt ? "Código de referência" : "Reference code"}
+            value="?"
+            error={t(locale, "validation", "invalid")}
+            hint={pt ? "Use letras e números." : "Use letters and numbers."}
+          />
+          <Textarea
+            label={pt ? "Observações do exemplo" : "Specimen notes"}
+            optionalLabel
+            placeholder={pt ? "Texto de demonstração" : "Sample text"}
+          />
+        </Card>
+        <Card class="grid content-start gap-4">
+          <Select
+            label={pt ? "Superfície" : "Surface"}
+            required
+            placeholder={pt ? "Escolha uma opção" : "Choose an option"}
+            options={[
+              { value: "default", label: "Default" },
+              { value: "elevated", label: "Elevated" },
+            ]}
+          />
+          <Checkbox
+            label={
+              pt
+                ? "Incluir esta amostra na seleção"
+                : "Include this sample in the selection"
+            }
+            hint={
+              pt
+                ? "Controle local de demonstração."
+                : "Local demonstration control."
+            }
+          />
+          <Input
+            label={pt ? "Campo desativado" : "Disabled field"}
+            disabled
+            value="DevSee"
+          />
+        </Card>
+      </div>
+    </section>
+    <section id="status" class="spec">
+      <SectionHeading heading="Status" />
+      <div class="row">
+        <VersionBadge />
+        <StatusBadge />
+        <Icon name="info" label={pt ? "Informação" : "Information"} />
+      </div>
+      <div class="row">
+        {tones.map((tone) => (
+          <Badge {tone}>{tone}</Badge>
+        ))}
+      </div>
+    </section>
+    <section id="brand" class="spec">
+      <SectionHeading heading={sections[4][1]} />
+      <div class="tiles">
+        {logos.map((variant) => (
+          <Card>
+            <figure class="grid gap-3">
+              <BrandLogo {variant} width={180} loading="lazy" />
+              <figcaption class="font-mono text-technical text-secondary">
+                {variant}
+              </figcaption>
+            </figure>
+          </Card>
+        ))}
+      </div>
+    </section>
+    <section id="layout" class="spec">
+      <SectionHeading heading="Layout" />
+      <Card>
+        <SectionHeading
+          heading={pt ? "Título com ênfase" : "Heading with emphasis"}
+          level={3}
+          eyebrow="SectionHeading"
+          gradient
+          align="center"
+          description={
+            pt
+              ? "Alinhamento central com quebra natural de linha."
+              : "Centered text with natural wrapping."
+          }
+        />
+      </Card>
+      <Divider />
+      <p>
+        <GradientText variant="secondary">
+          {pt ? "Destaque em gradiente" : "Gradient emphasis"}
+        </GradientText>
+      </p>
+    </section>
+  </Container>
+  {(["standard", "wide", "reading"] as const).map((size) => (
+    <Section {size} space="compact" background="surface" aria-label={size}>
+      <p class="border-b border-border-highlight py-2 font-mono text-technical">
+        Container / {size}
+      </p>
+    </Section>
+  ))}
+</BaseLayout>
+<script>
+  const result = document.querySelector<HTMLOutputElement>("[data-result]");
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "[data-demo]",
+  )) {
+    button.addEventListener("click", () => {
+      if (result)
+        result.value = `${result.dataset.prefix}: ${button.dataset.demo}`;
+    });
+  }
+</script>
+<style>
+  @reference "../styles/global.css";
+  .spec {
+    display: grid;
+    gap: var(--space-grid);
+    padding-block-start: var(--space-layout);
+  }
+  .spec h3 {
+    @apply text-h4 font-display;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  h3 + .row {
+    margin-top: var(--space-4);
+  }
+  .pair,
+  .tiles {
+    display: grid;
+    gap: var(--space-grid);
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  @media (width >= theme(--breakpoint-md)) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

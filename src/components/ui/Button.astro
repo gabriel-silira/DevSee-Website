@@ -1,0 +1,94 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+type NativeProps =
+  | (HTMLAttributes<"button"> & { href?: never; target?: never; rel?: never })
+  | (HTMLAttributes<"a"> & { href: string; disabled?: boolean });
+type Props = NativeProps & {
+  variant?: "primary" | "secondary" | "outline" | "ghost";
+  size?: "sm" | "md" | "lg";
+  fullWidth?: boolean;
+  loading?: boolean;
+  leading?: IconName;
+  trailing?: IconName;
+  iconOnly?: boolean;
+};
+const {
+  variant = "primary",
+  size = "md",
+  fullWidth,
+  loading,
+  leading,
+  trailing,
+  iconOnly,
+  disabled,
+  class: extra,
+  ...native
+} = Astro.props;
+const variants = {
+  primary: "bg-accent text-on-accent hover:bg-hover active:bg-active",
+  secondary: "border border-accent text-accent hover:bg-surface",
+  outline: "border border-border-interactive text-foreground hover:bg-elevated",
+  ghost: "text-accent hover:underline",
+};
+const sizes = {
+  sm: "px-3 py-1 text-body-sm",
+  md: "px-4 py-2 text-body",
+  lg: "px-6 py-3 text-body-lg",
+};
+const classes = [
+  "inline-flex min-h-target min-w-target max-w-full items-center justify-center gap-inline rounded-sm text-center font-semibold wrap-anywhere",
+  sizes[size],
+  fullWidth && "w-full",
+  iconOnly && "aspect-square px-1",
+  loading || disabled
+    ? "cursor-not-allowed border border-dashed border-disabled bg-surface text-disabled"
+    : variants[variant],
+  extra,
+];
+const busyLabel = t(localeFromPath(Astro.url.pathname), "actions", "loading");
+const { href, target, rel, ...attrs } = native;
+---
+
+{href && !disabled && !loading ? (
+  <a
+    {...(attrs as HTMLAttributes<"a">)}
+    {href}
+    {target}
+    rel={
+      target === "_blank"
+        ? [rel, "noopener", "noreferrer"].filter(Boolean).join(" ")
+        : rel
+    }
+    class:list={classes}
+  >
+    {leading && <Icon name={leading} />}
+    <slot />
+    {trailing && <Icon name={trailing} />}
+  </a>
+) : (
+  <button
+    type="button"
+    {...(!href
+      ? (attrs as HTMLAttributes<"button">)
+      : { "aria-label": attrs["aria-label"], id: attrs.id })}
+    disabled={disabled || loading}
+    aria-busy={loading || undefined}
+    class:list={classes}
+  >
+    {loading ? (
+      <>
+        <Icon name="loader-circle" />
+        <span>{busyLabel}</span>
+      </>
+    ) : (
+      <>
+        {leading && <Icon name={leading} />}
+        <slot />
+        {trailing && <Icon name={trailing} />}
+      </>
+    )}
+  </button>
+)}

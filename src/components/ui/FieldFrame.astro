@@ -1,0 +1,48 @@
+---
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  required?: boolean | null;
+  optionalLabel?: boolean;
+  checkbox?: boolean;
+}
+const { id, label, hint, error, required, optionalLabel, checkbox } =
+  Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<div class="grid min-w-0 gap-1">
+  <label
+    for={id}
+    class:list={[
+      checkbox && "flex min-h-target items-center gap-inline",
+      "wrap-anywhere",
+    ]}
+  >
+    {checkbox && <slot />}
+    <span>
+      {label}
+      {(required || optionalLabel) && (
+        <small class="text-secondary">
+          {" "}
+          ({t(locale, "common", required ? "required" : "optional")})
+        </small>
+      )}
+    </span>
+  </label>
+  {!checkbox && <slot />}
+  {hint && (
+    <p id={id + "-hint"} class="text-body-sm text-secondary">
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p id={id + "-error"} class="text-body-sm text-error">
+      {error}
+    </p>
+  )}
+</div>

@@ -1,0 +1,38 @@
+---
+import FieldFrame from "./FieldFrame.astro";
+import { fieldAttributes } from "./field-attributes";
+import type { CheckboxProps as Props } from "./field-types";
+const {
+  id,
+  label,
+  hint,
+  error,
+  optionalLabel,
+  required,
+  class: classes,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
+  ...attrs
+} = Astro.props;
+const field = fieldAttributes(id, hint, error, describedBy);
+const invalid = error ? true : ariaInvalid;
+---
+
+<FieldFrame
+  id={field.id}
+  {label}
+  {hint}
+  {error}
+  {required}
+  {optionalLabel}
+  checkbox
+>
+  <input
+    {...attrs}
+    {...field}
+    type="checkbox"
+    {required}
+    aria-invalid={invalid}
+    class:list={["size-5 shrink-0 accent-accent", classes]}
+  />
+</FieldFrame>

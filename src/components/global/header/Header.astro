@@ -1,0 +1,303 @@
+---
+import Menu from "@lucide/astro/icons/menu";
+import X from "@lucide/astro/icons/x";
+import BrandLogo from "../BrandLogo.astro";
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import PrimaryNavigation from "./PrimaryNavigation.astro";
+import WaitlistCta from "./WaitlistCta.astro";
+import { siteIdentity } from "@/data/site";
+import { localeFromPath } from "@/i18n/config";
+import { localizedPath, type PageRef } from "@/i18n/routes";
+import { t } from "@/i18n/utils";
+interface Props {
+  page: PageRef;
+  anchors: readonly string[];
+  queryKeys?: readonly string[];
+  preview?: boolean;
+}
+const { page, anchors, queryKeys, preview = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const home = localizedPath(locale, "home");
+const previewHome = preview ? home + "layouts" : undefined;
+---
+
+<div class="scroll-origin" aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+  <div class="header-measure">
+    <div class="bar">
+      <a
+        class="identity"
+        href={previewHome ?? home}
+        aria-label={siteIdentity.name + " · " + t(locale, "navigation", "home")}
+      >
+        <BrandLogo
+          variant={siteIdentity.headerLogo.mobile}
+          width={52}
+          alt=""
+          class="brand-mobile"
+        />
+        <BrandLogo
+          variant={siteIdentity.headerLogo.desktop}
+          width={160}
+          alt=""
+          class="brand-desktop"
+        />
+      </a>
+      <div class="desktop-nav">
+        <PrimaryNavigation {page} {previewHome} />
+      </div>
+      <div class="languages">
+        <LanguageSwitcher
+          {page}
+          {anchors}
+          {queryKeys}
+          label={t(locale, "shell", "headerLanguage")}
+          preview={preview && "layouts"}
+        />
+      </div>
+      <div class="desktop-cta">
+        <WaitlistCta />
+      </div>
+      <details class="mobile-menu">
+        <summary aria-controls="mobile-navigation">
+          <Menu class="menu-symbol" aria-hidden="true" />
+          <X class="close-symbol" aria-hidden="true" />
+          <span class="sr-only menu-symbol">{t(locale, "shell", "menu")}</span>
+          <span class="sr-only close-symbol">
+            {t(locale, "shell", "closeMenu")}
+          </span>
+        </summary>
+        <div id="mobile-navigation" class="panel">
+          <PrimaryNavigation {page} {previewHome} />
+          <div class="panel-cta">
+            <WaitlistCta />
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  if (header) {
+    const menu = header.querySelector<HTMLDetailsElement>("details")!;
+    const toggle = menu.querySelector("summary")!;
+    const home = header.querySelector<HTMLAnchorElement>(".identity")!;
+    const marker = header.previousElementSibling;
+    if (marker)
+      new IntersectionObserver(([entry]) =>
+        header.toggleAttribute("data-scrolled", !entry.isIntersecting),
+      ).observe(marker);
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty(
+        "--shell-height",
+        header.offsetHeight + "px",
+      );
+      if (menu.open && !menu.getClientRects().length) {
+        if (menu.contains(document.activeElement))
+          home.focus({ preventScroll: true });
+        menu.open = false;
+      }
+    }).observe(header);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        toggle.focus();
+        e.preventDefault();
+      }
+    });
+    header.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]"))
+        menu.open = false;
+    });
+    document.addEventListener("focusin", (e) => {
+      if (!(e.target instanceof HTMLElement) || header.contains(e.target))
+        return;
+      if (menu.open) menu.open = false;
+      const rect = e.target.getBoundingClientRect();
+      if (
+        e.target.closest("main,footer") &&
+        rect.top >= 0 &&
+        rect.top < header.getBoundingClientRect().bottom
+      )
+        e.target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target instanceof Node && !header.contains(e.target))
+        menu.open = false;
+    });
+  }
+</script>
+<style>
+  .scroll-origin {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 1px;
+    block-size: 1px;
+    pointer-events: none;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-navigation);
+    padding-block: calc(var(--space-2) + env(safe-area-inset-top))
+      var(--space-2);
+  }
+  .header-measure {
+    width: min(
+      calc(100% - min(var(--space-4), 4vw) * 2),
+      var(--container-standard)
+    );
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+    transition: box-shadow var(--motion-standard) var(--ease-standard);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .bar {
+      background: var(--color-glass);
+      backdrop-filter: blur(var(--blur-glass-sm));
+    }
+  }
+  [data-scrolled] .bar {
+    box-shadow: var(--shadow-floating);
+  }
+  .identity {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    min-width: var(--target-size);
+    gap: var(--space-2);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .identity :global(.brand-desktop),
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+  .languages {
+    margin-inline-start: auto;
+    max-width: 100%;
+  }
+  .mobile-menu {
+    --nav-flow: column nowrap;
+  }
+  summary {
+    display: grid;
+    place-items: center;
+    list-style: none;
+    cursor: pointer;
+    min-width: var(--target-size);
+    min-height: var(--target-size);
+    border-radius: var(--radius-sm);
+    color: var(--color-foreground);
+    background: var(--color-elevated);
+    border: var(--border-width) solid var(--color-border-interactive);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+  .close-symbol,
+  details[open] .menu-symbol {
+    display: none;
+  }
+  details[open] .close-symbol {
+    display: block;
+  }
+  .panel {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + var(--space-1));
+    padding: var(--space-component);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-floating);
+    max-height: calc(
+      100dvh - var(--shell-height, 6rem) - var(--space-4) -
+        env(safe-area-inset-bottom)
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .panel-cta {
+    margin-top: var(--space-2);
+    border-top: var(--border-width) solid var(--color-border);
+    padding-top: var(--space-3);
+  }
+
+  @container (min-width:70rem) {
+    .identity :global(.brand-desktop) {
+      display: block;
+    }
+    .identity :global(.brand-mobile) {
+      display: none;
+    }
+    .bar {
+      padding: var(--space-2) var(--space-4);
+      gap: var(--space-4);
+      flex-wrap: nowrap;
+    }
+    .desktop-nav,
+    .desktop-cta {
+      display: block;
+    }
+    .desktop-nav {
+      margin-inline: auto;
+    }
+    .languages {
+      margin-inline-start: 0;
+    }
+    .mobile-menu {
+      display: none;
+    }
+  }
+  @container (max-width: 15rem) {
+    .bar {
+      padding: var(--space-1);
+    }
+    .identity {
+      min-width: 0;
+    }
+    summary {
+      min-width: max(44px, var(--space-6));
+    }
+    .languages :global(a),
+    .languages :global([aria-current]) {
+      padding-inline: var(--space-1);
+    }
+  }
+  @media (max-height: 14rem) {
+    .site-header {
+      position: relative;
+    }
+    .panel {
+      position: static;
+      max-height: none;
+    }
+    .bar:has(details[open]) .mobile-menu {
+      flex-basis: 100%;
+    }
+    .mobile-menu[open] summary {
+      margin-inline-start: auto;
+      width: fit-content;
+    }
+  }
+</style>

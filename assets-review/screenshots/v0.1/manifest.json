@@ -1,0 +1,250 @@
+{
+  "assets": [
+    {
+      "asset_id": "home-feed",
+      "screen_name": "Home Feed",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/home-feed.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/home-feed.webp",
+      "original_bytes": 866454,
+      "optimized_bytes": 578184,
+      "original_sha256": "f543c390c50437b0495c5728880f964ee81ebf94a7e89b64006abfd441f6c13e",
+      "optimized_sha256": "b9dcf56483725e50be84f2903ed2389acc7f9bc82e7caf2ff5d149103d89a5b9",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:53:17-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/home",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "Immersive Hero",
+        "App Showcase"
+      ],
+      "notes": "For You feed with Rafa Nunes’s Tiny Rover post."
+    },
+    {
+      "asset_id": "explore",
+      "screen_name": "Explore",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/explore.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/explore.webp",
+      "original_bytes": 1532772,
+      "optimized_bytes": 1027250,
+      "original_sha256": "7da6feb999d52da0030485841ce4c55d5b861460fd49936acf1510dcddc109d1",
+      "optimized_sha256": "b6baaefb010252fcb0d90a8be32cc8639868602aee59efa46c5b801e2fab7e8a",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:53:21-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/explore",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "Core Features",
+        "Features page"
+      ],
+      "notes": "Search Explore and the Tiny Rover and MyGarden trending project cards."
+    },
+    {
+      "asset_id": "code-sharing",
+      "screen_name": "Code Sharing",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/code-sharing.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/code-sharing.webp",
+      "original_bytes": 168902,
+      "optimized_bytes": 57524,
+      "original_sha256": "c0a39cb10c9988ef1def589d2b04d17f10abe7cf211e0137c3c9ac15fa70c7e6",
+      "optimized_sha256": "558c22c8754de2b4bcfeb9ece5e4332f381e28881c400a2cc6f307e6655ddcec",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:53:25-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/posts/offline-list",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "Core Features",
+        "Features page"
+      ],
+      "notes": "Mina Okafor’s existing Tool Shelf post, Dart snippet and comments. The code widget scrolls horizontally on mobile."
+    },
+    {
+      "asset_id": "projects",
+      "screen_name": "Projects",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/projects.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/projects.webp",
+      "original_bytes": 370814,
+      "optimized_bytes": 184892,
+      "original_sha256": "20cfed454b3e18440bf89c610738a8eec23bbb4194beef8953d38b9cafb136a7",
+      "optimized_sha256": "a9e6075d6eba79212456306d08ad4492a3d92ea9aad95f0a2a850da53ba47139",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:53:29-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/projects",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "Features page",
+        "App Showcase"
+      ],
+      "notes": "Discover Projects with the status filter and completed Caderno do Rio project."
+    },
+    {
+      "asset_id": "devlogs",
+      "screen_name": "DevLogs",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/devlogs.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/devlogs.webp",
+      "original_bytes": 889769,
+      "optimized_bytes": 572668,
+      "original_sha256": "0a9ea06711791ec9968c9a9e5177f1d80ccaac42bf73b770b405e9a003bb8828",
+      "optimized_sha256": "cf4b6e0c74a9b1da39ddaae4ae1c1eb9ec4059f1c4fdd5e6e05b4560bed9a8a7",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:54:11-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/projects/soil-signal",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "Development DevLogs",
+        "Features page"
+      ],
+      "notes": "MyGarden’s DevLog Timeline, opened via View DevLogs, with four dated milestones."
+    },
+    {
+      "asset_id": "profile",
+      "screen_name": "Profile",
+      "application_version": "0.1.0+1",
+      "development_stage": "UI Prototype",
+      "language": "en",
+      "theme": "DevSee dark",
+      "width": 1080,
+      "height": 2400,
+      "aspect_ratio": "9:20",
+      "original_path": "../../../assets-originals/screenshots/v0.1/profile.png",
+      "optimized_path": "../../../src/assets/screenshots/v0.1/profile.webp",
+      "original_bytes": 899032,
+      "optimized_bytes": 602578,
+      "original_sha256": "df802e9c5b2b4c9d6bbaeb7981ad59ee4e3c3c2ae331d5d71de9d10b77b1a427",
+      "optimized_sha256": "7815bfe15d2092331bebfeaf9177bcd4ed0a1ff29d504722e39977f9ebbe2672",
+      "capture_environment": {
+        "platform": "Flutter Web (local release build, CanvasKit)",
+        "browser": "Microsoft Edge 158.0.4370.45, headless on Windows",
+        "viewport_css_px": [
+          360,
+          800
+        ],
+        "device_pixel_ratio": 3,
+        "orientation": "portrait",
+        "mobile_emulation": true,
+        "touch": true,
+        "text_scale": "browser default",
+        "locale": "en-US",
+        "theme": "DevSee dark"
+      },
+      "captured_at": "2026-11-30T18:53:33-03:00",
+      "capture_method": "Playwright viewport screenshot from the running local application. Captured at device scale after consecutive PNG frames matched.",
+      "app_route": "/profile",
+      "validation_status": "Passed: visually reviewed, decoded dimensions verified, WebP pixels identical to PNG.",
+      "recommended_website_usage": [
+        "App Showcase",
+        "Features page"
+      ],
+      "notes": "Demo profile of Lia Torres, including statistics, tabs and an existing post."
+    }
+  ]
+}

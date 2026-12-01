@@ -1,0 +1,58 @@
+# Development progress
+
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **5/20**.
+
+## Stage 00 — Workspace & Asset Organization
+
+Completed on 2026-11-30. Validated the Starter ZIP against its nine original SHA-256 entries, verified the 12 screenshot hashes, checked all 36 media files and decoded the three videos and audio streams end to end. At the end of Stage 00, the dedicated website folder was ready for Stage 01 and had no local Git metadata. See the [Stage 00 report](STAGE_00_REPORT.md).
+
+## Implementation roadmap
+
+Complete stages in order, one Codex prompt per stage. After each stage record date, files, commands/results, screenshots if relevant, blockers and next step. Do not mark completed without verification.
+
+| Stage | Phase | Task | Acceptance | State |
+|---|---|---|---|---|
+| 01 | Foundation | Initialize project and documentation | Astro project builds locally; strict TS; lockfile; existing docs/assets preserved; no provider adapter or live API. | Complete |
+| 02 | Foundation | Design system and tokens | Brand tokens, typography/fallbacks, base CSS, responsive primitives and visual checks. | Complete |
+| 03 | Foundation | Global components and i18n | Typed EN/PT dictionaries, locale routing, semantic buttons/cards/status and keyboard behavior. | Complete |
+| 04 | Foundation | Header, Footer and layouts | Shared navigation, locale switch preserving route, version source, footer credits, responsive keyboard menu. | Technically complete · transparent layout pending visual approval |
+| 05 | Home | Immersive Hero | Approved copy, real asset or explicitly labeled dev placeholder, CTA/modal anchors, no overflow. | Technically complete · visual approval pending |
+| 06 | Home | Responsive Brand Film | Poster, one source on demand, controls, correct orientation, modal focus and reduced motion. | Not started |
+| 07 | Home | About and Core Features | Three audiences and 6 bento cards; truthful prototype status and links. | Not started |
+| 08 | Home | App Showcase | Six real screens or dev-only labeled placeholders; scroll without trapping, mobile tabs. | Not started |
+| 09 | Home | Building in Public and Roadmap Preview | Published-only DevLogs and first four milestones from shared data, correct status. | Not started |
+| 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Not started |
+| 11 | Internal | Features | Approved C/A, all feature sections, navigation and milestone status. | Not started |
+| 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Not started |
+| 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Not started |
+| 14 | Internal | Changelog | App only, verified entries, version links, grouped changes and filters. | Not started |
+| 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Not started |
+| 16 | Internal | Legal and Error 404 | Shared template, clearly draft legal content until approval; 404 lost signal, keyboard nav and noindex. | Not started |
+| 17 | Infrastructure | Supabase and Waitlist | Approved provider/environment first; secure server endpoints, private schema, tests for tokens/duplicates/opt-out; no live email without approval. | Not started |
+| 18 | Infrastructure | Content, assets and SEO | Verified assets, translated published articles, approved legal texts, metadata/sitemap/RSS/canonical; real domain when chosen. | Not started |
+| 19 | Infrastructure | Tests and optimization | Build, typecheck, Vitest, Playwright, accessibility/manual checks, Lighthouse, video/device tests; report failures. | Not started |
+| 20 | Infrastructure | Deploy and final validation | Hosting and domain approved, real HTTP 404, secrets configured securely, legal and opt-out validated, production smoke tests; explicit deploy approval. | Not started |
+
+## Stage 01 — Project Foundation
+
+Completed on 2026-11-30. The independent local repository uses main. Type checking, lint, formatting, static build, React hydration and Tailwind verification passed in development and preview. All 36 media checksums matched. See [files, versions, commands and results](STAGE_01_REPORT.md). Stage 02 was the next milestone.
+
+## Stage 02 — Design System & Tokens
+
+Completed on 2026-11-30. Type checking, lint, formatting and the static build passed. Edge verified the development-only preview at five widths, local fonts, contrast, keyboard focus, reduced motion and the foundation counter. The built preview returned 404 for the internal route. All 36 original hashes and six new font/license hashes matched. [Files, screenshots and validation results](STAGE_02_REPORT.md). Stage 03 was the next milestone.
+
+## Stage 03 — Global Components & Internationalization
+
+Completed on 2026-11-30. The build contains the English and Brazilian Portuguese foundations. The library includes 22 public Astro components. Five focused i18n tests, type checking, lint, formatting and the static build passed. Edge verified language switching, React hydration, controls, keyboard focus, contrast and responsive layouts. All 42 manifest hashes matched. [Files, screenshots and verification results](STAGE_03_REPORT.md). Stage 04 was the next milestone.
+
+## Stage 04 — Header, Footer & Layouts
+
+Technically completed on 2026-12-01. Both localized foundations share the floating sticky Header, native mobile disclosure, structured Footer and WebsiteLayout. Seven tests, Astro checks, lint, formatting, the static build and Edge QA passed. All 42 manifest hashes matched. Compact transparent artwork awaits visual approval. [Report, screenshots and remaining integration work](STAGE_04_REPORT.md). Stage 05 awaits user review and approval.
+
+## Stage 04.1 — Transparent brand assets
+
+The Stage 04 layouts now use the existing transparent artwork. The horizontal lockup with embedded tagline is available as opaque artwork. The Footer pairs the transparent lockup with the English tagline in text. Implementation remains **4/20**. Stage 04.1 visual review is pending. [Review and validation](STAGE_04_1_REPORT.md)
+
+## Stage 05 — Immersive Hero
+
+Technically completed on 2026-12-01. Both localized Home pages present the authentic prototype with a responsive smartphone mockup. The foundation counter was removed. Eight tests, Astro checks, lint, formatting, build, 32 Edge viewport checks and 46 file hashes passed. Implementation is **5/20**. Visual and Portuguese editorial review are pending. Stage 06 awaits explicit authorization. [Report and visual evidence](STAGE_05_REPORT.md)

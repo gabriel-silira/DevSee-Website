@@ -1,0 +1,37 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "@/components/global/header/Header.astro";
+import Footer from "@/components/global/footer/Footer.astro";
+import type { PageRef } from "@/i18n/routes";
+interface Props {
+  title: string;
+  description?: string;
+  page: PageRef;
+  anchors?: readonly string[];
+  queryKeys?: readonly string[];
+  preview?: boolean;
+}
+const {
+  title,
+  description,
+  page,
+  anchors = [],
+  queryKeys,
+  preview = false,
+} = Astro.props;
+const sharedAnchors = ["page-top", "main-content", "site-footer", ...anchors];
+---
+
+<BaseLayout {title} {description} page={preview ? undefined : page}>
+  <Header slot="header" {page} anchors={sharedAnchors} {queryKeys} {preview} />
+  <slot />
+  <Footer slot="footer" {page} anchors={sharedAnchors} {queryKeys} {preview} />
+</BaseLayout>
+<style is:global>
+  html:has([data-site-header]) {
+    scroll-padding-block-start: min(
+      45dvh,
+      calc(var(--shell-height, 6rem) + var(--space-2))
+    );
+  }
+</style>

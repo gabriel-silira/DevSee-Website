@@ -1,0 +1,594 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const palette = [
+  ["midnight-navy", "Midnight Navy", "Page background"],
+  ["deep-slate", "Deep Slate", "Surface background"],
+  ["neon-purple", "Neon Purple", "Primary accent"],
+  ["electric-blue", "Electric Blue", "Secondary accent"],
+  ["luminous-mint", "Luminous Mint", "Highlight & success"],
+  ["soft-white", "Soft White", "Primary foreground"],
+  ["secondary-text", "Secondary Text", "Secondary foreground"],
+];
+const gradients = [
+  ["Primary", "bg-brand-primary", "Purple to blue"],
+  ["Secondary", "bg-brand-secondary", "Blue to mint"],
+  ["Full brand", "bg-brand-full", "Purple, blue and mint"],
+  ["Ambient", "bg-ambient", "Radial atmosphere"],
+];
+const type = [
+  ["display", "text-display font-display", "See what devs build.", "en"],
+  ["h1", "text-h1 font-display", "Construir em público", "pt-BR"],
+  ["h2", "text-h2 font-display", "Ideas in progress", "en"],
+  ["h3", "text-h3 font-display", "Criação e código", "pt-BR"],
+  ["h4", "text-h4 font-display", "A shared practice", "en"],
+  ["body-lg", "text-body-lg font-sans", "Aprender com a comunidade.", "pt-BR"],
+  ["body", "text-body font-sans", "A new idea starts with a question.", "en"],
+  [
+    "body-sm",
+    "text-body-sm font-sans",
+    "Programação, colaboração e inovação.",
+    "pt-BR",
+  ],
+  ["caption", "text-caption font-sans", "Caption for a project image.", "en"],
+  ["eyebrow", "text-eyebrow font-mono", "DESIGN SYSTEM", "en"],
+  ["technical", "text-technical font-mono", "v0.1 / protótipo", "pt-BR"],
+  ["code", "text-code font-mono", "const versão = 1;", "pt-BR"],
+  [
+    "editorial",
+    "text-editorial font-sans",
+    "Ideias ganham forma quando compartilhamos o que estamos aprendendo.",
+    "pt-BR",
+  ],
+];
+const steps = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40];
+const effects = [
+  ["Subtle", "shadow-subtle"],
+  ["Standard", "shadow-standard"],
+  ["Floating", "shadow-floating"],
+  ["Overlay", "shadow-overlay"],
+  ["Purple glow", "shadow-glow-purple"],
+  ["Blue glow", "shadow-glow-blue"],
+  ["Mint glow", "shadow-glow-mint"],
+  ["Glass", "bg-glass border-glass-border backdrop-blur-glass-sm"],
+];
+const widths = [
+  ["Reading", "layout-reading"],
+  ["Standard", "layout-container"],
+  ["Wide", "layout-wide"],
+];
+---
+
+<BaseLayout title="Design system · DevSee">
+  <div class="layout-container atlas">
+    <div class="mast">
+      <span class="font-display font-semibold">
+        DevSee<span class="text-accent">.</span>
+      </span>
+      <span class="font-mono text-technical text-secondary">
+        Internal reference / 02
+      </span>
+    </div>
+    <section class="cover" aria-labelledby="title">
+      <div>
+        <h1 id="title" class="font-display text-display">
+          Design system
+        </h1>
+        <p class="text-body-lg text-secondary">
+          Visual foundations for DevSee.
+        </p>
+      </div>
+      <figure class="spectrum">
+        <div class="spectrum-art bg-brand-full" aria-hidden="true"></div>
+        <figcaption class="font-mono text-caption">
+          <span>Brand spectrum</span>
+          <span>P → B → M</span>
+        </figcaption>
+      </figure>
+    </section>
+    <nav aria-label="Reference sections" class="index">
+      {[
+        "Palette",
+        "Gradients",
+        "Typography",
+        "Spacing",
+        "Surfaces",
+        "Interaction",
+        "Motion",
+        "Layout",
+      ].map((name) => (
+        <a href={`#${name.toLowerCase()}`}>{name}</a>
+      ))}
+    </nav>
+
+    <section id="palette">
+      <h2>Palette</h2>
+      <div class="swatches">
+        {palette.map(([id, name, role]) => (
+          <figure class="swatch">
+            <div class="chip" style={`background:var(--color-${id})`}></div>
+            <figcaption>
+              <strong>{name}</strong>
+              <code data-color={id}></code>
+              <small>{role}</small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="gradients">
+      <h2>Gradients</h2>
+      <div class="tiles">
+        {gradients.map(([name, cls, description]) => (
+          <figure>
+            <div class:list={["gradient", cls]}></div>
+            <figcaption>
+              <strong>{name}</strong>
+              <small>{description}</small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="typography">
+      <h2>Typography</h2>
+      <p class="note">
+        Sora for headings · Inter for reading and UI · JetBrains Mono for
+        technical text
+      </p>
+      {type.map(([name, cls, value, lang]) => (
+        <div class="type-row">
+          <code>{name}</code>
+          <p class={cls} lang={lang}>
+            {value}
+          </p>
+        </div>
+      ))}
+    </section>
+
+    <section id="spacing">
+      <h2>Spacing</h2>
+      <div class="spacing-list">
+        {steps.map((step) => (
+          <div class="ruler">
+            <code>space-{step}</code>
+            <i style={`width:var(--space-${step})`}></i>
+            <small>{step * 4}px</small>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="surfaces">
+      <h2>Surfaces &amp; elevation</h2>
+      <h3>Corners</h3>
+      <div class="tiles">
+        {["sm", "md", "lg", "xl", "pill"].map((name) => (
+          <div class="sample" style={`border-radius:var(--radius-${name})`}>
+            {name}
+          </div>
+        ))}
+      </div>
+      <h3>Surface &amp; border roles</h3>
+      <div class="tiles">
+        {[
+          ["Page", "bg-page border-border"],
+          ["Surface", "bg-surface border-border"],
+          ["Elevated", "bg-elevated border-border-elevated"],
+          ["Interactive", "bg-surface border-border-interactive"],
+          ["Brand", "bg-surface border-border-highlight"],
+        ].map(([name, cls]) => (
+          <div class:list={["panel border", cls]}>{name}</div>
+        ))}
+      </div>
+      <h3>Effects</h3>
+      <div class="tiles">
+        {effects.map(([name, cls]) => (
+          <div class:list={["effect", cls]}>{name}</div>
+        ))}
+      </div>
+    </section>
+
+    <section id="interaction">
+      <h2>Interaction states</h2>
+      <div class="controls">
+        <fieldset>
+          <legend>Selection</legend>
+          <label class="choice">
+            <input type="radio" name="selection" checked /> Default surface
+          </label>
+          <label class="choice">
+            <input type="radio" name="selection" /> Alternate surface
+          </label>
+        </fieldset>
+        <div class="control-group">
+          <label for="specimen">Input focus</label>
+          <input
+            id="specimen"
+            type="text"
+            placeholder="Nome do projeto"
+            lang="pt-BR"
+          />
+          <button class="action" type="button" aria-pressed="false" id="toggle">
+            Select specimen
+          </button>
+          <button class="action" type="button" disabled>
+            Unavailable
+          </button>
+          <a class="test-link" href="#palette">
+            View palette
+          </a>
+        </div>
+      </div>
+      <ul class="states">
+        {[
+          ["Success", "text-success"],
+          ["Warning", "text-warning"],
+          ["Error", "text-error"],
+          ["Information", "text-info"],
+        ].map(([label, cls]) => (
+          <li class={cls}>{label}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="motion">
+      <h2>Motion</h2>
+      <label class="choice">
+        <input id="move" type="checkbox" /> Move sample
+      </label>
+      <div class="track" aria-hidden="true">
+        <i class="marker duration-slow ease-entrance"></i>
+      </div>
+      <p class="note motion-normal">The marker uses the slow transition.</p>
+      <p class="note motion-reduced">
+        Reduced motion is active. Selection updates immediately.
+      </p>
+    </section>
+
+    <section id="layout">
+      <h2>Layout</h2>
+      <p class="note">
+        Each container reserves space for the page gutters. The grid uses twelve
+        tracks.
+      </p>
+      <div class="widths">
+        {widths.map(([label, cls]) => (
+          <div class={cls}>
+            {label}
+            <code>
+              {cls} · <span data-width={label.toLowerCase()}></span>
+            </code>
+          </div>
+        ))}
+      </div>
+      <div class="layout-grid grid-sample">
+        {[1, 2, 3, 4].map((n) => (
+          <div class="col-span-12 md:col-span-6 lg:col-span-3">
+            Column group {n}
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  const root = getComputedStyle(document.documentElement);
+  for (const item of document.querySelectorAll<HTMLElement>("[data-color]")) {
+    item.textContent = root
+      .getPropertyValue(`--color-${item.dataset.color}`)
+      .trim()
+      .toUpperCase();
+  }
+  for (const item of document.querySelectorAll<HTMLElement>("[data-width]")) {
+    item.textContent = root
+      .getPropertyValue(`--container-${item.dataset.width}`)
+      .trim();
+  }
+  const toggle = document.querySelector<HTMLButtonElement>("#toggle");
+  toggle?.addEventListener("click", () => {
+    const selected = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(selected));
+    toggle.textContent = selected ? "Selected specimen" : "Select specimen";
+  });
+</script>
+<style>
+  @reference "../styles/global.css";
+  .atlas {
+    padding-block-end: var(--space-section);
+  }
+  .mast,
+  .index,
+  .spectrum figcaption,
+  .states {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-inline);
+  }
+  .mast {
+    justify-content: space-between;
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding-block: var(--space-5);
+  }
+  .mast > :first-child {
+    @apply text-h4;
+  }
+  .cover {
+    display: grid;
+    gap: var(--space-grid);
+    align-items: center;
+    padding-block: var(--space-layout);
+  }
+  .cover p {
+    margin-top: var(--space-3);
+  }
+  .spectrum {
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .spectrum-art {
+    height: var(--space-20);
+    border-radius: var(--radius-sm);
+  }
+  .spectrum figcaption {
+    justify-content: space-between;
+    margin-top: var(--space-2);
+  }
+  .index {
+    border-block: var(--border-width) solid var(--color-border);
+    gap: 0 var(--space-5);
+  }
+  .index a,
+  .test-link {
+    display: inline-flex;
+    min-height: var(--target-size);
+    align-items: center;
+    text-underline-offset: 0.25em;
+  }
+  .index a {
+    @apply text-body-sm;
+    color: var(--color-secondary);
+  }
+  .index a:hover,
+  .test-link {
+    text-decoration: underline;
+    color: var(--color-highlight);
+  }
+  section[id]:not(.cover) {
+    padding-block-start: var(--space-layout);
+    scroll-margin-top: var(--space-4);
+  }
+  h2 {
+    @apply text-h3;
+    margin-block-end: var(--space-5);
+  }
+  h3 {
+    @apply text-h4;
+    margin-block: var(--space-6) var(--space-3);
+  }
+  .swatches,
+  .tiles,
+  .controls {
+    display: grid;
+    gap: var(--space-grid);
+  }
+  .swatches {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--space-3);
+  }
+  .chip,
+  .gradient {
+    height: var(--space-20);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  figcaption strong,
+  figcaption code,
+  figcaption small {
+    display: block;
+  }
+  figcaption strong {
+    @apply text-body-sm font-semibold;
+    margin-top: var(--space-3);
+  }
+  code {
+    @apply text-technical;
+    color: var(--color-secondary);
+    overflow-wrap: anywhere;
+  }
+  small {
+    @apply text-caption;
+    color: var(--color-secondary);
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+  .note {
+    color: var(--color-secondary);
+    max-width: var(--measure-copy);
+    margin-block: var(--space-3);
+  }
+  .type-row {
+    display: grid;
+    gap: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding-block: var(--space-4);
+    align-items: baseline;
+  }
+  .type-row p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .spacing-list {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .ruler {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, var(--space-40)) 2.5rem;
+    gap: var(--space-inline);
+    align-items: center;
+  }
+  .ruler i {
+    display: block;
+    height: var(--space-2);
+    background: var(--color-accent-secondary);
+    max-width: 100%;
+  }
+  .panel,
+  .sample,
+  .effect,
+  .controls > *,
+  .grid-sample > * {
+    padding: var(--space-card);
+  }
+  .sample,
+  .effect {
+    background-color: var(--color-surface);
+  }
+  .sample {
+    border: var(--border-width) solid var(--color-border-elevated);
+  }
+  .effect,
+  .panel,
+  .controls > *,
+  .grid-sample > * {
+    border-radius: var(--radius-md);
+  }
+  .effect.bg-glass {
+    background: var(--color-glass);
+    border: var(--border-width) solid var(--color-glass-border);
+  }
+  .controls > * {
+    background: var(--color-surface);
+    min-width: 0;
+  }
+  .controls legend {
+    float: left;
+    width: 100%;
+    margin-bottom: var(--space-3);
+  }
+  .control-group {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-inline);
+    min-height: var(--target-size);
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-border-interactive);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .choice + .choice {
+    margin-top: var(--space-inline);
+  }
+  .choice:has(:checked) {
+    border-color: var(--color-selected);
+    background: var(--color-elevated);
+  }
+  .choice input {
+    accent-color: var(--color-selected);
+  }
+  input[type="text"],
+  .action {
+    border-radius: var(--radius-sm);
+    min-height: var(--target-size);
+    padding: var(--space-2) var(--space-4);
+  }
+  input[type="text"] {
+    width: 100%;
+    background: var(--color-page);
+    border: var(--border-width) solid var(--color-border-interactive);
+  }
+  input::placeholder {
+    color: var(--color-muted);
+  }
+  .action {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .action:hover:enabled {
+    background: var(--color-hover);
+  }
+  .action:active:enabled {
+    background: var(--color-active);
+  }
+  .action:disabled {
+    background: var(--color-page);
+    color: var(--color-disabled);
+    border: var(--border-width) dashed currentColor;
+    cursor: not-allowed;
+  }
+  .states {
+    margin-top: var(--space-4);
+    gap: var(--space-grid);
+  }
+  .track {
+    margin-top: var(--space-4);
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border-radius: var(--radius-pill);
+  }
+  .marker {
+    display: block;
+    width: var(--space-5);
+    height: var(--space-5);
+    background: var(--color-highlight);
+    border-radius: var(--radius-pill);
+    transition-property: transform;
+  }
+  #motion:has(input:checked) .marker {
+    transform: translateX(var(--space-20));
+  }
+  .motion-reduced {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-normal {
+      display: none;
+    }
+    .motion-reduced {
+      display: block;
+    }
+  }
+  .widths {
+    background: var(--color-surface);
+    padding-block: var(--space-4);
+  }
+  .widths > div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-inline);
+    border-bottom: var(--border-width) solid var(--color-border-highlight);
+    padding-block: var(--space-2);
+  }
+  .grid-sample {
+    margin-top: var(--space-grid);
+  }
+  .grid-sample > * {
+    background: var(--color-surface);
+  }
+  @media (width >= theme(--breakpoint-md)) {
+    .cover {
+      grid-template-columns: 2fr 1fr;
+    }
+    .type-row {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+    .controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Container from "./Container.astro";
+interface Props extends HTMLAttributes<"section"> {
+  size?: "standard" | "wide" | "reading";
+  space?: "section" | "compact";
+  background?: "page" | "surface" | "ambient";
+}
+const {
+  size,
+  space = "section",
+  background = "page",
+  class: classes,
+  ...attrs
+} = Astro.props;
+const backgrounds = {
+  page: "bg-page",
+  surface: "bg-surface",
+  ambient: "bg-page bg-ambient",
+};
+---
+
+<section
+  {...attrs}
+  class:list={[
+    space === "section" ? "py-section" : "py-layout",
+    backgrounds[background],
+    classes,
+  ]}
+>
+  <Container {size}>
+    <slot />
+  </Container>
+</section>

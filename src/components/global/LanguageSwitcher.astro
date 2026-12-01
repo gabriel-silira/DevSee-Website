@@ -1,0 +1,82 @@
+---
+import { locales, supportedLocales, localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import { switchDestination, type PageRef } from "@/i18n/routes";
+interface Props {
+  page: PageRef;
+  anchors?: readonly string[];
+  queryKeys?: readonly string[];
+  preview?: boolean | "layouts";
+  label?: string;
+}
+const { page, anchors = [], queryKeys, label, preview = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<nav
+  aria-label={label ?? t(locale, "language", "chooser")}
+  class="flex flex-wrap items-center gap-1"
+>
+  {supportedLocales.map((other) => {
+    const info = locales[other];
+    const dest =
+      preview && import.meta.env.DEV
+        ? {
+            href:
+              (other === "en" ? "/" : `/${other}/`) +
+              (preview === "layouts" ? "layouts" : "components"),
+            equivalent: true,
+          }
+        : switchDestination(other, page);
+    return other === locale ? (
+      <span
+        aria-current="page"
+        aria-label={info.name + " · " + t(locale, "language", "current")}
+        class="inline-flex min-h-target items-center rounded-sm border border-border-interactive px-3 font-mono text-technical"
+      >
+        {info.label}
+      </span>
+    ) : (
+      <a
+        href={dest.href}
+        hreflang={info.lang}
+        aria-label={
+          dest.equivalent
+            ? info.name
+            : t(locale, "language", "fallback") + " " + info.name
+        }
+        data-language-path={dest.equivalent ? dest.href : undefined}
+        data-query-keys={queryKeys?.join(" ")}
+        data-anchors={anchors.join(" ")}
+        class="inline-flex min-h-target items-center rounded-sm px-3 font-mono text-technical text-accent underline underline-offset-4"
+      >
+        {info.label}
+        {!dest.equivalent && (
+          <small class="ms-2">{t(locale, "navigation", "home")}</small>
+        )}
+      </a>
+    );
+  })}
+</nav>
+<script>
+  // Static HTML cannot see the visitor's query or fragment. The base href works without JS.
+  function updateLanguageLinks() {
+    const current = new URL(window.location.href);
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      "a[data-language-path]",
+    )) {
+      const target = new URL(link.dataset.languagePath!, current.origin);
+      const keys = link.dataset.queryKeys?.split(" ");
+      current.searchParams.forEach((value, key) => {
+        if (!keys || keys.includes(key)) target.searchParams.append(key, value);
+      });
+      if (link.dataset.anchors?.split(" ").includes(current.hash.slice(1)))
+        target.hash = current.hash;
+      link.href = target.href;
+    }
+  }
+  updateLanguageLinks();
+  window.addEventListener("hashchange", updateLanguageLinks);
+  window.addEventListener("pageshow", updateLanguageLinks);
+  window.addEventListener("popstate", updateLanguageLinks);
+</script>

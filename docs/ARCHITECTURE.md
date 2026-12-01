@@ -1,0 +1,70 @@
+# Architecture
+
+## Static first
+Astro gera HTML para conteúdo e páginas. React islands apenas para interatividade (App Showcase, Explorer do Roadmap, filtros DevLogs, controles do player, Waitlist quando necessário). Use CSS/SVG e JS leve para animações simples; hidratação `client:visible` quando apropriado, `client:load` somente para interação imediatamente necessária. Nada de SPA global. MDX para artigos e legais; collections com validação Zod e filtros de publicação. Native routing e i18n. Não instalar bibliotecas sem necessidade. Tailwind + CSS tokens. npm com lockfile; Node compatível com a versão Astro escolhida (verificar docs). Vitest/Playwright e axe-core conforme etapa.
+
+## Rotas
+EN `/`, `/features`, `/roadmap`, `/devlogs`, `/devlogs/:slug`, `/changelog`, `/about`, `/privacy`, `/terms`; equivalentes sob `/pt-br/`, preservando slug estável/ID de tradução. 404 real para rotas inexistentes, inclusive artigo inválido; fallback em idioma apropriado. Rota de API futura `/api/waitlist/*` com execução no servidor. Não usar catch-all rewrite com 200 para URLs inválidas. Definir adapter após decisão de hosting; static build local sem integrar serviços. API pode exigir adapter ou runtime separado; não simular produção.
+
+## Estrutura de referência
+```
+AGENTS.md
+README.md
+docs/
+prompts/
+public/{brand,videos,posters,icons,og,fonts}/
+src/
+  assets/{brand,screenshots/v0.1,images,illustrations}/
+  components/{global,home,features,roadmap,devlogs,article,changelog,about,legal,errors,waitlist,motion,mdx,ui}/
+  content/{devlogs,changelog,legal}/
+  content.config.ts
+  data/{brand,product,roadmap,features,navigation}.ts
+  i18n/{en,pt-br}.ts
+  layouts/{BaseLayout,PageLayout,ArticleLayout,LegalLayout}.astro
+  lib/{seo,validation,email,supabase}/
+  pages/
+  styles/
+  types/
+assets-originals/{photography,screenshots/v0.1}/
+assets-review/
+supabase/migrations/
+tests/{unit,e2e}/
+.github/workflows/
+.env.example
+astro.config.mjs
+package.json
+package-lock.json
+```
+Criar sob demanda, não pastas vazias. Pastas `assets-review/` fora de `public/`, não importar sem aprovação. Usar `public/` para vídeos/posters e logos existentes; otimizar imagens adicionais pelo pipeline Astro. `docs/` não publicado.
+
+## Single source of truth
+`brand`: slogan, links confirmados, autoria; `product`: marco atual do app e estado de disponibilidade; `roadmap`: IDs de marcos, status e escopo; `features`: referenciar IDs de marcos; changelog: entradas verificadas com milestoneId, versão técnica e mudanças por categoria. Derivar cards/footer/home de dados consistentes. Não duplicar release status. Validar IDs, links, versões e traduções durante build. DevLogs ID estável, locale e slug; publicar apenas status published com data real. Legais com versionamento independente e vigência. Nenhum dado pessoal nessas coleções.
+
+## Hosting portable
+Build estático para páginas, endpoints dinâmicos somente quando backend for integrado. API/serviços encapsulados; segredos no ambiente server-only. Decisão posterior inclui runtime Node/edge, adapter, domínio, segurança, status 404, cache, mídia e custos. Não configurar deploy agora. GitHub repositório independente; ambientes dev/preview/prod separados. Sem mutação remota sem autorização.
+
+## Fundação implementada
+
+A Etapa 01 usa Astro estático, React com hidratação local, TypeScript estrito e Tailwind 4 pelo Vite. O alias `@/*` resolve arquivos em `src/*`. O layout recebe idioma, título e descrição opcional. A rota de verificação usa inglês e uma ilha React removível. O build e os navegadores exercitaram os imports com alias. [Versões e validações](STAGE_01_REPORT.md)
+
+## Estilos e rota de desenvolvimento
+
+O BaseLayout importa `src/styles/global.css`. O Tailwind 4 recebe o tema via CSS e o plugin Vite já instalado. Tokens, tipografia, movimento e utilitários ficam em arquivos separados, disponíveis para Astro e ilhas React. Os exemplos de uso estão no [Design System](DESIGN_SYSTEM.md).
+
+Em `astro.config.mjs`, o hook `astro:config:setup` injeta `/design-system` apenas quando `command === "dev"`. Sua fonte fica em `src/dev/design-system.astro`, fora de `src/pages`. O escopo de detecção de classes inclui as amostras para exercitar o tema também no CSS compilado. O HTML, script de demonstração e estilos locais da página dependem da rota de desenvolvimento. A rota estática `/` mantém a ilha React de verificação da etapa 01.
+
+## Componentes e roteamento da etapa 03
+
+As entradas Astro `src/pages/index.astro` e `src/pages/pt-br/index.astro` reutilizam `FoundationPage.astro`. O BaseLayout resolve o idioma pela URL, recebe os metadados da página e oferece o link de salto para o conteúdo principal. A configuração i18n do Astro importa os mesmos idiomas de `src/i18n/config.ts`. O catálogo de rotas distingue caminhos previstos de páginas efetivamente disponíveis.
+
+A biblioteca em `src/components/ui` e `src/components/global` produz HTML e SVG estáticos. A única ilha das fundações continua sendo o contador React. O seletor de idioma usa âncoras e um aprimoramento pequeno para parâmetros e fragmentos. As rotas de referência são injetadas apenas pelo comando de desenvolvimento. [Biblioteca de componentes](COMPONENT_LIBRARY.md) · [Guia de internacionalização](I18N_GUIDE.md)
+
+## Estrutura compartilhada da etapa 04
+
+As duas fundações usam `WebsiteLayout.astro`. Ele entrega o Header e o Footer aos slots do BaseLayout e passa o conteúdo da rota ao único `main#main-content`. O BaseLayout mantém idioma, metadados, CSS, SkipLink e o destino `#page-top`. A coluna flexível do documento mantém o Footer após o conteúdo, inclusive em páginas curtas. Cada seção escolhe seu próprio container. Uma seção imersiva futura pode ocupar a largura total.
+
+`src/data/navigation.ts` organiza a navegação principal, os três grupos do rodapé e o destino da Waitlist. A disponibilidade das páginas vem de `publishedPath`. `src/data/site.ts` centraliza os perfis confirmados, as referências de marca e o endereço da WebNest. O módulo de produto continua sendo a origem da versão e do status. As rotas `/layouts` e `/pt-br/layouts` são injetadas apenas durante `astro dev`. [Implementação e QA](STAGE_04_REPORT.md)
+
+## Home da etapa 05
+
+As duas rotas públicas renderizam `HomePage.astro`, que obtém o idioma da URL, fornece os metadados ao WebsiteLayout e renderiza `home/hero/Hero.astro`. A composição usa HTML estático e o mockup compartilhado em `components/global/SmartphoneMockup.astro`. O feed passa pelo pipeline local de imagens do Astro durante o build. Header, Footer e seletor de idioma continuam compartilhados. A integração React está disponível para etapas futuras. Os componentes temporários FoundationPage e FoundationCheck foram removidos após a conferência das dependências.

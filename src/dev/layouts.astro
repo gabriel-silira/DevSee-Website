@@ -1,0 +1,167 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const pt = locale === "pt-br";
+const title = pt ? "Layouts compartilhados" : "Shared layouts";
+const sections = pt
+  ? ["Navegação", "Área de leitura", "Fim do conteúdo"]
+  : ["Navigation", "Reading area", "End of content"];
+---
+
+<WebsiteLayout
+  {title}
+  page={{ route: "home" }}
+  anchors={["layout-title", "long-sample"]}
+  preview
+>
+  <Container class="preview">
+    <div class="intro">
+      <div>
+        <Eyebrow>
+          {pt
+            ? "Referência interna / Etapa 04"
+            : "Internal reference / Stage 04"}
+        </Eyebrow>
+        <h1 id="layout-title" class="font-display text-display">
+          {title}
+        </h1>
+        <p class="lead">
+          {pt
+            ? "Confira o cabeçalho flutuante e o rodapé nos dois idiomas."
+            : "Inspect the floating header and footer in both languages."}
+        </p>
+      </div>
+      <figure class="diagram">
+        <figcaption>{pt ? "Estrutura da página" : "Page structure"}</figcaption>
+        <div class="diagram-header">{pt ? "Cabeçalho" : "Header"}</div>
+        <div class="diagram-main">
+          {pt ? "Conteúdo principal" : "Main content"}
+        </div>
+        <div class="diagram-footer">{pt ? "Rodapé" : "Footer"}</div>
+      </figure>
+    </div>
+    <details id="long-sample">
+      <summary>
+        {pt ? "Testar com conteúdo longo" : "Test with long content"}
+      </summary>
+      {sections.map((name, i) => (
+        <section class="sample">
+          <h2>{name}</h2>
+          <p>
+            {
+              (pt
+                ? [
+                    "Role para conferir se o cabeçalho continua acessível e se a sombra muda sem deslocar o conteúdo.",
+                    "Use Tab e Shift+Tab para verificar o foco nos dois sentidos. A largura de leitura acompanha o espaço disponível.",
+                    "O rodapé vem após o último bloco. Use o controle de retorno para voltar ao início.",
+                  ]
+                : [
+                    "Scroll to check that navigation remains available and the shadow changes without moving the content.",
+                    "Use Tab and Shift+Tab to inspect focus in both directions. The reading width follows the available space.",
+                    "The footer follows the final block. Use its return control to go back to the beginning.",
+                  ])[i]
+            }
+          </p>
+          <a href="#site-footer">{pt ? "Ir ao rodapé" : "Jump to footer"}</a>
+        </section>
+      ))}
+    </details>
+    <p class="availability">{t(locale, "shell", "sectionsNote")}</p>
+  </Container>
+</WebsiteLayout>
+<style>
+  .preview {
+    padding-block: var(--space-layout);
+    overflow-wrap: anywhere;
+  }
+  .intro > *,
+  .intro h1,
+  .diagram > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    align-items: center;
+    gap: var(--space-grid);
+  }
+  h1 {
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .lead {
+    font-size: var(--text-body-lg);
+    color: var(--color-secondary);
+    max-width: 40ch;
+  }
+  .diagram {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-card);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    font: var(--text-technical)/1.5 var(--font-mono);
+  }
+  figcaption {
+    color: var(--color-secondary);
+    margin-bottom: var(--space-2);
+  }
+  .diagram-header,
+  .diagram-main,
+  .diagram-footer {
+    padding: var(--space-2) var(--space-3);
+    border-inline-start: var(--space-1) solid var(--color-accent);
+    background: var(--color-page);
+  }
+  .diagram-main {
+    padding-block: var(--space-5);
+    border-color: var(--color-accent-secondary);
+  }
+  .diagram-footer {
+    border-color: var(--color-highlight);
+  }
+  #long-sample {
+    margin-top: var(--space-layout);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+  summary {
+    min-height: var(--target-size);
+    padding: var(--space-4) var(--space-1);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .sample {
+    min-height: 55svh;
+    padding-block: var(--space-layout);
+    max-width: var(--container-reading);
+  }
+  .sample h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+  }
+  .sample p,
+  .availability {
+    color: var(--color-secondary);
+    margin-block: var(--space-4);
+  }
+  .sample a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .availability {
+    font-size: var(--text-body-sm);
+  }
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    }
+  }
+</style>

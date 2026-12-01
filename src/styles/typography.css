@@ -1,0 +1,43 @@
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+@layer base {
+  html {
+    @apply font-sans text-body;
+  }
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-display);
+    overflow-wrap: break-word;
+  }
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+  }
+}
+@utility editorial-copy {
+  @apply text-editorial;
+  max-inline-size: var(--measure-copy);
+  overflow-wrap: anywhere;
+  & > p + p {
+    margin-block-start: var(--space-paragraph);
+  }
+}

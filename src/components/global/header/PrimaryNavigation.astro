@@ -1,0 +1,29 @@
+---
+import NavigationItem from "../NavigationItem.astro";
+import { primaryNavigation } from "@/data/navigation";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import type { PageRef } from "@/i18n/routes";
+interface Props {
+  page: PageRef;
+  previewHome?: string;
+}
+const { page, previewHome } = Astro.props;
+---
+
+<nav aria-label={t(localeFromPath(Astro.url.pathname), "shell", "primary")}>
+  <ul class="primary-list">
+    {primaryNavigation.map((id) => (
+      <li>
+        <NavigationItem {id} {page} {previewHome} placement="header" />
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .primary-list {
+    display: flex;
+    flex-flow: var(--nav-flow, row nowrap);
+    gap: var(--space-1);
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  size?: "standard" | "wide" | "reading";
+}
+const { size = "standard", class: classes, ...attrs } = Astro.props;
+const layouts = {
+  standard: "layout-container",
+  wide: "layout-wide",
+  reading: "layout-reading",
+};
+---
+
+<div {...attrs} class:list={[layouts[size], classes]}>
+  <slot />
+</div>

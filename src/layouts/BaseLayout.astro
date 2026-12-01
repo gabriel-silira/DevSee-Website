@@ -1,0 +1,42 @@
+---
+import "@/styles/global.css";
+import { localeFromPath, documentLanguage } from "@/i18n/config";
+import { localizedSeo, type PageRef } from "@/i18n/routes";
+import SkipLink from "@/components/global/SkipLink.astro";
+interface Props {
+  title: string;
+  description?: string;
+  page?: PageRef;
+}
+const { title, description, page } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const seo = page && localizedSeo(Astro.site, locale, page);
+---
+
+<!doctype html>
+<html lang={documentLanguage(locale)}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {!page && <meta name="robots" content="noindex" />}
+    {seo && (
+      <>
+        <link rel="canonical" href={seo.canonical} />
+        {seo.alternates.map(({ lang, href }) => (
+          <link rel="alternate" hreflang={lang} {href} />
+        ))}
+      </>
+    )}
+    <link rel="icon" href="data:," />
+  </head>
+  <body id="page-top" tabindex="-1" class="flex min-h-svh flex-col">
+    <SkipLink />
+    <slot name="header" />
+    <main class="min-w-0 flex-1" id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

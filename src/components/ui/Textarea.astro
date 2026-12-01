@@ -1,0 +1,32 @@
+---
+import FieldFrame from "./FieldFrame.astro";
+import { fieldAttributes, controlClasses } from "./field-attributes";
+import type { TextareaProps as Props } from "./field-types";
+const {
+  id,
+  label,
+  hint,
+  error,
+  optionalLabel,
+  required,
+  value,
+  rows = 3,
+  class: classes,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
+  ...attrs
+} = Astro.props;
+const field = fieldAttributes(id, hint, error, describedBy);
+const invalid = error ? true : ariaInvalid;
+---
+
+<FieldFrame id={field.id} {label} {hint} {error} {required} {optionalLabel}>
+  <textarea
+    {...attrs}
+    {...field}
+    {rows}
+    {required}
+    aria-invalid={invalid}
+    class:list={[controlClasses, "resize-y", classes]}
+  >{value}</textarea>
+</FieldFrame>

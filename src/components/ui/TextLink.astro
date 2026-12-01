@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+import VisuallyHidden from "../global/VisuallyHidden.astro";
+import { t } from "@/i18n/utils";
+import { localeFromPath } from "@/i18n/config";
+interface Props extends HTMLAttributes<"a"> {
+  href?: string;
+  arrow?: "left" | "right" | "external";
+}
+const { href, arrow, target, rel, class: classes, ...attrs } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+
+<Tag
+  {href}
+  role={href ? undefined : "link"}
+  aria-disabled={href ? undefined : true}
+  {...attrs}
+  {target}
+  rel={
+    target === "_blank"
+      ? [rel, "noopener", "noreferrer"].filter(Boolean).join(" ")
+      : rel
+  }
+  class:list={[
+    "inline-flex min-h-target max-w-full items-center gap-inline",
+    href
+      ? "text-accent underline underline-offset-4 hover:text-highlight"
+      : "cursor-not-allowed text-disabled",
+    classes,
+  ]}
+>
+  {arrow === "left" && <Icon name="arrow-left" size="sm" />}
+  <span class="min-w-0 wrap-anywhere">
+    <slot />
+  </span>
+  {arrow && arrow !== "left" && (
+    <Icon
+      name={arrow === "external" ? "external-link" : "arrow-right"}
+      size="sm"
+    />
+  )}
+  {target === "_blank" && (
+    <VisuallyHidden>
+      {t(localeFromPath(Astro.url.pathname), "accessibility", "newTab")}
+    </VisuallyHidden>
+  )}
+</Tag>

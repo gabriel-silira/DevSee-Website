@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "./Button.astro";
+import Icon, { type IconName } from "./Icon.astro";
+type Props = ComponentProps<typeof Button> & { icon: IconName; label: string };
+const { icon, label, ...props } = Astro.props;
+---
+
+<Button {...props} iconOnly aria-label={label}>
+  <Icon name={icon} />
+</Button>

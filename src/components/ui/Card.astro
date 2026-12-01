@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  surface?: "default" | "elevated" | "glass";
+  border?: boolean;
+  accent?: boolean;
+  padding?: "none" | "compact" | "card";
+  radius?: "sm" | "md" | "lg";
+}
+const {
+  surface = "default",
+  border = true,
+  accent = false,
+  padding = "card",
+  radius = "md",
+  class: classes,
+  ...attrs
+} = Astro.props;
+const surfaces = {
+  default: "bg-surface",
+  elevated: "bg-elevated shadow-standard",
+  glass: "bg-glass backdrop-blur-glass-sm",
+};
+const paddings = { none: "p-0", compact: "p-component", card: "p-card" };
+const radii = { sm: "rounded-sm", md: "rounded-md", lg: "rounded-lg" };
+---
+
+<div
+  {...attrs}
+  class:list={[
+    "min-w-0 wrap-anywhere",
+    surfaces[surface],
+    paddings[padding],
+    radii[radius],
+    border && "border",
+    accent
+      ? "border-border-highlight"
+      : surface === "glass"
+        ? "border-glass-border"
+        : surface === "elevated"
+          ? "border-border-elevated"
+          : "border-border",
+    classes,
+  ]}
+>
+  <slot />
+</div>

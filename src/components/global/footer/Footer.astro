@@ -1,0 +1,178 @@
+---
+import BrandLogo from "../BrandLogo.astro";
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import VersionBadge from "../VersionBadge.astro";
+import StatusBadge from "../StatusBadge.astro";
+import NavigationItem from "../NavigationItem.astro";
+import Container from "../Container.astro";
+import ArrowUp from "@lucide/astro/icons/arrow-up";
+import { footerNavigation } from "@/data/navigation";
+import { siteIdentity } from "@/data/site";
+import { localeFromPath } from "@/i18n/config";
+import type { PageRef } from "@/i18n/routes";
+import { t } from "@/i18n/utils";
+interface Props {
+  page: PageRef;
+  anchors: readonly string[];
+  queryKeys?: readonly string[];
+  preview?: boolean;
+}
+const { page, anchors, queryKeys, preview = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const { instagram } = siteIdentity;
+const year = new Date().getUTCFullYear();
+const groups = Object.keys(
+  footerNavigation,
+) as (keyof typeof footerNavigation)[];
+---
+
+<footer class="site-footer" id="site-footer">
+  <Container>
+    <div class="upper">
+      <div class="brand-area">
+        <BrandLogo
+          variant={siteIdentity.footerLogo}
+          width={264}
+          class="footer-logo"
+          loading="lazy"
+        />
+        <p class="slogan" lang="en">
+          {siteIdentity.slogan}
+        </p>
+        <div class="badges">
+          <VersionBadge />
+          <StatusBadge {locale} />
+        </div>
+      </div>
+      <nav class="groups" aria-label={t(locale, "shell", "footerNav")}>
+        {groups.map((group) => (
+          <div>
+            <h2>{t(locale, "shell", group)}</h2>
+            <ul>
+              {footerNavigation[group].map((id) => (
+                <li>
+                  <NavigationItem {id} {page} placement="footer" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="credits">
+      <p>
+        {t(locale, "shell", "founded")}{" "}
+        <a href={instagram.founder.href}>{instagram.founder.handle}</a>
+      </p>
+      <p>
+        {t(locale, "shell", "built")}{" "}
+        <a href={instagram.webnest.href}>{instagram.webnest.handle}</a>
+      </p>
+    </div>
+    <div class="lower">
+      <small>
+        © {year} {siteIdentity.name}
+        <span class="sr-only"> · {t(locale, "shell", "copyright")}</span>
+      </small>
+      <LanguageSwitcher
+        {page}
+        {anchors}
+        {queryKeys}
+        label={t(locale, "shell", "footerLanguage")}
+        preview={preview && "layouts"}
+      />
+      <a href="#page-top" class="back-top">
+        <ArrowUp aria-hidden="true" size={16} />
+        {t(locale, "actions", "top")}
+      </a>
+    </div>
+  </Container>
+</footer>
+<style>
+  .site-footer {
+    background: var(--color-page);
+    border-top: var(--border-width) solid var(--color-border);
+    padding-top: var(--space-layout);
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+  }
+  .upper,
+  .groups {
+    display: grid;
+    gap: var(--space-grid);
+  }
+  .upper {
+    align-items: start;
+    gap: var(--space-layout);
+  }
+  .brand-area :global(.footer-logo) {
+    /* The first visible edge starts 295 px into the 2172 px artwork. */
+    transform: translateX(-13.58%);
+    margin-block: calc(-1 * var(--space-5));
+  }
+  .slogan {
+    color: var(--color-secondary);
+    font-size: var(--text-body-sm);
+  }
+  .brand-area {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+  .badges,
+  .credits,
+  .lower {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .groups {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+  h2 {
+    margin-bottom: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .credits {
+    margin-block: var(--space-6) var(--space-3);
+    gap: 0 var(--space-5);
+    color: var(--color-secondary);
+    font-size: var(--text-body-sm);
+  }
+  .credits a,
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .credits a:hover,
+  .back-top:hover {
+    color: var(--color-highlight);
+  }
+  .lower {
+    border-top: var(--border-width) solid var(--color-border);
+    padding-top: var(--space-3);
+    gap: var(--space-3) var(--space-6);
+  }
+  .lower small {
+    margin-inline-end: auto;
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+  }
+  .back-top {
+    gap: var(--space-2);
+    font-size: var(--text-body-sm);
+  }
+  @media (min-width: 56rem) {
+    .upper {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import { navigationItem, type Destination } from "@/data/navigation";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import type { PageRef } from "@/i18n/routes";
+interface Props {
+  id: Destination;
+  page: PageRef;
+  placement: "header" | "footer";
+  previewHome?: string;
+}
+const { id, page, placement, previewHome } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const item = navigationItem(id, locale, page);
+const current = "current" in item ? item.current : undefined;
+const href = id === "home" && previewHome ? previewHome : item.href;
+---
+
+{href ? (
+  <a {href} aria-current={current} class:list={["nav-item", placement]}>
+    {item.label}
+  </a>
+) : (
+  <span
+    role="link"
+    aria-disabled="true"
+    title={t(locale, "shell", "unavailable")}
+    class:list={["nav-item", placement, "pending"]}
+  >
+    {placement === "footer" && (
+      <span aria-hidden="true" class="dash">
+        –
+      </span>
+    )}
+    {item.label}
+  </span>
+)}
+<style>
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-size);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: var(--text-body-sm);
+    color: var(--color-foreground);
+  }
+  a:hover {
+    color: var(--color-highlight);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .pending {
+    color: var(--color-muted);
+  }
+  .header {
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+  .header[aria-current] {
+    background: var(--color-elevated);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .header[aria-current]::before {
+    content: "";
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--color-highlight);
+  }
+  .dash {
+    color: var(--color-secondary);
+  }
+</style>
