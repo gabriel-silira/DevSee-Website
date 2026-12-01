@@ -30,3 +30,7 @@ As durações de interação, entrada e stagger passam a 0 ms em movimento reduz
 ## Entrada do Hero da Home
 
 O ambiente aparece no instante inicial. A chamada de status, o H1, a descrição, as ações e o smartphone começam aos 60, 120, 180, 240 e 300 ms. Cada entrada dura 500 ms com `--ease-entrance`. O ambiente usa opacidade. Os demais elementos combinam opacidade e deslocamento de 12 px até a posição final. A composição se estabiliza em 800 ms. A animação CSS ocorre ao carregar a página e a rolagem comum preserva a posição final. Com `prefers-reduced-motion: reduce`, a composição já aparece completa. Nenhum script ou temporizador controla a visibilidade.
+
+## Etapa 06 — Brand Film
+
+A navegação para #brand-film usa a âncora nativa e o recuo global do Header. O pôster e o controle são estáticos, inclusive com movimento reduzido. Som e movimento do filme começam por ação explícita.

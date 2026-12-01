@@ -65,6 +65,18 @@ export const ptBR = {
     implemented: "Implementado",
   },
   metadata: { title: "DevSee — Veja o que os devs criam.", description },
+  film: {
+    eyebrow: "O FILME DA MARCA",
+    heading: "Esta é a DevSee.",
+    description:
+      "Todo projeto começa em algum lugar. É aqui que começa a nossa jornada.",
+    play: "Reproduzir o filme oficial da DevSee",
+    label: "Filme oficial da DevSee",
+    type: "Filme da marca",
+    loading: "Carregando o filme…",
+    error:
+      "Não foi possível carregar o vídeo. Selecione Reproduzir para tentar novamente.",
+  },
   hero: {
     eyebrow: "CONSTRUINDO EM PÚBLICO",
     lead: "Veja o que os",

@@ -1,5 +1,7 @@
 ---
 import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import BrandFilm from "./brand-film/BrandFilm.astro";
+import { brandFilm } from "@/data/navigation";
 import Hero from "./hero/Hero.astro";
 import { localeFromPath } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -10,7 +12,8 @@ const locale = localeFromPath(Astro.url.pathname);
   title={t(locale, "metadata", "title")}
   description={t(locale, "hero", "description")}
   page={{ route: "home" }}
-  anchors={["page-title"]}
+  anchors={["page-title", brandFilm.sectionId]}
 >
   <Hero {locale} />
+  <BrandFilm {locale} />
 </WebsiteLayout>

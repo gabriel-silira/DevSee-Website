@@ -31,3 +31,7 @@ A relação editorial futura usa `translationKey` para agrupar traduções publi
 O inglês segue literalmente o briefing da etapa 05. Em português, a composição usa “CONSTRUINDO EM PÚBLICO · V0.1”, “Veja o que os devs criam.” e “Uma rede social para desenvolvedores e makers descobrirem projetos, compartilharem código e acompanharem jornadas reais de desenvolvimento.” O destaque recai em “devs criam.”. A descrição localizada da imagem identifica o post do Tiny Rover. Título, descrição, chamada de status e texto alternativo em português seguem para revisão editorial.
 
 Os rótulos de ação já existentes são “Entrar na lista de espera”, “Assistir ao filme” e “Ver o roadmap”. A legenda usa o status do produto e a versão centralizados. A captura mantém o conteúdo original e o Footer conserva o slogan oficial em inglês.
+
+## Etapa 06 — Brand Film
+
+A seção usa “THE OFFICIAL BRAND FILM”, “This is DevSee.” e a descrição aprovada na especificação. As propostas em português são “O FILME DA MARCA”, “Esta é a DevSee.” e “Todo projeto começa em algum lugar. É aqui que começa a nossa jornada.” O título da obra permanece “DevSee — The Beginning”. Play, carregamento e erro usam chaves de film. Os controles nativos seguem o idioma do navegador.

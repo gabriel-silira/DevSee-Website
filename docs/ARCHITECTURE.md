@@ -66,3 +66,7 @@ As duas fundações usam `WebsiteLayout.astro`. Ele entrega o Header e o Footer 
 ## Home da etapa 05
 
 As duas rotas públicas renderizam `HomePage.astro`, que obtém o idioma da URL, fornece os metadados ao WebsiteLayout e renderiza `home/hero/Hero.astro`. A composição usa HTML estático e o mockup compartilhado em `components/global/SmartphoneMockup.astro`. O feed passa pelo pipeline local de imagens do Astro durante o build. Header, Footer e seletor de idioma continuam compartilhados. A integração React está disponível para etapas futuras. Os componentes temporários FoundationPage e FoundationCheck foram removidos após a conferência das dependências.
+
+## Etapa 06 — Brand Film
+
+HomePage renderiza BrandFilm após Hero, dentro do WebsiteLayout existente. O HTML estático inclui a âncora, um picture responsivo, links MP4 e um único elemento video. O script local aprimora os links com reprodução na página.

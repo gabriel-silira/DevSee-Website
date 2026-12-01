@@ -73,3 +73,7 @@ Os caminhos `global/` acima são relativos a `src/components/`. LanguageSwitcher
 Importe `src/components/global/SmartphoneMockup.astro` e passe a captura importada como `src` e a descrição localizada como `alt`. Os metadados da imagem fornecem largura e altura intrínsecas. `size="standard"` limita a moldura a 14rem no celular e 16rem a partir de 48rem. `compact` limita a 13rem. A largura também respeita o espaço disponível. `lighting` ativa a elevação com luz discreta. Use `priority` na imagem principal da Home para carregamento imediato com prioridade alta. O comportamento padrão usa lazy loading. A legenda pertence à figura que usa o mockup.
 
 O TextLink aceita um destino indisponível. Nesse caso, emite um span com semântica de link desabilitado, fora da sequência de Tab. A mesma chamada passa a criar uma âncora quando recebe a URL publicada.
+
+## Etapa 06 — Brand Film
+
+BrandFilm recebe o locale da Home e usa Container e SectionHeading. O play é uma âncora acessível por teclado, inclusive com JavaScript desativado. A reprodução aprimorada transfere o foco ao vídeo nativo. Ao terminar ou falhar, o player volta ao pôster e devolve o foco ao acionador quando o vídeo o detinha.

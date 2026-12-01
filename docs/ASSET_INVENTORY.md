@@ -59,3 +59,7 @@ A autorização do responsável permitiu publicar cópias idênticas dos quatro 
 | Símbolo WebNest para uso futuro | `webnest-symbol.png`, original que já tem transparência | `webnest-symbol` |
 
 O horizontal transparente disponível contém o olho e a palavra DevSee. O horizontal com slogan incorporado existe nos originais opacos. O Footer usa o PNG transparente e exibe o slogan oficial como texto inglês uma única vez. A versão horizontal transparente com slogan incorporado segue pendente de fornecimento e aprovação. [Comparação e relatório](STAGE_04_1_REPORT.md)
+
+## Etapa 06 — Brand Film
+
+As três edições e os dois pôsteres foram verificados novamente com FFprobe, leitura das dimensões WebP e SHA-256. As resoluções, tamanhos, codecs e prioridades de reprodução constam no [inventário do filme](STAGE_06_REPORT.md).

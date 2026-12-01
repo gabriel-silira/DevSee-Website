@@ -1,0 +1,245 @@
+---
+import Play from "@lucide/astro/icons/play";
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import { brandFilm } from "@/data/navigation";
+import { product } from "@/data/product";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = (key: keyof typeof import("@/i18n/en").en.film) =>
+  t(locale, "film", key);
+const editions = ["portrait", "landscape"] as const;
+const base = "/videos/devsee-brand-film-";
+const poster = "/posters/devsee-brand-film-";
+---
+
+<section
+  id={brandFilm.sectionId}
+  class="film"
+  aria-labelledby="film-title"
+  tabindex="-1"
+>
+  <Container>
+    <SectionHeading
+      id="film-title"
+      heading={copy("heading")}
+      eyebrow={copy("eyebrow")}
+      description={copy("description")}
+      align="center"
+    />
+    <figure>
+      <div
+        class="screen"
+        data-film-player
+        data-loading={copy("loading")}
+        data-error={copy("error")}
+        data-webm={base + "landscape.webm"}
+      >
+        <picture>
+          <source
+            media="(max-width: 48rem) and (orientation: portrait)"
+            srcset={poster + "portrait.webp"}
+            width="720"
+            height="1280"
+          />
+          <img
+            src={poster + "landscape.webp"}
+            width="1280"
+            height="720"
+            alt=""
+            loading="lazy"
+          />
+        </picture>
+        {editions.map((edition) => (
+          <a
+            href={base + edition + ".mp4"}
+            class:list={["play", edition]}
+            data-edition={edition}
+            aria-label={copy("play")}
+          >
+            <Play aria-hidden="true" size={32} />
+          </a>
+        ))}
+        <video
+          hidden
+          controls
+          playsinline
+          preload="none"
+          tabindex="0"
+          aria-label={copy("label")}
+        ></video>
+        <p class="feedback" role="status"></p>
+      </div>
+      <figcaption>
+        <span lang="en">DevSee — The Beginning</span>
+        <span>
+          {copy("type")} · {product.version}
+        </span>
+      </figcaption>
+    </figure>
+  </Container>
+</section>
+<script>
+  for (const screen of document.querySelectorAll<HTMLElement>(
+    "[data-film-player]",
+  )) {
+    const video = screen.querySelector("video")!;
+    const feedback = screen.querySelector<HTMLElement>('[role="status"]')!;
+    const choices = Array.from(
+      screen.querySelectorAll<HTMLAnchorElement>("[data-edition]"),
+    );
+    function reset(message: string) {
+      if (!screen.dataset.active) return;
+      const restore = video === document.activeElement;
+      delete screen.dataset.active;
+      video.hidden = true;
+      video.removeAttribute("src");
+      video.load();
+      feedback.textContent = message;
+      if (restore)
+        choices.find((link) => link.getClientRects().length)?.focus();
+    }
+    for (const link of choices)
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        const edition = link.dataset.edition!;
+        screen.dataset.active = edition;
+        video.hidden = false;
+        video.src =
+          edition === "landscape" &&
+          !video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"') &&
+          video.canPlayType('video/webm; codecs="vp9, opus"')
+            ? screen.dataset.webm!
+            : link.href;
+        feedback.textContent = screen.dataset.loading!;
+        video.focus({ preventScroll: true });
+        video.play().catch((error) => {
+          if (error.name !== "AbortError") reset(screen.dataset.error!);
+        });
+      });
+    video.addEventListener("playing", () => {
+      feedback.textContent = "";
+    });
+    video.addEventListener("waiting", () => {
+      if (screen.dataset.active) feedback.textContent = screen.dataset.loading!;
+    });
+    video.addEventListener("pause", () => {
+      if (screen.dataset.active) feedback.textContent = "";
+    });
+    video.addEventListener("error", () => reset(screen.dataset.error!));
+    video.addEventListener("ended", () => reset(""));
+  }
+</script>
+<style>
+  .film {
+    padding-block: var(--space-12) var(--space-section);
+    background:
+      radial-gradient(
+        ellipse at 50% 64%,
+        color-mix(in srgb, var(--color-accent-secondary) 8%, transparent),
+        transparent 68%
+      ),
+      var(--color-page);
+  }
+  figure {
+    max-width: 64rem;
+    margin: var(--space-8) auto 0;
+  }
+  .screen {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 16/9;
+    width: 100%;
+    margin: auto;
+    background: var(--color-page);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      var(--shadow-floating);
+  }
+  .screen img,
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+  picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  video[hidden],
+  .screen[data-active] picture,
+  .screen[data-active] .play,
+  .play.portrait {
+    display: none;
+  }
+  .play {
+    position: absolute;
+    inset-inline-start: var(--space-4);
+    inset-block-end: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--color-page);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-accent);
+    box-shadow: var(--shadow-subtle);
+  }
+  .play:hover {
+    color: var(--color-highlight);
+  }
+  .feedback:not(:empty) {
+    position: absolute;
+    bottom: var(--space-12);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 95%;
+    background: var(--color-page);
+    color: var(--color-foreground);
+    padding: var(--space-2);
+    text-align: center;
+    pointer-events: none;
+    border-radius: var(--radius-sm);
+  }
+  figcaption {
+    margin-top: var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font: var(--text-technical)/1.6 var(--font-mono);
+    color: var(--color-secondary);
+  }
+  @media (max-width: 48rem) and (orientation: portrait) {
+    .screen:not([data-active="landscape"]) {
+      aspect-ratio: 9/16;
+      max-width: 23rem;
+    }
+    .screen:not([data-active]) .portrait {
+      display: grid;
+    }
+    .landscape {
+      display: none;
+    }
+    figure:has(.screen:not([data-active="landscape"])) {
+      max-width: 23rem;
+    }
+  }
+  .screen[data-active="portrait"] {
+    aspect-ratio: 9/16;
+    max-width: 23rem;
+  }
+</style>

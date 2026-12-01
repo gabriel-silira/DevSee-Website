@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **5/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **6/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -17,7 +17,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 03 | Foundation | Global components and i18n | Typed EN/PT dictionaries, locale routing, semantic buttons/cards/status and keyboard behavior. | Complete |
 | 04 | Foundation | Header, Footer and layouts | Shared navigation, locale switch preserving route, version source, footer credits, responsive keyboard menu. | Technically complete · transparent layout pending visual approval |
 | 05 | Home | Immersive Hero | Approved copy, real asset or explicitly labeled dev placeholder, CTA/modal anchors, no overflow. | Technically complete · visual approval pending |
-| 06 | Home | Responsive Brand Film | Poster, one source on demand, controls, correct orientation, modal focus and reduced motion. | Not started |
+| 06 | Home | Responsive Brand Film | Poster, one source on demand, native controls, responsive orientation, keyboard focus and reduced motion. | Technically complete · visual approval pending |
 | 07 | Home | About and Core Features | Three audiences and 6 bento cards; truthful prototype status and links. | Not started |
 | 08 | Home | App Showcase | Six real screens or dev-only labeled placeholders; scroll without trapping, mobile tabs. | Not started |
 | 09 | Home | Building in Public and Roadmap Preview | Published-only DevLogs and first four milestones from shared data, correct status. | Not started |
@@ -56,3 +56,7 @@ The Stage 04 layouts now use the existing transparent artwork. The horizontal lo
 ## Stage 05 — Immersive Hero
 
 Technically completed on 2026-12-01. Both localized Home pages present the authentic prototype with a responsive smartphone mockup. The foundation counter was removed. Eight tests, Astro checks, lint, formatting, build, 32 Edge viewport checks and 46 file hashes passed. Implementation is **5/20**. Visual and Portuguese editorial review are pending. Stage 06 awaits explicit authorization. [Report and visual evidence](STAGE_05_REPORT.md)
+
+## Stage 06 — Responsive Brand Film
+
+Technically completed on 2026-12-01. Localized anchor, poster-first responsive playback and keyboard navigation verified. Nine tests passed, 32 browser combinations passed and 46 hashes matched. Implementation is **6/20**. Stage 07 awaits authorization. [Report and review captures](STAGE_06_REPORT.md)

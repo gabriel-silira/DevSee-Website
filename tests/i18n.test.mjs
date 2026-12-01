@@ -207,10 +207,23 @@ test("Hero headlines, localized feed descriptions and unpublished actions", () =
       title,
     );
     assert.match(t(locale, "hero", "feedAlt"), /Tiny Rover/);
-    for (const id of ["film", "waitlist", "roadmap"])
+
+    for (const id of ["waitlist", "roadmap"])
       assert.equal(
         navigationItem(id, locale, { route: "home" }).href,
         undefined,
       );
+  }
+});
+
+test("Brand Film section and localized Hero destinations share a stable anchor", () => {
+  for (const [locale, heading] of [
+    ["en", "This is DevSee."],
+    ["pt-br", "Esta é a DevSee."],
+  ]) {
+    const item = navigationItem("film", locale, { route: "home" });
+    assert.equal(item.href, localizedPath(locale, "home") + "#brand-film");
+    assert.equal(item.label, t(locale, "actions", "film"));
+    assert.equal(t(locale, "film", "heading"), heading);
   }
 });

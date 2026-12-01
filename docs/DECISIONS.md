@@ -53,3 +53,7 @@ O responsável autorizou o uso das variantes transparentes existentes. O Header 
 O Hero ocupa duas colunas a partir de 48rem. No celular, texto e ações precedem o smartphone. A legenda de status flutua abaixo da moldura para manter a navegação do aplicativo visível. Os dois contornos e a luz ao redor do aparelho são decorativos e usam CSS.
 
 O filme ganha um destino localizado quando o player acessível existir na etapa 06. A seção deverá funcionar como destino estático e a ação poderá abrir o player compartilhado. A lista de espera usa o registro da seção da etapa 10. O CTA de roadmap aponta para a página completa prevista na etapa 12, conforme a especificação aprovada. A prévia da etapa 09 terá seu próprio lugar na Home. Até a publicação dos destinos, os três controles informam indisponibilidade. [Relatório da etapa](STAGE_05_REPORT.md)
+
+## Etapa 06 — Brand Film
+
+O briefing da etapa 06 definiu navegação nativa para a seção pelo CTA do Hero. Isso substitui a proposta anterior de modal. A edição vertical atende janelas em retrato de até 48rem, com largura visual máxima de 23rem. Após o play, a edição permanece selecionada mesmo em pausa, rotação ou tela cheia. Ao terminar, a próxima sessão usa a condição atual. O MP4 é a primeira escolha pelo tamanho e compatibilidade. O WebM horizontal é alternativa quando o navegador informa não suportar H.264/AAC.

@@ -23,7 +23,7 @@ export const footerNavigation = {
 export type Destination =
   StaticRoute | "film" | "waitlist" | "webnest" | "instagram";
 export const waitlist = { sectionId: "waitlist", available: false };
-export const brandFilm = { sectionId: "brand-film", available: false };
+export const brandFilm = { sectionId: "brand-film", available: true };
 export function activeState(
   route: StaticRoute,
   page: PageRef,

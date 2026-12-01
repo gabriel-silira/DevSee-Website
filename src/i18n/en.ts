@@ -64,6 +64,17 @@ export const en = {
     implemented: "Implemented",
   },
   metadata: { title: "DevSee — See what devs build.", description },
+  film: {
+    eyebrow: "THE OFFICIAL BRAND FILM",
+    heading: "This is DevSee.",
+    description:
+      "Every project starts somewhere. This is where our journey begins.",
+    play: "Play the official DevSee film",
+    label: "Official DevSee film",
+    type: "Brand Film",
+    loading: "Loading film…",
+    error: "The video could not load. Select Play to try again.",
+  },
   hero: {
     eyebrow: "BUILDING IN PUBLIC",
     lead: "See what",
