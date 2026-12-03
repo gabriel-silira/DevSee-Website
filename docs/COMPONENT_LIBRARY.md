@@ -99,3 +99,7 @@ CreatorPanel usa o perfil central, um ícone de função ou BrandLogo e links Te
 ## Etapa 11 — Features
 
 FeaturesPage usa WebsiteLayout, VersionBadge, StatusBadge, GradientText, Button e TextLink. ExperienceSection resolve cada imagem, texto alternativo e marco a partir de dados tipados. FeatureNavigation usa cinco links de fragmento e indica a localização atual por sublinhado e aria-current.
+
+## Etapa 12 — Roadmap
+
+ThePathForward usa CSS para a geometria, os marcadores e o traço que mantém o gradiente ao fim da animação. VersionExplorer combina links nativos de versão, títulos e badges. Timelines, painéis e visão geral reutilizam os rótulos de marco e os estados existentes.

@@ -223,6 +223,31 @@ export const en = {
     profile: "Profiles",
     discover: "Discover",
   },
+  path: {
+    title: "The future is being built.",
+    intro:
+      "Explore our vision for DevSee, follow our progress, and discover what’s coming next.",
+    overview: "Where DevSee stands today",
+    current: "Current milestone",
+    next: "Up next",
+    target: "Long-term goal",
+    timeline: "Development timeline",
+    explorer: "Version Explorer",
+    scope: "Milestone scope",
+    features: "Related experiences",
+    path: "The Path Forward",
+    direction:
+      "These milestones describe the current direction of the app. Their scope may evolve as we build.",
+    prototype:
+      "The prototype demonstrates six screens with local data. Production services are planned for later milestones.",
+    principle: "Security and privacy are part of every milestone.",
+    beta: "Beta participation will depend on invitations. Joining the waitlist does not guarantee access.",
+    public:
+      "The first public release is a development goal. A release date has yet to be announced.",
+    meta: "Roadmap — DevSee",
+    select: "Choose a version",
+    journal: "Explore our DevLogs",
+  },
   metadata: { title: "DevSee — See what devs build.", description },
   film: {
     eyebrow: "THE OFFICIAL BRAND FILM",

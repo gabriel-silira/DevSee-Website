@@ -18,7 +18,7 @@ O inglês é o idioma padrão. A URL seleciona o idioma e o Astro pré-renderiza
 | --- | --- | --- | --- |
 | home | `/` | `/pt-br/` | Fundação publicada no build local |
 | features | `/features` | `/pt-br/features` | Implementada no build estático |
-| roadmap | `/roadmap` | `/pt-br/roadmap` | Contrato futuro |
+| roadmap | `/roadmap` | `/pt-br/roadmap` | Implementada no build estático |
 | devlogs | `/devlogs` | `/pt-br/devlogs` | Contrato futuro |
 | changelog | `/changelog` | `/pt-br/changelog` | Contrato futuro |
 | about | `/about` | `/pt-br/about` | Contrato futuro |
@@ -67,3 +67,7 @@ O namespace `hero` reúne a chamada de status, as duas partes do H1, a descriç�
 ## Etapa 11 — Features
 
 O grupo experience contém o título, as chamadas e os parágrafos exclusivos de Features. Os nomes de recursos, textos alternativos, marcos e estados vêm dos grupos existentes. O seletor mantém a página equivalente. Com JavaScript ele também preserva os cinco fragmentos conhecidos.
+
+## Etapa 12 — Roadmap
+
+O grupo path contém os textos do Hero, da visão geral e dos controles do explorador. Os dez nomes e escopos continuam no grupo roadmap. O seletor de idioma reconhece os dez fragmentos. Com scripting desativado, o link estático abre a página equivalente.

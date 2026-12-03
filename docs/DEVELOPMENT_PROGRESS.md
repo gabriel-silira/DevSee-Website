@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **11/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **12/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -23,7 +23,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 09 | Home | Building in Public and Roadmap Preview | Published-only DevLogs and first four milestones from shared data, correct status. | Technically complete · visual approval pending |
 | 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Technically complete · visual approval pending |
 | 11 | Internal | Features | Approved C/A, all feature sections, navigation and milestone status. | Technically complete · visual approval pending |
-| 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Not started |
+| 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Technically complete · visual approval pending |
 | 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Not started |
 | 14 | Internal | Changelog | App only, verified entries, version links, grouped changes and filters. | Not started |
 | 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Not started |
@@ -80,3 +80,7 @@ Technically complete on 2026-12-03. Both localized Home pages contain all eleven
 ## Etapa 11 — Features
 
 Stage 11 technically complete. Both localized Features pages are included in the static build. Overall progress is **11/20**, with all eleven Home sections implemented. Visual and editorial review are pending. Stage 12 requires explicit authorization. [Report](STAGE_11_REPORT.md).
+
+## Etapa 12 — Roadmap
+
+Technically complete on 2026-12-03. Home, Features and Roadmap are available in both locales. Website progress is **12/20**. The Roadmap and The Path Forward await visual and editorial approval. Stage 13 requires explicit authorization. [Report and recordings](STAGE_12_REPORT.md).

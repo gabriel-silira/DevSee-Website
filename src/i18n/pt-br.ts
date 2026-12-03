@@ -227,6 +227,31 @@ export const ptBR = {
     profile: "Perfis",
     discover: "Descobrir",
   },
+  path: {
+    title: "O futuro está sendo construído.",
+    intro:
+      "Conheça a visão da DevSee, acompanhe o progresso do aplicativo e descubra os próximos passos.",
+    overview: "Onde a DevSee está hoje",
+    current: "Marco atual",
+    next: "Próxima etapa",
+    target: "Objetivo de longo prazo",
+    timeline: "Linha do tempo do desenvolvimento",
+    explorer: "Explore as versões",
+    scope: "Escopo do marco",
+    features: "Experiências relacionadas",
+    path: "O caminho à frente",
+    direction:
+      "Os marcos descrevem a direção atual do aplicativo. O escopo pode evoluir durante o desenvolvimento.",
+    prototype:
+      "O protótipo demonstra seis telas com dados locais. Os serviços de produção estão previstos para etapas posteriores.",
+    principle: "Segurança e privacidade fazem parte de todas as etapas.",
+    beta: "A participação no beta dependerá de convites. Entrar na lista de espera não garante acesso.",
+    public:
+      "A primeira versão pública é um objetivo de desenvolvimento. A data de lançamento ainda não foi anunciada.",
+    meta: "Roadmap — DevSee",
+    select: "Selecione uma versão",
+    journal: "Explore nossos DevLogs",
+  },
   metadata: { title: "DevSee — Veja o que os devs criam.", description },
   film: {
     eyebrow: "O FILME DA MARCA",

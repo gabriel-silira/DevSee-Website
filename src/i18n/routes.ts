@@ -28,6 +28,7 @@ export type PageRef =
 const published: Partial<Record<StaticRoute, readonly Locale[]>> = {
   home: supportedLocales,
   features: supportedLocales,
+  roadmap: supportedLocales,
 };
 export function localizedPath(locale: Locale, route: StaticRoute): string {
   return (locale === defaultLocale ? "/" : `/${locale}/`) + paths[route];

@@ -92,3 +92,7 @@ HomePage monta MeetTheCreators e WaitlistSection após RoadmapPreview e registra
 ## Etapa 11 — Features
 
 As duas rotas usam FeaturesPage. ExperienceSection associa chaves da Home às telas do Showcase e aos IDs do roadmap. StatusBadge lê o estado do marco. As seis imagens WebP passam pelo SmartphoneMockup com dimensões intrínsecas, derivados responsivos e carregamento tardio. FeatureNavigation acrescenta um script exclusivo da página.
+
+## Etapa 12 — Roadmap
+
+RoadmapPage compõe o Hero, a trajetória, a visão geral, a linha do tempo, VersionExplorer e o convite final. A ordem, o estado e os fragmentos usam os registros de src/data/roadmap.ts. As associações inversas de recursos são derivadas dos marcos de experiences. Os dois controladores do navegador atuam sobre HTML estático e operam de forma independente.

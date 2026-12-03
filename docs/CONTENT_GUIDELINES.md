@@ -57,3 +57,7 @@ Os créditos usam os mesmos perfis e verbos que o rodapé. Preservar “Founded 
 ## Etapa 11 — Features
 
 O texto inglês da abertura, os cinco títulos e a hierarquia de Projetos e DevLogs seguem PAGE_SPECIFICATIONS. Os novos parágrafos, a chamada da navegação e as traduções propostas em português aguardam revisão. Os textos situam as seis capturas no protótipo v0.1. O diário de um projeto no app e o futuro diário editorial do site têm públicos e finalidades distintos.
+
+## Etapa 12 — Roadmap
+
+O roadmap comunica a evolução do aplicativo. A descrição de abertura em inglês vem da especificação. As mensagens sobre escopo variável, segurança e privacidade durante o desenvolvimento, convites beta e objetivo de lançamento seguem para revisão, assim como o texto novo em português. O protótipo concluído representa interfaces com dados locais.

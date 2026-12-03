@@ -16,7 +16,7 @@ CSS/SVG primeiro; Motion em islands quando necessário. Durações propostas: mi
 | DevLogs, artigos, Changelog, legal | Movimento mínimo; leitura prioritária |
 
 ## The Path Forward (aprovada)
-Hero Roadmap. Linha luminosa parte da v0.1 e percorre todos os pontos v0.2…v0.9, termina v1.0. Gradiente mint/purple/blue. 0–0.3s revelar hero; 0.3–0.6s v0.1; 0.6–1s v0.2; 1–2.4s demais pontos; 2.4–2.7s v1.0; 2.7–3s estabilizar. SVG path drawing + pulso discreto. Desktop horizontal; mobile vertical simplificado; replay manual, sem loop. Status finais reais: v0.1 completed, v0.2 up next, demais planned e v1.0 target; iluminar não significa concluir. Sem bloqueio.
+Hero Roadmap. Linha luminosa parte da v0.1 e percorre todos os pontos v0.2…v0.9, termina v1.0. Gradiente mint/purple/blue. 0–0.3s revelar hero; 0.3–0.6s v0.1; 0.6–1s v0.2; 1–2.4s demais pontos; 2.4–2.7s v1.0; 2.7–3s estabilizar. Traço em CSS com pulso discreto. Desktop horizontal e mobile vertical. Uma execução na abertura, com o gradiente preenchido ao final. Status finais reais: v0.1 completed, v0.2 up next, demais planned e v1.0 target; iluminar não significa concluir. Sem bloqueio.
 
 ## Searching for Signal (aprovada)
 404 com olho oficial substituindo zero em 4–olho–4. 0–0.3s símbolo, 0.3–1.3s scan luminosa, 1.3–1.7s revelar dígitos, 1.7–2.2s texto; estabilizar. CTA e identificação 404 disponíveis imediatamente (revelação decorativa não deve ocultar mensagem acessível). Sem loop, áudio ou glitch intenso; reduced motion estático; não alterar símbolo oficial.
@@ -54,3 +54,7 @@ As luzes e os círculos da seção de criadores são estáticos. Os CTAs usam â
 ## Etapa 11 — Features
 
 A navegação usa âncoras nativas e o comportamento de rolagem suave compartilhado, com navegação imediata para movimento reduzido. Em janelas de ao menos 60rem por 36rem, a barra secundária permanece sob o Header. O script mede sua altura e atualiza a indicação de seção durante a rolagem. Em telas pequenas, baixas ou com JavaScript desativado, a lista ocupa o fluxo normal.
+
+## Etapa 12 — Roadmap
+
+The Path Forward dura 3.000 ms. A estrutura e o texto aparecem imediatamente. O traço parte de v0.1, alcança v1.0 a 2.400 ms e conserva o gradiente preenchido. Um pulso de 300 ms identifica cada passagem. Apenas a camada decorativa muda. Em fragmentos diretos, o foco inicial é a versão solicitada. Com movimento reduzido ou scripting indisponível a trajetória exibe o gradiente estático. A consulta de contêiner muda o eixo até 40rem. [Evidências](STAGE_12_REPORT.md).

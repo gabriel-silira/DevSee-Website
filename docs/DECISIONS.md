@@ -77,3 +77,7 @@ Mantivemos a atribuição compartilhada, o texto BEHIND DEVSEE e os oito interes
 ## Etapa 11 — Features
 
 Foram mantidos os títulos aprovados de Code Sharing e Community. A navegação móvel usa links que quebram em linhas. Projetos e DevLogs têm a mesma prioridade. A versão e o estado funcional vêm do roadmap existente. A otimização das três marcas PNG fica registrada para a etapa 19, com dimensões responsivas, derivados WebP transparentes e comparação de fidelidade visual.
+
+## Etapa 12 — Roadmap
+
+Os fragmentos usam as versões da especificação (#v0.1 a #v1.0). Links nativos sustentam o fallback. Durante a seleção aprimorada o histórico e a tradução acompanham a versão e o controle conserva o foco. A abertura é executada uma vez por visita e conserva o gradiente preenchido. A trajetória horizontal muda para vertical em contêineres estreitos e os dez detalhes continuam disponíveis sem JavaScript.

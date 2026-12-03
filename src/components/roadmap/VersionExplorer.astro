@@ -1,0 +1,192 @@
+---
+import { roadmap } from "@/data/roadmap";
+import { experiences } from "@/data/home-sections";
+import { publishedPath } from "@/i18n/routes";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const features = publishedPath(locale, { route: "features" });
+---
+
+<section
+  data-explorer
+  class="py-section border-t border-border"
+  aria-labelledby="versions-title"
+>
+  <h2 id="versions-title" class="text-h2 font-display">
+    {t(locale, "path", "explorer")}
+  </h2>
+  <nav
+    aria-label={t(locale, "path", "select")}
+    class="choices flex flex-wrap gap-2"
+  >
+    {roadmap.map((m) => (
+      <a
+        href={"#" + m.version}
+        class="rounded-sm border border-border-interactive px-3 font-mono"
+      >
+        {m.version}
+      </a>
+    ))}
+  </nav>
+  <div class="panels">
+    {roadmap.map((m) => {
+      const links = experiences.filter((x) =>
+        x.milestones.some((ref) => ref === m.id),
+      );
+      const note = (
+        {
+          beginning: "prototype",
+          trust: "principle",
+          earlyAccess: "beta",
+          launch: "public",
+        } as Partial<
+          Record<typeof m.id, "prototype" | "principle" | "beta" | "public">
+        >
+      )[m.id];
+      return (
+        <article
+          id={m.version}
+          class="panel rounded-lg bg-surface border border-border"
+          aria-labelledby={"detail-" + m.id}
+        >
+          <div class="panel-content">
+            <div class="panel-intro">
+              <div class="flex flex-wrap gap-2">
+                <VersionBadge version={m.version} />
+                <StatusBadge status={m.status} {locale} />
+              </div>
+              <h3 class="font-display text-h3" id={"detail-" + m.id}>
+                {t(locale, "roadmap", m.id)}
+              </h3>
+              <p class="text-body-lg">{t(locale, "roadmap", `${m.id}Body`)}</p>
+            </div>
+            <div class="panel-detail">
+              <h4 class="font-semibold">{t(locale, "path", "scope")}</h4>
+              <p class="text-secondary">
+                {t(locale, "roadmap", `${m.id}Scope`)}
+              </p>
+              {note && <p class="text-secondary">{t(locale, "path", note)}</p>}
+            </div>
+            {links.length > 0 && (
+              <div class="panel-detail">
+                <h4 class="font-semibold">{t(locale, "path", "features")}</h4>
+                <div class="flex flex-wrap gap-x-4 gap-y-2">
+                  {links.map((x) => (
+                    <TextLink href={features + "#" + x.id}>
+                      {x.key === "explore"
+                        ? t(locale, "experience", "discover")
+                        : t(locale, "features", x.key)}
+                    </TextLink>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+<style>
+  .choices {
+    margin-block: var(--space-6);
+  }
+  .panel {
+    padding: var(--space-card);
+  }
+  .panel-content,
+  .panel-intro,
+  .panel-detail {
+    display: grid;
+    justify-items: start;
+  }
+  .panel-content {
+    gap: var(--space-6);
+  }
+  .panel-intro {
+    gap: var(--space-3);
+  }
+  .panel-detail {
+    gap: var(--space-2);
+  }
+  .choices a {
+    display: inline-grid;
+    place-items: center;
+    min-height: var(--target-size);
+  }
+  .choices a[aria-current] {
+    background: var(--color-surface);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (scripting: enabled) {
+    .panel {
+      display: none;
+    }
+    .panels[data-ready] > .panel {
+      display: none;
+    }
+    .panels[data-ready] > .panel[data-selected] {
+      display: block;
+    }
+    .panels:not([data-ready]) > .panel:target,
+    .panels:not([data-ready]):not(:has(:target)) > .panel:first-child {
+      display: block;
+    }
+  }
+</style>
+<script>
+  import { selectedVersion } from "@/data/roadmap";
+  const choices = document.querySelector<HTMLElement>(".choices");
+  if (choices) {
+    const anchors = choices.querySelectorAll<HTMLAnchorElement>("a");
+    const panels = document.querySelector<HTMLElement>(".panels")!;
+    const sync = () => {
+      const selected = selectedVersion(location.hash);
+      panels.dataset.ready = "";
+      for (const panel of panels.children)
+        panel.toggleAttribute("data-selected", panel.id === selected);
+      for (const a of anchors) {
+        if (a.hash === "#" + selected)
+          a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+    };
+    choices.addEventListener("click", (e) => {
+      if (
+        !(e.target instanceof Element) ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return;
+      const a = e.target.closest("a");
+      if (!a) return;
+      e.preventDefault();
+      if (a.hash !== location.hash) {
+        const oldURL = location.href;
+        history.pushState(null, "", a.hash);
+        window.dispatchEvent(
+          new HashChangeEvent("hashchange", { oldURL, newURL: location.href }),
+        );
+      }
+    });
+    addEventListener("hashchange", sync);
+    sync();
+  }
+</script>

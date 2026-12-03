@@ -12,6 +12,26 @@ import {
   editorialPlan,
   journalId,
 } from "../src/data/editorial-previews.ts";
+import { selectedVersion } from "../src/data/roadmap.ts";
+test("Explorer fragments, status and translated roadmap destinations", () => {
+  assert.equal(selectedVersion("#unknown"), "v0.1");
+  assert.equal(selectedVersion(""), "v0.1");
+  for (const m of roadmap) {
+    assert.equal(selectedVersion("#" + m.version), m.version);
+  }
+  for (const locale of ["en", "pt-br"]) {
+    const page = { route: "roadmap" };
+    assert.equal(navigationItem("roadmap", locale, page).current, "page");
+    assert.deepEqual(switchDestination(locale, page), {
+      href: localizedPath(locale, "roadmap"),
+      equivalent: true,
+    });
+    assert.equal(
+      navigationItem("waitlist", locale, page).href,
+      localizedPath(locale, "home") + "#waitlist",
+    );
+  }
+});
 import { roadmap, previewMilestones, roadmapId } from "../src/data/roadmap.ts";
 import { product } from "../src/data/product.ts";
 
@@ -74,12 +94,12 @@ test("App roadmap has ten ordered milestones and only the first four on Home", (
       for (const suffix of ["", "Body", "Scope"])
         assert.ok(t(locale, "roadmap", id + suffix).trim());
 });
-test("Journal and roadmap CTAs wait for localized destinations", () => {
+test("Journal waits for publication while roadmap is available", () => {
   for (const locale of ["en", "pt-br"])
     for (const route of ["devlogs", "roadmap"]) {
       assert.equal(
         navigationItem(route, locale, { route: "home" }).href,
-        undefined,
+        route === "roadmap" ? localizedPath(locale, route) : undefined,
       );
       assert.equal(
         localizedPath(locale, route),
@@ -213,14 +233,7 @@ test("localized formatting is independent of host time zone", () => {
   assert.equal(formatNumber("pt-br", 1234.5), "1.234,5");
 });
 test("planned routes are addressable contracts, only real counterparts are linked", () => {
-  for (const route of [
-    "roadmap",
-    "devlogs",
-    "about",
-    "changelog",
-    "privacy",
-    "terms",
-  ]) {
+  for (const route of ["devlogs", "about", "changelog", "privacy", "terms"]) {
     assert.equal(localizedPath("pt-br", route), "/pt-br/" + route);
     assert.equal(publishedPath("en", { route }), undefined);
     assert.deepEqual(switchDestination("pt-br", { route }), {
@@ -295,7 +308,7 @@ test("shared navigation resolves localized destinations and current sections", (
     const home = navigationItem("home", locale, { route: "home" });
     assert.equal(home.href, localizedPath(locale, "home"));
     assert.equal(home.current, "page");
-    for (const route of primaryNavigation.slice(2)) {
+    for (const route of primaryNavigation.slice(3)) {
       const item = navigationItem(route, locale, { route: "home" });
       assert.equal(item.href, undefined);
       assert.equal(item.current, undefined);
@@ -336,7 +349,7 @@ test("footer and CTA share availability and approved destinations", () => {
         item.href,
         id === "waitlist"
           ? localizedPath(locale, "home") + "#waitlist"
-          : id === "features"
+          : id === "features" || id === "roadmap"
             ? localizedPath(locale, id)
             : external[id],
       );
@@ -371,7 +384,7 @@ test("Hero headlines, localized feed descriptions and unpublished actions", () =
     for (const id of ["roadmap"])
       assert.equal(
         navigationItem(id, locale, { route: "home" }).href,
-        undefined,
+        localizedPath(locale, "roadmap"),
       );
   }
 });

@@ -1,0 +1,199 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import PathForward from "./ThePathForward.astro";
+import VersionExplorer from "./VersionExplorer.astro";
+import { roadmap, currentMilestone } from "@/data/roadmap";
+import { navigationItem } from "@/data/navigation";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const page = { route: "roadmap" } as const;
+const next = roadmap.find((m) => m.status === "next")!;
+const target = roadmap[roadmap.length - 1];
+const summary = [
+  [currentMilestone, "current"],
+  [next, "next"],
+  [target, "target"],
+] as const;
+const join = navigationItem("waitlist", locale, page);
+---
+
+<WebsiteLayout
+  title={t(locale, "path", "meta")}
+  description={t(locale, "path", "intro")}
+  {page}
+  anchors={[
+    "page-title",
+    "timeline",
+    "versions-title",
+    ...roadmap.map((m) => m.version),
+  ]}
+>
+  <div class="wrap-anywhere">
+    <div class="opening">
+      <Container>
+        <Eyebrow>{t(locale, "roadmap", "eyebrow")}</Eyebrow>
+        <h1 id="page-title" class="font-display text-h1 my-4">
+          {t(locale, "path", "title")}
+        </h1>
+        <p class="text-body-lg text-secondary max-w-(--measure-copy) mb-6">
+          {t(locale, "path", "intro")}
+        </p>
+        <PathForward {locale} />
+      </Container>
+    </div>
+    <Container>
+      <section class="py-section" aria-labelledby="overview-title">
+        <h2 id="overview-title" class="text-h2 font-display">
+          {t(locale, "path", "overview")}
+        </h2>
+        <p class="text-secondary mt-4 max-w-(--measure-copy)">
+          {t(locale, "path", "prototype")}
+        </p>
+        <ul class="summary mt-8">
+          {summary.map(([m, label]) => (
+            <li class="border-t border-border py-4">
+              <p class="font-mono text-technical text-secondary">
+                {t(locale, "path", label)}
+              </p>
+              <h3 class="font-display text-h4 my-3">
+                {m.version} · {t(locale, "roadmap", m.id)}
+              </h3>
+              <StatusBadge status={m.status} {locale} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section
+        id="timeline"
+        aria-labelledby="timeline-title"
+        class="border-t border-border py-section"
+      >
+        <h2 id="timeline-title" class="text-h2 font-display">
+          {t(locale, "path", "timeline")}
+        </h2>
+        <p class="text-secondary mt-4">{t(locale, "path", "direction")}</p>
+        <ol role="list" class="timeline mt-8">
+          {roadmap.map((m) => (
+            <li class={m.status}>
+              <span class="node" aria-hidden="true"></span>
+              <div>
+                <VersionBadge version={m.version} />
+                <h3 class="font-display text-h4 my-2">
+                  {t(locale, "roadmap", m.id)}
+                </h3>
+                <StatusBadge status={m.status} {locale} />
+              </div>
+              <div>
+                <p>{t(locale, "roadmap", `${m.id}Body`)}</p>
+                <p class="text-secondary mt-1">
+                  {t(locale, "roadmap", `${m.id}Scope`)}
+                </p>
+                <TextLink href={"#" + m.version} arrow="right">
+                  {t(locale, "roadmap", "details")} {m.version}
+                </TextLink>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <VersionExplorer {locale} />
+    </Container>
+    <section class="py-section text-center bg-surface">
+      <Container>
+        <h2 class="text-h2 font-display">{t(locale, "waitlist", "heading")}</h2>
+        <p class="text-secondary my-4">
+          {t(locale, "waitlist", "unavailable")}
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <Button href={join.href}>{join.label}</Button>
+          <TextLink
+            href={navigationItem("devlogs", locale, page).href}
+            title={t(locale, "shell", "unavailable")}
+          >
+            {t(locale, "path", "journal")}
+          </TextLink>
+        </div>
+      </Container>
+    </section>
+  </div>
+</WebsiteLayout>
+<style>
+  .opening {
+    padding-block: var(--space-10);
+    background: radial-gradient(
+      ellipse at 75% 0%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 65%
+    );
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-6);
+  }
+  .timeline {
+    max-width: 64rem;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    padding: 0 0 var(--space-8) var(--space-10);
+  }
+  .timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: -0.5rem;
+    left: 0.45rem;
+    width: 2px;
+    background: var(--color-border-elevated);
+  }
+  .node {
+    position: absolute;
+    top: 0.4rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-page);
+    border: 2px solid var(--color-secondary);
+    border-radius: 50%;
+  }
+  .completed .node {
+    background: var(--color-highlight);
+    border-color: var(--color-highlight);
+  }
+  .next .node {
+    border-color: var(--color-accent);
+    border-radius: 2px;
+  }
+  @media (min-width: 48rem) {
+    .timeline li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+    .timeline li > div {
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+  @media (max-width: 28rem) {
+    .opening h1 {
+      min-block-size: 2lh;
+    }
+    .opening :global(.text-body-lg) {
+      min-block-size: 4lh;
+    }
+    :global(html[lang="pt-BR"]) .opening h1 {
+      min-block-size: 3lh;
+    }
+  }
+</style>

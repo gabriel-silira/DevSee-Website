@@ -18,4 +18,10 @@ export const roadmap = [
 ] as const;
 export const currentMilestone = roadmap[0];
 export type Milestone = (typeof roadmap)[number] & { completedAt?: string };
+export function selectedVersion(fragment: string) {
+  return (
+    roadmap.find((m) => "#" + m.version === fragment)?.version ??
+    currentMilestone.version
+  );
+}
 export const previewMilestones = roadmap.filter((m) => m.home);

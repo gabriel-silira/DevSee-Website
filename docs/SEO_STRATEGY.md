@@ -15,3 +15,7 @@ As páginas iniciais em `/` e `/pt-br/` entregam títulos, descrições e atribu
 ## Etapa 11 — Features
 
 Features emite um H1 e título e descrição específicos por idioma. As páginas usam o contrato de rotas publicadas para canonical e hreflang. A emissão absoluta aguarda a configuração do domínio público.
+
+## Etapa 12 — Roadmap
+
+As duas páginas do Roadmap usam WebsiteLayout, o H1 localizado, título Roadmap — DevSee e descrições específicas por idioma. Os metadados absolutos dependem do domínio de produção. Fragmentos identificam versões dentro da mesma página.

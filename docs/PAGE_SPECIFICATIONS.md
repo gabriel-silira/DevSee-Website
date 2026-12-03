@@ -63,3 +63,7 @@ Após #roadmap-preview, #meet-the-creators apresenta a origem da ideia e a marca
 ## Etapa 11 — Features
 
 Projetos e DevLogs abrem a apresentação com espaço maior para texto e telas em lados alternados. Descobrir reúne duas telas e mantém os escopos separados de feed e busca. O convite final leva à lista localizada da Home. O link de roadmap aguarda a etapa 12.
+
+## Etapa 12 — Roadmap
+
+O Hero dispõe os dez marcos em uma linha horizontal ou vertical conforme o espaço do componente. A cronologia detalhada agrupa versão, estado, resumo e escopo em linhas legíveis. O explorador usa links de versão com fragmentos como #v0.4 e oferece acesso às experiências associadas em Features.
