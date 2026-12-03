@@ -85,3 +85,9 @@ AudienceCard recebe um identificador de público e um locale. Resolve a imagem i
 ## Etapa 08 — App Showcase
 
 O Showcase reutiliza SmartphoneMockup. O renderizador interno DeviceScreen compartilha dimensões, srcset, qualidade WebP e prioridade entre o Hero, a imagem inicial e as próximas telas. O Hero mantém a API anterior. Na apresentação compacta, seis botões nativos com nomes de tela permitem seleção direta. Em duas colunas, os mesmos botões selecionam o capítulo e o número destaca a posição atual.
+
+## Etapa 09 · Diário e marcos
+
+BuildingInPublic escolhe entre o aviso de ausência de publicações e a composição editorial. DevLogPreview recebe somente uma entrada publicável. A variante featured usa título maior e a coluna principal. A variante de apoio usa divisória e título menor. A imagem é opcional, com dimensões, alt localizado e carregamento tardio.
+
+RoadmapPreview monta uma lista ordenada. MilestoneCard combina VersionBadge (versão explícita ou atual por padrão), StatusBadge e details/summary com a versão no nome acessível. A partir de 64rem disponíveis, quatro colunas compartilham linhas via subgrid para alinhar os controles mesmo com textos de alturas diferentes. Abaixo disso, a sequência é vertical. TextLink segue a disponibilidade de navigationItem.

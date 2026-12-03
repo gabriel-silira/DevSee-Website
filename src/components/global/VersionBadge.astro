@@ -1,6 +1,10 @@
 ---
 import Badge from "../ui/Badge.astro";
 import { product } from "@/data/product";
+interface Props {
+  version?: string;
+}
+const { version = product.version } = Astro.props;
 ---
 
-<Badge>{product.version}</Badge>
+<Badge>{version}</Badge>

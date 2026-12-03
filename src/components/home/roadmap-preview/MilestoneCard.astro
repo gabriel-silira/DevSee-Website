@@ -1,0 +1,128 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import type { Milestone } from "@/data/roadmap";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import Check from "@lucide/astro/icons/check";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+interface Props {
+  locale: Locale;
+  milestone: Milestone;
+}
+const {
+  locale,
+  milestone: { id, status, version },
+} = Astro.props;
+---
+
+<li class={status}>
+  <span class="marker" aria-hidden="true">
+    {status === "completed" ? (
+      <Check size={18} />
+    ) : status === "next" ? (
+      <ArrowRight size={18} />
+    ) : null}
+  </span>
+  <div class="flex flex-wrap gap-2">
+    <VersionBadge {version} />
+    <StatusBadge {status} {locale} />
+  </div>
+  <h3 class="font-display text-h4 mt-4">{t(locale, "roadmap", id)}</h3>
+  <p class="mt-2 text-secondary">{t(locale, "roadmap", `${id}Body`)}</p>
+  <details>
+    <summary class="text-body-sm text-secondary cursor-pointer hover:text-highlight">
+      <span>
+        {t(locale, "roadmap", "details")}
+        <span class="sr-only"> {version}</span>
+      </span>
+    </summary>
+    <p class="text-body-sm text-secondary">
+      {t(locale, "roadmap", `${id}Scope`)}
+    </p>
+  </details>
+</li>
+<style>
+  li {
+    --ink: var(--color-secondary);
+    position: relative;
+    min-width: 0;
+    padding-inline-start: var(--space-12);
+  }
+  li:not(:last-child) {
+    padding-bottom: var(--space-10);
+  }
+  .completed {
+    --ink: var(--color-success);
+  }
+  .next {
+    --ink: var(--color-accent);
+  }
+  li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--space-4) - 1px);
+    top: var(--space-4);
+    height: 100%;
+    width: 2px;
+    background: var(--color-border-elevated);
+  }
+  .marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--space-8);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-page);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .completed .marker {
+    background: var(--ink);
+    color: var(--color-page);
+  }
+  .planned .marker::after {
+    content: "";
+    width: var(--space-2);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  summary {
+    width: fit-content;
+    max-width: 100%;
+    min-height: var(--target-size);
+    padding-block: var(--space-3);
+  }
+  @container milestones (min-width: 64rem) {
+    li > div {
+      justify-content: center;
+    }
+    li,
+    li:not(:last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      align-items: start;
+      text-align: center;
+      padding: var(--space-14) var(--space-3) 0;
+    }
+    .marker {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    li:not(:last-child)::before {
+      left: 50%;
+      top: calc(var(--space-4) - 1px);
+      width: 100%;
+      height: 2px;
+    }
+    summary {
+      margin-inline: auto;
+    }
+  }
+</style>

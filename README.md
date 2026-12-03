@@ -1,6 +1,6 @@
 # DevSee Website — Development Starter
 
-Especificação v1.0 · 30/11/2026 · planejamento visual aprovado, Hero, Brand Film, About, Core Features e App Showcase bilíngues implementados (8/20).
+Especificação v1.0 · 30/11/2026 · planejamento visual aprovado, Hero, Brand Film, About, Core Features, App Showcase, Building in Public e Roadmap Preview bilíngues implementados (9/20).
 
 Stage 00 organizou este workspace de preparação. Contém a documentação de referência e os assets recuperados e derivados web. O site tem repositório Git local próprio. Não sobrescreva arquivos existentes sem revisar.
 
@@ -8,7 +8,7 @@ Stage 00 organizou este workspace de preparação. Contém a documentação de r
 1. Abra a raiz do repositório `devsee-website`. Preserve o app e o motion em seus próprios repositórios.
 2. O Starter Pack já foi integrado à raiz com `docs/`, `public/` e `assets-review/`.
 3. Confira `docs/ASSET_INVENTORY.md`. Os arquivos em `assets-review/` são candidatos; não publicar até aprovação. Os masters de vídeo devem ficar guardados fora do site.
-4. As etapas 01 a 08 foram concluídas tecnicamente. Consulte os relatórios da fundação, do design system e da biblioteca bilíngue em `docs/`.
+4. As etapas 01 a 09 foram concluídas tecnicamente. Consulte os relatórios da fundação, do design system e da biblioteca bilíngue em `docs/`.
 5. Avance apenas com autorização explícita e atualize `docs/DEVELOPMENT_PROGRESS.md`.
 
 Hospedagem deliberadamente indefinida. Não criar projeto remoto, configurar adapter de produção, enviar e-mail real ou publicar nada nesta etapa. As páginas jurídicas finais dependem da infraestrutura real e revisão.
@@ -47,8 +47,12 @@ Execute `npm run test:i18n` para verificar dicionários, disponibilidade de rota
 
 As duas Homes usam Header, menu móvel e Footer. Consulte a [prévia de layouts em português](http://127.0.0.1:4341/pt-br/layouts), a [versão inglesa](http://127.0.0.1:4341/layouts) e o [relatório com as sete capturas](docs/STAGE_04_REPORT.md).
 
-O progresso de implementação é 8/20. O Header usa as variantes transparentes já existentes. O Footer combina a marca transparente com o slogan em texto. Consulte a [revisão visual da etapa 04.1](docs/STAGE_04_1_REPORT.md). O Hero aguarda aprovação visual. O filme aguarda aprovação visual. [Seção em português](http://127.0.0.1:4341/pt-br/#brand-film) · [Relatório da etapa 06](docs/STAGE_06_REPORT.md). [Relatório, capturas e gravação da etapa 05](docs/STAGE_05_REPORT.md).
+O progresso de implementação é 9/20. O Header usa as variantes transparentes já existentes. O Footer combina a marca transparente com o slogan em texto. Consulte a [revisão visual da etapa 04.1](docs/STAGE_04_1_REPORT.md). O Hero aguarda aprovação visual. O filme aguarda aprovação visual. [Seção em português](http://127.0.0.1:4341/pt-br/#brand-film) · [Relatório da etapa 06](docs/STAGE_06_REPORT.md). [Relatório, capturas e gravação da etapa 05](docs/STAGE_05_REPORT.md).
 
 Revise as novas seções [About](http://127.0.0.1:4341/pt-br/#about) e [Core Features](http://127.0.0.1:4341/pt-br/#core-features). O [relatório da etapa 07](docs/STAGE_07_REPORT.md) reúne as capturas, o texto para aprovação e os resultados de QA.
 
 O [App Showcase](http://127.0.0.1:4341/pt-br/#app-showcase) apresenta seis telas reais do protótipo. Consulte o [relatório da etapa 08](docs/STAGE_08_REPORT.md) para revisar a rolagem e a seleção manual.
+
+## Etapa 09 · Diário e roadmap
+
+[Construindo em público](http://127.0.0.1:4341/pt-br/#building-in-public) apresenta o diário enquanto as cinco pautas aguardam publicação. O [roadmap](http://127.0.0.1:4341/pt-br/#roadmap-preview) mostra os quatro primeiros marcos do app, com detalhes acessíveis sem JavaScript. [Relatório e capturas](docs/STAGE_09_REPORT.md).

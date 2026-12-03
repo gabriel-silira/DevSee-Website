@@ -42,3 +42,7 @@ Os retratos e o texto permanecem estáticos. Em browsers que suportam animaçõe
 ## Etapa 08 — App Showcase
 
 O App Showcase usa rolagem nativa. Um IntersectionObserver observa uma faixa de 2 px a 42% da altura útil abaixo do Header. Ao cruzar o topo de um capítulo nessa faixa, o controlador decodifica a imagem solicitada e mantém a anterior visível até a nova estar pronta. A anterior então desaparece em 240 ms (`--motion-hover`). A geração da solicitação descarta respostas atrasadas. A moldura permanece estável. Movimento reduzido faz a troca imediata após a decodificação. O movimento da página não altera foco nem dispara anúncios ao vivo.
+
+## Etapa 09 · Transição da Home
+
+O telefone termina dentro do Showcase. O diário e a sequência de marcos usam o fluxo normal, sem observadores, animação de progresso ou temporizadores. A linha e os marcadores são estáticos. Os detalhes abrem com controles nativos, inclusive com movimento reduzido. The Path Forward permanece reservado à página da etapa 12.

@@ -67,3 +67,7 @@ As três edições e os dois pôsteres foram verificados novamente com FFprobe, 
 ## Etapa 07 — About e Core Features
 
 As três ilustrações institucionais geradas por IA em `src/assets/images/` têm 1122 × 1402 px e representam situações de programação, robótica e estudo. Os cards apresentam o quadro completo. As seis capturas de `src/assets/screenshots/v0.1/` têm 1080 × 2400 px. O enquadramento dos trechos do Bento é feito por CSS. Os arquivos de origem mantêm seus hashes.
+
+## Etapa 09 · Tratamento editorial provisório
+
+Não há capas editoriais aprovadas. A ilustração linear de livro aberto em BuildingInPublic é um SVG decorativo embutido exclusivo do estado sem publicações. Desaparece quando há destaque. As marcas, capturas e pôsteres continuam aprovados para os usos existentes. Qualquer seleção como capa requer revisão na etapa 13. Nenhuma mídia externa ou alteração no manifesto. Evidências de navegador em [qa/stage-09](qa/stage-09/).

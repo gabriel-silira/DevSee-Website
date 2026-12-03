@@ -43,3 +43,9 @@ Os títulos e frases de About e Core Features em inglês seguem a especificaçã
 ## Etapa 08 — App Showcase
 
 O Showcase usa a abertura aprovada “A CLOSER LOOK / Take a look inside.” e a proposta “UM OLHAR MAIS DE PERTO / Conheça a DevSee por dentro.”. O identificador v0.1 acompanha a descrição de protótipo em cada idioma. Os seis textos de capítulo, alternativas às imagens e rótulos de navegação seguem para revisão editorial. As capturas conservam a interface original. [Texto bilíngue](STAGE_08_REPORT.md#revisão-editorial)
+
+## Etapa 09 · Revisão editorial
+
+A regra de publicação da Home prevalece sobre a sugestão de mostrar pautas futuras. As cinco continuam planejadas. #001 é a preferência de destaque, seguida das demais em ordem editorial. Na ausência de artigos, a Home informa “No DevLogs have been published yet.” ou “Ainda não publicamos nenhum DevLog.”. A conclusão do protótipo não publica um artigo. O estado planned pertence ao planejamento, draft fica fora da Home e published exige tradução com destino real e data verificada.
+
+Os títulos e textos de apoio em inglês vêm de PAGE_SPECIFICATIONS. O aviso, as traduções, os resumos e os detalhes de cada marco são propostas para [revisão bilíngue](STAGE_09_REPORT.md). A versão v1.0 permanece um objetivo planejado. Segurança, privacidade e acessibilidade acompanham todas as versões.

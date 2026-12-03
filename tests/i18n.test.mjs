@@ -1,3 +1,106 @@
+import { readFileSync } from "node:fs";
+import {
+  journalPreview,
+  editorialPlan,
+  journalId,
+} from "../src/data/editorial-previews.ts";
+import { roadmap, previewMilestones, roadmapId } from "../src/data/roadmap.ts";
+import { product } from "../src/data/product.ts";
+
+test("Only the five planned topics exist, with no public or draft cards", () => {
+  assert.deepEqual(
+    editorialPlan.map((s) => s.id),
+    ["001", "002", "003", "004", "005"],
+  );
+  assert.ok(editorialPlan.every((s) => s.status === "planned"));
+  assert.equal(editorialPlan.find((s) => s.featured).id, "001");
+  for (const locale of ["en", "pt-br"]) {
+    assert.deepEqual(journalPreview(locale), {
+      featured: undefined,
+      supporting: [],
+    });
+    for (const s of editorialPlan)
+      for (const key of [s.key, s.key + "Body", s.category])
+        assert.ok(t(locale, "journal", key).trim());
+  }
+});
+test("Only verified published translations enter the journal, with a single lead", () => {
+  const make = (i) => ({
+    ...editorialPlan[i],
+    status: "published",
+    publishedAt: new Date(0),
+    publishedSlugs: { en: "test-" + i },
+  });
+  const entries = [
+    make(1),
+    make(0),
+    { ...make(2), status: "draft" },
+    { ...make(3), status: "planned" },
+    { ...make(4), publishedSlugs: { en: "../bad" } },
+    { ...make(4), publishedAt: new Date(NaN) },
+  ];
+  const { featured, supporting } = journalPreview("en", entries);
+  assert.equal(featured.href, "/devlogs/test-0");
+  assert.deepEqual(
+    supporting.map((e) => e.href),
+    ["/devlogs/test-1"],
+  );
+  assert.equal(journalPreview("pt-br", entries).featured, undefined);
+  assert.equal(journalPreview("en", [make(1)]).featured.story.id, "002");
+});
+test("App roadmap has ten ordered milestones and only the first four on Home", () => {
+  assert.equal(new Set(roadmap.map((m) => m.id)).size, 10);
+  assert.deepEqual(
+    roadmap.map((m) => m.version),
+    [...Array.from({ length: 9 }, (_, i) => "v0." + (i + 1)), "v1.0"],
+  );
+  assert.deepEqual(previewMilestones, roadmap.slice(0, 4));
+  assert.deepEqual(
+    roadmap.map((m) => m.status),
+    ["completed", "next", ...Array(8).fill("planned")],
+  );
+  assert.equal(roadmap[0].version, product.version);
+  assert.equal(product.status, "prototype");
+  for (const { id } of roadmap)
+    for (const locale of ["en", "pt-br"])
+      for (const suffix of ["", "Body", "Scope"])
+        assert.ok(t(locale, "roadmap", id + suffix).trim());
+});
+test("Journal and roadmap CTAs wait for localized destinations", () => {
+  for (const locale of ["en", "pt-br"])
+    for (const route of ["devlogs", "roadmap"]) {
+      assert.equal(
+        navigationItem(route, locale, { route: "home" }).href,
+        undefined,
+      );
+      assert.equal(
+        localizedPath(locale, route),
+        (locale === "en" ? "/" : "/pt-br/") + route,
+      );
+    }
+});
+test("Home keeps journal and roadmap after the showcase in both locales", () => {
+  const source = readFileSync(
+    new URL("../src/components/home/HomePage.astro", import.meta.url),
+    "utf8",
+  );
+  assert.deepEqual(
+    [...source.matchAll(/<(\w+) \{locale\}/g)].map((m) => m[1]),
+    [
+      "Hero",
+      "BrandFilm",
+      "AboutSection",
+      "CoreFeatures",
+      "AppShowcase",
+      "BuildingInPublic",
+      "RoadmapPreview",
+    ],
+  );
+  assert.deepEqual(
+    [journalId, roadmapId],
+    ["building-in-public", "roadmap-preview"],
+  );
+});
 import { screens, showcaseId, chapterAt } from "../src/data/showcase.ts";
 import { audiences, features, sectionIds } from "../src/data/home-sections.ts";
 import assert from "node:assert/strict";

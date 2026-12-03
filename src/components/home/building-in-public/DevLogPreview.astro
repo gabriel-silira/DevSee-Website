@@ -1,0 +1,50 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import { formatDate } from "@/i18n/utils";
+import type { ArticlePreview } from "@/data/editorial-previews";
+interface Props {
+  entry: ArticlePreview;
+  locale: Locale;
+  featured?: boolean;
+}
+const {
+  entry: { story, href },
+  locale,
+  featured,
+} = Astro.props;
+const { cover, readingMinutes, publishedAt } = story;
+---
+
+<article
+  class:list={["grid gap-3", !featured && "border-t border-border pt-4"]}
+>
+  {cover && (
+    <img
+      src={cover.src}
+      width={cover.width}
+      height={cover.height}
+      alt={cover.alt[locale]}
+      loading="lazy"
+      decoding="async"
+      class="rounded-md"
+    />
+  )}
+  <p class="font-mono text-technical text-highlight">
+    #{story.id} · {t(locale, "journal", story.category)}
+  </p>
+  <h3 class:list={["font-display", featured ? "text-h3" : "text-h4"]}>
+    <a href={href} class="hover:text-accent">
+      {t(locale, "journal", story.key)}
+    </a>
+  </h3>
+  <p class="text-secondary">{t(locale, "journal", `${story.key}Body`)}</p>
+  <p class="text-caption text-secondary">
+    <time datetime={publishedAt.toISOString()}>
+      {formatDate(locale, publishedAt, { dateStyle: "long" })}
+    </time>
+    {readingMinutes && readingMinutes > 0
+      ? ` · ${readingMinutes} ${t(locale, "journal", "minutes")}`
+      : null}
+  </p>
+</article>

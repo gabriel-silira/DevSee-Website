@@ -78,3 +78,9 @@ HomePage compõe AboutSection e CoreFeatures após BrandFilm. `src/data/home-sec
 ## Etapa 08 — App Showcase
 
 HomePage inclui AppShowcase depois do Bento, sob `#app-showcase`. A configuração em `src/data/showcase.ts` ordena seis IDs que correspondem aos arquivos WebP, suas chaves de tradução e seus acentos. `AppShowcase.astro` gera capítulos, links de fallback e templates inertes. Um custom element TypeScript mantém a seleção. Observadores e listeners são desconectados quando o componente sai do documento.
+
+## Etapa 09 · Dados estáticos da Home
+
+As duas rotas usam HomePage e registram building-in-public e roadmap-preview entre as âncoras compartilhadas. Em src/data/editorial-previews.ts, journalPreview recebe pautas tipadas e devolve destaque e itens de apoio apenas para traduções publicadas com data válida e destino registrado. Na etapa 13, alimentar publishedSlugs exclusivamente com páginas geradas pela coleção MDX e validar datas, capas e tempo de leitura na origem. Nenhum slug proposto habilita uma rota.
+
+Em src/data/roadmap.ts, a posição na lista define a ordem. O ID identifica o título, o resumo e o escopo nos dicionários (sufixos Body e Scope). home seleciona a prévia. currentMilestone aponta explicitamente para o primeiro marco. product.ts deriva dele a versão para Hero, Footer, Features e Showcase e mantém o estado de protótipo. Ao mudar de versão, revisar o marco atual, status e disponibilidade do produto juntos. A etapa 12 reutilizará os dez registros.

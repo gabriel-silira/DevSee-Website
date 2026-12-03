@@ -1,0 +1,55 @@
+---
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { navigationItem } from "@/data/navigation";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import { roadmapId, previewMilestones } from "@/data/roadmap";
+import MilestoneCard from "./MilestoneCard.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { href } = navigationItem("roadmap", locale, { route: "home" });
+---
+
+<section
+  id={roadmapId}
+  class="py-section wrap-anywhere"
+  aria-labelledby="roadmap-title"
+>
+  <Container>
+    <SectionHeading
+      id="roadmap-title"
+      align="center"
+      eyebrow={t(locale, "roadmap", "eyebrow")}
+      heading={t(locale, "roadmap", "heading")}
+      description={t(locale, "roadmap", "description")}
+    />
+    <ol role="list" class="my-10 grid grid-cols-1">
+      {previewMilestones.map((milestone) => (
+        <MilestoneCard {milestone} {locale} />
+      ))}
+    </ol>
+    <div class="text-center">
+      <TextLink
+        {href}
+        arrow="right"
+        title={href ? undefined : t(locale, "shell", "unavailable")}
+      >
+        {t(locale, "roadmap", "action")}
+      </TextLink>
+    </div>
+  </Container>
+</section>
+<style>
+  section {
+    container: milestones / inline-size;
+  }
+  @container milestones (min-width:64rem) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -65,3 +65,7 @@ A grade desktop reserva sete colunas para Projects e cinco para DevLogs, seguida
 ## Etapa 08 — App Showcase
 
 O modo desktop requer simultaneamente 48rem de largura no componente e 32rem de altura livre abaixo do cabeçalho medido. O telefone fica sticky apenas dentro dos capítulos. O modo compacto usa seleção manual por botões, também disponível em janelas baixas e com ampliação de texto. A estrutura estática oferece um link para cada captura antes da ativação do controlador. A imagem inicial usa lazy loading. As seguintes são solicitadas sob demanda e podem reaproveitar as variantes já carregadas pelo Hero ou Bento.
+
+## Etapa 09 · 03/12/2026
+
+PAGE_SPECIFICATIONS e DEVELOPMENT_PROGRESS exigem apenas artigos publicados na Home. As cinco ideias em CONTENT_GUIDELINES ficam internas. A ilustração temporária, a tradução e a composição vazia são propostas para aprovação. Quando houver publicações, priorizar #001 se disponível no idioma e usar a primeira publicada como alternativa. A prévia de roadmap segue a tabela de escopos mais detalhada da especificação. O estado next mantém o rótulo existente “Próximo”. Os detalhes nativos preservam a seleção sem hidratação. O Hero continua aguardando a página completa do roadmap.

@@ -1,1 +1,5 @@
-export const product = { version: "v0.1", status: "prototype" } as const;
+import { currentMilestone } from "./roadmap.ts";
+export const product = {
+  version: currentMilestone.version,
+  status: "prototype",
+} as const;
