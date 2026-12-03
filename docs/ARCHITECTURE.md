@@ -88,3 +88,7 @@ Em src/data/roadmap.ts, a posição na lista define a ordem. O ID identifica o t
 ## Etapa 10 · Home bilíngue
 
 HomePage monta MeetTheCreators e WaitlistSection após RoadmapPreview e registra suas âncoras no seletor de idioma. CreatorPanel lê os perfis de src/data/site.ts. A disponibilidade de navegação pertence a src/data/navigation.ts e a de inscrição a src/data/waitlist.ts. WaitlistForm renderiza HTML estático. As rotas bilíngues waitlist-preview são injetadas exclusivamente em astro dev. A integração futura depende de validação no servidor e consentimento aprovado.
+
+## Etapa 11 — Features
+
+As duas rotas usam FeaturesPage. ExperienceSection associa chaves da Home às telas do Showcase e aos IDs do roadmap. StatusBadge lê o estado do marco. As seis imagens WebP passam pelo SmartphoneMockup com dimensões intrínsecas, derivados responsivos e carregamento tardio. FeatureNavigation acrescenta um script exclusivo da página.

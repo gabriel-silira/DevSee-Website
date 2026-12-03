@@ -34,4 +34,9 @@ const sharedAnchors = ["page-top", "main-content", "site-footer", ...anchors];
       calc(var(--shell-height, 6rem) + var(--space-2))
     );
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-site-header]) {
+      scroll-behavior: smooth;
+    }
+  }
 </style>

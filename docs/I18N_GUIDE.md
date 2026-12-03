@@ -17,7 +17,7 @@ O inglês é o idioma padrão. A URL seleciona o idioma e o Astro pré-renderiza
 | Registro | EN | PT-BR | Situação |
 | --- | --- | --- | --- |
 | home | `/` | `/pt-br/` | Fundação publicada no build local |
-| features | `/features` | `/pt-br/features` | Contrato futuro |
+| features | `/features` | `/pt-br/features` | Implementada no build estático |
 | roadmap | `/roadmap` | `/pt-br/roadmap` | Contrato futuro |
 | devlogs | `/devlogs` | `/pt-br/devlogs` | Contrato futuro |
 | changelog | `/changelog` | `/pt-br/changelog` | Contrato futuro |
@@ -63,3 +63,7 @@ O WebsiteLayout repassa a identidade lógica da página, `anchors` e `queryKeys`
 ## Home da etapa 05
 
 O namespace `hero` reúne a chamada de status, as duas partes do H1, a descrição e o texto alternativo. A separação entre `lead` e `emphasis` permite escolher o trecho em gradiente em cada língua. As ações continuam no namespace `actions` e a legenda usa `status[product.status]`. A descrição editorial também alimenta os metadados da Home. O teste de paridade percorre as chaves das duas traduções.
+
+## Etapa 11 — Features
+
+O grupo experience contém o título, as chamadas e os parágrafos exclusivos de Features. Os nomes de recursos, textos alternativos, marcos e estados vêm dos grupos existentes. O seletor mantém a página equivalente. Com JavaScript ele também preserva os cinco fragmentos conhecidos.

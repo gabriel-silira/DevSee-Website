@@ -1,0 +1,117 @@
+---
+import Container from "@/components/global/Container.astro";
+import { experiences } from "@/data/home-sections";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<nav data-feature-nav aria-label={t(locale, "experience", "nav")}>
+  <Container>
+    <ul>
+      {experiences.map(({ id, key }) => (
+        <li>
+          <a href={"#" + id}>
+            {key === "explore"
+              ? t(locale, "experience", "discover")
+              : t(locale, "features", key)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</nav>
+<style>
+  nav {
+    background: var(--color-page);
+    border-block: 1px solid var(--color-border);
+    z-index: calc(var(--layer-navigation) - 1);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    border-color: var(--color-accent);
+  }
+  a[aria-current] {
+    border-color: var(--color-accent);
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 12%,
+      var(--color-surface)
+    );
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  @media (min-width: 60rem) and (min-height: 36rem) {
+    nav {
+      position: sticky;
+      top: var(--shell-height, 6rem);
+    }
+  }
+  @media (scripting: none) {
+    nav {
+      position: static;
+    }
+  }
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-feature-nav]");
+  if (nav) {
+    const links = [...nav.querySelectorAll("a")];
+    const sections = links.map((a) =>
+      document.getElementById(a.hash.slice(1))!,
+    );
+    let pending = false;
+    function update() {
+      pending = false;
+      if (!nav) return;
+      const header = document
+        .querySelector("header")!
+        .getBoundingClientRect().bottom;
+      const sticky = getComputedStyle(nav).position === "sticky";
+      const offset = sticky ? nav.offsetHeight : 0;
+      document.documentElement.style.setProperty(
+        "--feature-offset",
+        offset + "px",
+      );
+      let active = -1;
+      sections.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= header + offset + 32) active = i;
+      });
+      links.forEach((a, i) => {
+        if (i === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    function schedule() {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(update);
+      }
+    }
+    new ResizeObserver(schedule).observe(nav);
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    update();
+  }
+</script>

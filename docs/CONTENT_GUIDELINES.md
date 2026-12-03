@@ -53,3 +53,7 @@ Os títulos e textos de apoio em inglês vêm de PAGE_SPECIFICATIONS. O aviso, a
 ## Etapa 10 · Home bilíngue
 
 Os créditos usam os mesmos perfis e verbos que o rodapé. Preservar “Founded by @oliveiraslr” e “Being built by @webnest.br”. WebNest é a marca de desenvolvimento do fundador. A abertura segue BEHIND DEVSEE em inglês e propõe “Conheça os criadores” em português. A descrição dos papéis, o convite e o aviso de inscrições fechadas aguardam aprovação editorial. O texto provisório de consentimento menciona atualizações e possíveis convites beta por e-mail. [Revisão bilíngue](STAGE_10_REPORT.md).
+
+## Etapa 11 — Features
+
+O texto inglês da abertura, os cinco títulos e a hierarquia de Projetos e DevLogs seguem PAGE_SPECIFICATIONS. Os novos parágrafos, a chamada da navegação e as traduções propostas em português aguardam revisão. Os textos situam as seis capturas no protótipo v0.1. O diário de um projeto no app e o futuro diário editorial do site têm públicos e finalidades distintos.

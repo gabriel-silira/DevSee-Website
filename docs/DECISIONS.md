@@ -73,3 +73,7 @@ PAGE_SPECIFICATIONS e DEVELOPMENT_PROGRESS exigem apenas artigos publicados na H
 ## Etapa 10 · Home bilíngue
 
 Mantivemos a atribuição compartilhada, o texto BEHIND DEVSEE e os oito interesses previstos na especificação. A lâmpada representa a visão do fundador. A arte oficial identifica a marca de desenvolvimento. O destino da lista está ativo e o cadastro aguarda as etapas 16 e 17. A prévia dos estados usa exemplos sintéticos estáticos. A composição visual, os novos textos e a tradução aguardam revisão.
+
+## Etapa 11 — Features
+
+Foram mantidos os títulos aprovados de Code Sharing e Community. A navegação móvel usa links que quebram em linhas. Projetos e DevLogs têm a mesma prioridade. A versão e o estado funcional vêm do roadmap existente. A otimização das três marcas PNG fica registrada para a etapa 19, com dimensões responsivas, derivados WebP transparentes e comparação de fidelidade visual.

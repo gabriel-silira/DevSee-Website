@@ -190,6 +190,39 @@ export const en = {
     unexpected: "Unexpected error",
     cancelled: "Unsubscribed",
   },
+  experience: {
+    eyebrow: "DESIGNED FOR BUILDERS",
+    lead: "Your projects.",
+    codeLead: "Your code.",
+    accent: "Your journey.",
+    intro:
+      "Discover a new way to share what you build, document your progress, and connect with people who share your curiosity.",
+    meta: "Features — DevSee",
+    nav: "Product experiences",
+    prototype: "Screens from the UI prototype use local demonstration data.",
+    plan: "Planned functionality",
+    projects: "Give your ideas a place to grow.",
+    devlogs: "Every build has a story.",
+    code: "Let your code tell a story.",
+    explore: "Find your next inspiration.",
+    community: "Build alongside curious minds.",
+    projectsBody:
+      "A project gives an idea a home. The planned project page brings together its purpose, updates and milestones so another builder can follow it from the first experiment.",
+    projectsMore:
+      "Each DevLog will add context to a milestone. Someone discovering the project later could trace the decisions that shaped it.",
+    devlogsBody:
+      "A working prototype rarely tells the whole story. A project journal will let builders record a test, explain a change of direction and share what they learned.",
+    devlogsMore:
+      "These entries will belong to individual projects in the app. The website’s editorial journal follows the development of DevSee itself.",
+    codeBody:
+      "A snippet can show how a solution works. Posts are planned to pair code with an explanation so readers can compare approaches and try a technique in their own projects.",
+    exploreBody:
+      "The social feed shows how a builder might share a recent experiment. Explore takes a different route into the same community, through projects and technologies that catch your interest.",
+    communityBody:
+      "Profiles will introduce the developers, makers and learners behind each build. Following other builders and returning to their updates belongs to a later milestone.",
+    profile: "Profiles",
+    discover: "Discover",
+  },
   metadata: { title: "DevSee — See what devs build.", description },
   film: {
     eyebrow: "THE OFFICIAL BRAND FILM",

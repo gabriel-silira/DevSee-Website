@@ -50,3 +50,7 @@ O telefone termina dentro do Showcase. O diário e a sequência de marcos usam o
 ## Etapa 10 · Home bilíngue
 
 As luzes e os círculos da seção de criadores são estáticos. Os CTAs usam âncoras nativas e o espaço de rolagem reservado ao Header. Quando o JavaScript está desligado, o menu móvel aberto acompanha a página para permitir a leitura do destino. O formulário público permanece em repouso.
+
+## Etapa 11 — Features
+
+A navegação usa âncoras nativas e o comportamento de rolagem suave compartilhado, com navegação imediata para movimento reduzido. Em janelas de ao menos 60rem por 36rem, a barra secundária permanece sob o Header. O script mede sua altura e atualiza a indicação de seção durante a rolagem. Em telas pequenas, baixas ou com JavaScript desativado, a lista ocupa o fluxo normal.

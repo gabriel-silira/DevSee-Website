@@ -112,6 +112,41 @@ test("Home keeps journal and roadmap after the showcase in both locales", () => 
   );
 });
 import { screens, showcaseId, chapterAt } from "../src/data/showcase.ts";
+import { experiences } from "../src/data/home-sections.ts";
+test("Features links and milestones reflect the bilingual product page", () => {
+  assert.deepEqual(
+    experiences.map((x) => x.id),
+    ["projects", "devlogs", "code-sharing", "discover", "community"],
+  );
+  assert.deepEqual(
+    experiences.map((x) => x.milestones),
+    [
+      ["build"],
+      ["build"],
+      ["share"],
+      ["share", "discover"],
+      ["identity", "connect"],
+    ],
+  );
+  assert.equal(new Set(experiences.flatMap((x) => x.screens)).size, 6);
+  for (const locale of ["en", "pt-br"]) {
+    const page = { route: "features" };
+    assert.deepEqual(switchDestination(locale, page), {
+      href: localizedPath(locale, "features"),
+      equivalent: true,
+    });
+    assert.equal(navigationItem("features", locale, page).current, "page");
+    assert.equal(
+      navigationItem("waitlist", locale, page).href,
+      localizedPath(locale, "home") + "#waitlist",
+    );
+    for (const x of experiences) {
+      assert.ok(t(locale, "experience", x.key + "Body"));
+      for (const id of x.milestones)
+        assert.notEqual(roadmap.find((m) => m.id === id)?.status, "completed");
+    }
+  }
+});
 import { audiences, features, sectionIds } from "../src/data/home-sections.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -179,7 +214,6 @@ test("localized formatting is independent of host time zone", () => {
 });
 test("planned routes are addressable contracts, only real counterparts are linked", () => {
   for (const route of [
-    "features",
     "roadmap",
     "devlogs",
     "about",
@@ -261,7 +295,7 @@ test("shared navigation resolves localized destinations and current sections", (
     const home = navigationItem("home", locale, { route: "home" });
     assert.equal(home.href, localizedPath(locale, "home"));
     assert.equal(home.current, "page");
-    for (const route of primaryNavigation.slice(1)) {
+    for (const route of primaryNavigation.slice(2)) {
       const item = navigationItem(route, locale, { route: "home" });
       assert.equal(item.href, undefined);
       assert.equal(item.current, undefined);
@@ -302,7 +336,9 @@ test("footer and CTA share availability and approved destinations", () => {
         item.href,
         id === "waitlist"
           ? localizedPath(locale, "home") + "#waitlist"
-          : external[id],
+          : id === "features"
+            ? localizedPath(locale, id)
+            : external[id],
       );
       assert.ok(item.label.trim());
     }
@@ -373,7 +409,7 @@ test("About and Core Features use ordered, localized card content", () => {
           assert.ok(t(locale, group, id + suffix).trim());
     assert.equal(
       navigationItem("features", locale, { route: "home" }).href,
-      undefined,
+      localizedPath(locale, "features"),
     );
     assert.equal(
       navigationItem("film", locale, { route: "home" }).href,

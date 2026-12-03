@@ -1,0 +1,83 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import Navigation from "./FeatureNavigation.astro";
+import ExperienceSection from "./ExperienceSection.astro";
+import { experiences } from "@/data/home-sections";
+import { navigationItem } from "@/data/navigation";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const page = { route: "features" } as const;
+const join = navigationItem("waitlist", locale, page);
+---
+
+<WebsiteLayout
+  title={t(locale, "experience", "meta")}
+  description={t(locale, "experience", "intro")}
+  {page}
+  anchors={["page-title", ...experiences.map((x) => x.id)]}
+>
+  <div class="product-hero wrap-anywhere">
+    <Container>
+      <Eyebrow>{t(locale, "experience", "eyebrow")}</Eyebrow>
+      <h1 id="page-title" class="text-h1 font-display my-4">
+        <span>{t(locale, "experience", "lead")}</span>{" "}
+        <span>{t(locale, "experience", "codeLead")}</span>{" "}
+        <GradientText>{t(locale, "experience", "accent")}</GradientText>
+      </h1>
+      <p class="text-body-lg text-secondary max-w-(--measure-copy)">
+        {t(locale, "experience", "intro")}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <VersionBadge />
+        <StatusBadge {locale} />
+      </div>
+    </Container>
+  </div>
+  <Navigation {locale} />
+  {experiences.map((experience) => (
+    <ExperienceSection {locale} {experience} />
+  ))}
+  <section class="py-section wrap-anywhere text-center bg-surface">
+    <Container>
+      <h2 class="text-h2 font-display">{t(locale, "waitlist", "heading")}</h2>
+      <p class="text-secondary my-4">{t(locale, "waitlist", "unavailable")}</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <Button href={join.href}>{join.label}</Button>
+        <TextLink href={navigationItem("roadmap", locale, page).href}>
+          {t(locale, "actions", "roadmap")}
+        </TextLink>
+      </div>
+    </Container>
+  </section>
+</WebsiteLayout>
+<style>
+  .product-hero {
+    padding-block: clamp(var(--space-10), 6vw, var(--space-20));
+    background: radial-gradient(
+      ellipse at 80% 0%,
+      color-mix(in srgb, var(--color-accent) 15%, transparent),
+      transparent 60%
+    );
+  }
+  h1 {
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  h1 > span {
+    display: inline-block;
+    max-width: 100%;
+  }
+  @media (max-width: 32rem) {
+    h1 > span {
+      display: block;
+    }
+  }
+</style>

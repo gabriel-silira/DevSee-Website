@@ -1,0 +1,161 @@
+---
+import type { ImageMetadata } from "astro";
+import Container from "@/components/global/Container.astro";
+import SmartphoneMockup from "@/components/global/SmartphoneMockup.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import type { Experience } from "@/data/home-sections";
+import { screens } from "@/data/showcase";
+import { roadmap } from "@/data/roadmap";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  experience: Experience;
+  locale: Locale;
+}
+const {
+  experience: { id, key, screens: media, milestones },
+  locale,
+} = Astro.props;
+const primary = key === "projects" || key === "devlogs";
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/screenshots/v0.1/*.webp",
+  { eager: true },
+);
+---
+
+<section
+  {id}
+  class:list={[
+    "experience wrap-anywhere border-t border-border",
+    id,
+    { primary },
+  ]}
+  aria-labelledby={id + "-title"}
+>
+  <Container class="composition">
+    <div class="copy">
+      <p class="font-mono text-eyebrow uppercase">
+        {t(locale, "features", key)}
+      </p>
+      <h2
+        id={id + "-title"}
+        class:list={["font-display mt-3 mb-4", primary ? "text-h2" : "text-h3"]}
+      >
+        {t(locale, "experience", key)}
+      </h2>
+      <p class="text-body-lg text-secondary">
+        {t(locale, "experience", `${key}Body`)}
+      </p>
+      {(key === "projects" || key === "devlogs") && (
+        <p class="mt-3 text-secondary">
+          {t(locale, "experience", `${key}More`)}
+        </p>
+      )}
+      <div class="border-t border-border mt-6 pt-4">
+        <h3 class="text-body font-semibold">
+          {t(locale, "experience", "plan")}
+        </h3>
+        <ul class="grid gap-2 mt-2">
+          {milestones.map((ref) => {
+            const m = roadmap.find((m) => m.id === ref)!;
+            return (
+              <li class="flex gap-2 items-center flex-wrap">
+                <span>
+                  {ref === "share" && key === "explore"
+                    ? t(locale, "features", "feed")
+                    : ref === "identity"
+                      ? t(locale, "experience", "profile")
+                      : ref === "discover"
+                        ? t(locale, "features", "explore")
+                        : t(locale, "features", key)}
+                </span>
+                <span class="font-mono text-technical">
+                  {m.version} · {t(locale, "roadmap", m.id)}
+                </span>
+                <StatusBadge {locale} status={m.status} />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+    <figure>
+      <div class="devices">
+        {media.map((id) => {
+          const screen = screens.find((s) => s.id === id)!;
+          return (
+            <SmartphoneMockup
+              src={
+                assets["/src/assets/screenshots/v0.1/" + id + ".webp"].default
+              }
+              alt={t(locale, "showcase", `${screen.key}Alt`)}
+              size={primary ? "standard" : "compact"}
+            />
+          );
+        })}
+      </div>
+      <figcaption class="mt-4 text-center text-secondary text-body-sm">
+        {t(locale, "experience", "prototype")}
+      </figcaption>
+    </figure>
+  </Container>
+</section>
+<style>
+  .experience {
+    --tone: var(--color-info);
+    padding-block: var(--space-10);
+    scroll-margin-block-start: var(--feature-offset, 0px);
+  }
+  .primary {
+    padding-block: var(--space-section);
+  }
+  .projects {
+    --tone: var(--color-accent);
+  }
+  .devlogs,
+  .community {
+    --tone: var(--color-highlight);
+  }
+  .copy > p:first-child {
+    color: var(--tone);
+  }
+  .experience :global(.composition) {
+    display: grid;
+    align-items: center;
+    gap: var(--space-layout);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    background: radial-gradient(
+      ellipse,
+      color-mix(in srgb, var(--tone) 19%, transparent),
+      transparent 70%
+    );
+  }
+  figure {
+    min-width: 0;
+  }
+  @media (min-width: 52rem) {
+    .experience :global(.composition) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .devlogs figure,
+    .discover figure {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .devlogs .copy,
+    .discover .copy {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 26rem) {
+    .discover .devices {
+      flex-wrap: wrap;
+    }
+  }
+</style>

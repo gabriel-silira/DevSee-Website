@@ -194,6 +194,39 @@ export const ptBR = {
     unexpected: "Erro inesperado",
     cancelled: "Inscrição cancelada",
   },
+  experience: {
+    eyebrow: "PARA QUEM CONSTRÓI",
+    lead: "Seus projetos.",
+    codeLead: "Seu código.",
+    accent: "Sua jornada.",
+    intro:
+      "Descubra novas formas de compartilhar o que você cria, documentar seu progresso e conhecer pessoas que têm a mesma curiosidade.",
+    meta: "Recursos — DevSee",
+    nav: "Experiências do aplicativo",
+    prototype: "As telas do protótipo usam dados locais de demonstração.",
+    plan: "Funcionalidades previstas",
+    projects: "Dê às suas ideias um espaço para crescer.",
+    devlogs: "Todo projeto tem uma história.",
+    code: "Conte uma história com seu código.",
+    explore: "Encontre sua próxima inspiração.",
+    community: "Construa ao lado de quem compartilha sua curiosidade.",
+    projectsBody:
+      "Um projeto começa com uma ideia. A página prevista reunirá seu objetivo, suas atualizações e seus marcos para que outras pessoas acompanhem o trabalho desde o primeiro experimento.",
+    projectsMore:
+      "Cada DevLog poderá explicar um marco. Quem descobrir o projeto mais tarde terá como entender as decisões que levaram até ele.",
+    devlogsBody:
+      "Um protótipo pronto raramente conta a história toda. O diário de cada projeto permitirá registrar um teste, explicar uma mudança de rumo e compartilhar o aprendizado.",
+    devlogsMore:
+      "No aplicativo, cada diário fará parte do projeto de quem o escreve. O diário editorial do site acompanha o desenvolvimento da própria DevSee.",
+    codeBody:
+      "Um trecho de código pode explicar como uma solução funciona. A proposta é publicar o código junto ao raciocínio, para que outras pessoas comparem abordagens e experimentem a técnica nos próprios projetos.",
+    exploreBody:
+      "O feed social ilustra como alguém poderia compartilhar um experimento recente. A tela Explorar oferece outro caminho para encontrar projetos e tecnologias que despertem sua curiosidade.",
+    communityBody:
+      "Os perfis apresentarão as pessoas por trás de cada projeto, de quem está aprendendo a quem já desenvolve há anos. Seguir outros criadores e acompanhar suas atualizações faz parte de um marco posterior.",
+    profile: "Perfis",
+    discover: "Descobrir",
+  },
   metadata: { title: "DevSee — Veja o que os devs criam.", description },
   film: {
     eyebrow: "O FILME DA MARCA",

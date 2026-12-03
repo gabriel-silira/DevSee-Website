@@ -11,3 +11,7 @@ Mídia: preferir poster WebP, proporção reservada, preload none e selecionar u
 ## Fundação bilíngue implementada
 
 As páginas iniciais em `/` e `/pt-br/` entregam títulos, descrições e atributos de idioma localizados em HTML estático. `localizedSeo` exige uma origem de produção configurada em `Astro.site` e um caminho disponível. Para cada contraparte real, gera a relação hreflang apropriada. O inglês fornece x-default quando disponível. O build atual omite URLs SEO absolutas enquanto o domínio aguarda aprovação. As prévias de componentes e tokens ficam fora do build. [Guia de i18n](I18N_GUIDE.md)
+
+## Etapa 11 — Features
+
+Features emite um H1 e título e descrição específicos por idioma. As páginas usam o contrato de rotas publicadas para canonical e hreflang. A emissão absoluta aguarda a configuração do domínio público.

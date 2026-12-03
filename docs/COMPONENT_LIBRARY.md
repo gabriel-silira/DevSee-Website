@@ -95,3 +95,7 @@ RoadmapPreview monta uma lista ordenada. MilestoneCard combina VersionBadge (ver
 ## Etapa 10 · Home bilíngue
 
 CreatorPanel usa o perfil central, um ícone de função ou BrandLogo e links TextLink na mesma aba. WaitlistSection usa SectionHeading, a marca e WaitlistForm. Input, Checkbox e Button ficam em um fieldset desabilitado com mensagem de disponibilidade, rótulos e descrições associados. A prévia de desenvolvimento usa os mesmos componentes com IDs distintos para cada exemplo.
+
+## Etapa 11 — Features
+
+FeaturesPage usa WebsiteLayout, VersionBadge, StatusBadge, GradientText, Button e TextLink. ExperienceSection resolve cada imagem, texto alternativo e marco a partir de dados tipados. FeatureNavigation usa cinco links de fragmento e indica a localização atual por sublinhado e aria-current.

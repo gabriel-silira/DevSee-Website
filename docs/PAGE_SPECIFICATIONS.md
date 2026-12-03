@@ -59,3 +59,7 @@ ERROR 404 · PAGE NOT FOUND; **We couldn’t see that page.** “The page you’
 ## Etapa 10 · Home bilíngue
 
 Após #roadmap-preview, #meet-the-creators apresenta a origem da ideia e a marca que a desenvolve. Header, Hero e Footer usam #waitlist na Home do idioma atual. O visitante encontra o estado de inscrições fechadas. A prévia de estados fica reservada a astro dev.
+
+## Etapa 11 — Features
+
+Projetos e DevLogs abrem a apresentação com espaço maior para texto e telas em lados alternados. Descobrir reúne duas telas e mantém os escopos separados de feed e busca. O convite final leva à lista localizada da Home. O link de roadmap aguarda a etapa 12.
