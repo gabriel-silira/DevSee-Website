@@ -1,0 +1,274 @@
+---
+import type { ImageMetadata } from "astro";
+import Layers from "@lucide/astro/icons/layers";
+import Compass from "@lucide/astro/icons/compass";
+import Code from "@lucide/astro/icons/code";
+import Folder from "@lucide/astro/icons/folder";
+import GitBranch from "@lucide/astro/icons/git-branch";
+import User from "@lucide/astro/icons/user";
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import SmartphoneMockup from "@/components/global/SmartphoneMockup.astro";
+import DeviceScreen from "@/components/global/DeviceScreen.astro";
+import { product } from "@/data/product";
+import { screens, showcaseId } from "@/data/showcase";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/screenshots/v0.1/*.webp",
+  { eager: true },
+);
+const icons = {
+  feed: Layers,
+  explore: Compass,
+  code: Code,
+  projects: Folder,
+  devlogs: GitBranch,
+  profile: User,
+};
+const chapters = screens.map(({ id, key, accent }, i) => ({
+  id,
+  accent,
+  num: String(i + 1).padStart(2, "0"),
+  src: assets["/src/assets/screenshots/v0.1/" + id + ".webp"].default,
+  Icon: icons[key],
+  title: t(locale, "showcase", key),
+  body: t(locale, "showcase", `${key}Body`),
+  alt: t(locale, "showcase", `${key}Alt`),
+}));
+const first = chapters[0];
+---
+
+<section id={showcaseId} class="py-section" aria-labelledby="showcase-title">
+  <Container>
+    <SectionHeading
+      align="center"
+      id="showcase-title"
+      heading={t(locale, "showcase", "heading")}
+      eyebrow={t(locale, "showcase", "eyebrow")}
+      description={t(locale, "showcase", "description")}
+    />
+    <p class="prototype font-mono text-technical">
+      {product.version} — {t(locale, "showcase", "prototype")}
+    </p>
+    <devsee-showcase>
+      <div class="chapters">
+        {chapters.map(({ id, num, Icon, title, body, src, accent }, i) => (
+          <article
+            data-chapter={id}
+            data-accent={accent}
+            data-current={i === 0 ? "" : undefined}
+          >
+            <div class="chapter-inner">
+              <div class="marker font-mono text-technical">
+                <Icon aria-hidden="true" size={22} />
+                <span>{num} / 06</span>
+              </div>
+              <h3 class="font-display text-h3">{title}</h3>
+              <p class="text-secondary">{body}</p>
+              <a class="fallback" href={src.src}>
+                {t(locale, "showcase", "open")}{" "}
+                <span class="sr-only">{title}</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="viewer">
+        <div class="atmosphere">
+          <SmartphoneMockup
+            src={first.src}
+            alt={first.alt}
+            size="standard"
+            lighting
+          />
+        </div>
+        <div class="selector" hidden>
+          <p class="caption font-mono text-technical">
+            <span class="sr-only">{t(locale, "showcase", "screen")} </span>
+            <span data-count>01 / 06</span> ·{" "}
+            <span data-label>{first.title}</span>
+          </p>
+          <div
+            class="controls"
+            role="group"
+            aria-label={t(locale, "showcase", "choose")}
+          >
+            {chapters.map(({ title, num, id }, i) => (
+              <button
+                type="button"
+                data-choice={id}
+                aria-label={title}
+                title={title}
+                aria-pressed={i === 0}
+              >
+                <span class="number">{num}</span>
+                <span class="name">{title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {chapters.slice(1).map(({ src, alt, id }) => (
+        <template data-screen={id}>
+          <DeviceScreen {src} {alt} size="standard" />
+        </template>
+      ))}
+    </devsee-showcase>
+  </Container>
+</section>
+<script>
+  import "./showcase-controller";
+</script>
+<style>
+  section {
+    border-top: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .prototype,
+  .caption {
+    text-align: center;
+    color: var(--color-highlight);
+  }
+  .prototype {
+    margin-top: var(--space-5);
+  }
+  devsee-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    max-width: 64rem;
+    gap: var(--space-6);
+    margin: var(--space-10) auto 0;
+    align-items: start;
+  }
+  article {
+    --ink: var(--color-accent);
+    padding: var(--space-4) 0;
+  }
+  article[data-accent="blue"] {
+    --ink: var(--color-accent-secondary);
+  }
+  article[data-accent="mint"] {
+    --ink: var(--color-highlight);
+  }
+  .chapter-inner {
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--color-border);
+  }
+  .marker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-secondary);
+  }
+  article[data-current] .chapter-inner {
+    border-color: var(--ink);
+  }
+  article[data-current] .marker {
+    color: var(--ink);
+  }
+  h3 {
+    overflow-wrap: anywhere;
+    margin-block: var(--space-3) var(--space-2);
+  }
+  article p {
+    max-width: 42ch;
+  }
+  .fallback {
+    text-decoration: underline;
+    color: var(--color-accent);
+  }
+  .viewer {
+    min-width: 0;
+  }
+  .atmosphere {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+      ellipse closest-side,
+      color-mix(in srgb, var(--color-accent) 17%, transparent),
+      transparent
+    );
+  }
+  .caption {
+    margin: var(--space-4) 0 var(--space-2);
+    color: var(--color-secondary);
+  }
+  .controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--target-size);
+    min-height: var(--target-size);
+    max-width: 100%;
+    padding: var(--space-2);
+    color: var(--color-secondary);
+    border: 1px solid var(--color-border-elevated);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] {
+    color: var(--color-foreground);
+    background: var(--color-surface);
+    border-color: var(--color-accent);
+    box-shadow: inset 0 -3px var(--color-accent);
+  }
+  .name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .number {
+    font: var(--text-technical)/1.5 var(--font-mono);
+  }
+  [data-mode] .fallback {
+    display: none;
+  }
+  [data-mode="compact"] .chapters {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+  }
+  [data-mode="compact"] article {
+    grid-area: 1/1;
+  }
+  [data-mode="compact"] article:not([data-current]) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  [data-mode="compact"] .chapters {
+    max-width: 36rem;
+    margin-inline: auto;
+    width: 100%;
+    min-height: var(--chapter-height, auto);
+  }
+  [data-mode="desktop"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-layout);
+  }
+  [data-mode="desktop"] article {
+    display: grid;
+    align-content: center;
+    min-height: 46svh;
+  }
+  [data-mode="desktop"] .viewer {
+    position: sticky;
+    top: calc(var(--shell-height, 6rem) + var(--space-4));
+  }
+  [data-mode="desktop"] .atmosphere :global(.device) {
+    width: min(16rem, calc((100dvh - var(--shell-height, 6rem) - 8rem) * 0.44));
+  }
+  [data-mode="desktop"] .name {
+    display: none;
+  }
+</style>

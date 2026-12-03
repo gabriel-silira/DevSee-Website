@@ -61,3 +61,7 @@ O briefing da etapa 06 definiu navegação nativa para a seção pelo CTA do Her
 ## Etapa 07 — About e Core Features
 
 A grade desktop reserva sete colunas para Projects e cinco para DevLogs, seguidas por quatro cards de três colunas. Tablet usa duas colunas e celular usa uma. Os cards informativos mantêm a leitura na ordem do documento. O destino de “Explore all features” vem de `navigationItem("features", …)` e será ativado pela publicação da página localizada na etapa 11. O destino interno About também permanece reservado para sua futura página.
+
+## Etapa 08 — App Showcase
+
+O modo desktop requer simultaneamente 48rem de largura no componente e 32rem de altura livre abaixo do cabeçalho medido. O telefone fica sticky apenas dentro dos capítulos. O modo compacto usa seleção manual por botões, também disponível em janelas baixas e com ampliação de texto. A estrutura estática oferece um link para cada captura antes da ativação do controlador. A imagem inicial usa lazy loading. As seguintes são solicitadas sob demanda e podem reaproveitar as variantes já carregadas pelo Hero ou Bento.

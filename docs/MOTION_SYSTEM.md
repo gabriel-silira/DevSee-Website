@@ -38,3 +38,7 @@ A navegação para #brand-film usa a âncora nativa e o recuo global do Header. 
 ## Etapa 07 — About e Core Features
 
 Os retratos e o texto permanecem estáticos. Em browsers que suportam animações CSS vinculadas à entrada no viewport, os ícones decorativos do Bento passam de 65% a 100% de opacidade e percorrem a distância de `--space-1`. Com movimento reduzido ou sem suporte, os ícones já aparecem na posição final. Nenhuma informação depende de hover ou de JavaScript.
+
+## Etapa 08 — App Showcase
+
+O App Showcase usa rolagem nativa. Um IntersectionObserver observa uma faixa de 2 px a 42% da altura útil abaixo do Header. Ao cruzar o topo de um capítulo nessa faixa, o controlador decodifica a imagem solicitada e mantém a anterior visível até a nova estar pronta. A anterior então desaparece em 240 ms (`--motion-hover`). A geração da solicitação descarta respostas atrasadas. A moldura permanece estável. Movimento reduzido faz a troca imediata após a decodificação. O movimento da página não altera foco nem dispara anúncios ao vivo.

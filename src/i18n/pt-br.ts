@@ -136,6 +136,46 @@ export const ptBR = {
     communityAlt:
       "Apresentação de Lia Torres em um perfil demonstrativo do protótipo.",
   },
+  showcase: {
+    eyebrow: "UM OLHAR MAIS DE PERTO",
+    heading: "Conheça a DevSee por dentro.",
+    description:
+      "Explore nosso primeiro protótipo de interface e descubra um pouco do que estamos construindo.",
+    prototype: "Protótipo de interface",
+    choose: "Escolha uma tela do protótipo",
+    screen: "Tela",
+    open: "Ver captura de tela",
+    feed: "Feed inicial",
+    feedBody:
+      "Descubra o que outras pessoas estão criando, dos primeiros experimentos aos projetos mais ambiciosos.",
+    feedAlt:
+      "Feed inicial com uma publicação sobre o Tiny Rover, a foto do robô e a navegação inferior.",
+    explore: "Explorar",
+    exploreBody:
+      "Encontre projetos, tecnologias e ideias que inspirem sua próxima criação.",
+    exploreAlt:
+      "Tela Explorar com busca de projetos e destaques para Tiny Rover e MyGarden.",
+    code: "Compartilhamento de código",
+    codeBody:
+      "Compartilhe código, explique suas escolhas e descubra outras formas de resolver um problema.",
+    codeAlt:
+      "Publicação com um trecho de código em Dart e comentários logo abaixo.",
+    projects: "Projetos",
+    projectsBody:
+      "Acompanhe uma ideia dos primeiros protótipos até ganhar forma como projeto.",
+    projectsAlt:
+      "Tela de projetos com filtros de descoberta e o projeto Caderno do Rio.",
+    devlogs: "DevLogs",
+    devlogsBody:
+      "Registre o que mudou, compartilhe marcos e mostre cada etapa do desenvolvimento.",
+    devlogsAlt:
+      "Linha do tempo com registros do painel de umidade e do teste da bomba.",
+    profile: "Perfil",
+    profileBody:
+      "Reúna seus projetos, interesses e contribuições para contar a história do que você cria.",
+    profileAlt:
+      "Perfil demonstrativo de Lia Torres com uma apresentação e suas publicações.",
+  },
   hero: {
     eyebrow: "CONSTRUINDO EM PÚBLICO",
     lead: "Veja o que os",

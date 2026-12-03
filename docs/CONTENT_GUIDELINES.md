@@ -39,3 +39,7 @@ A seção usa “THE OFFICIAL BRAND FILM”, “This is DevSee.” e a descriç�
 ## Etapa 07 — About e Core Features
 
 Os títulos e frases de About e Core Features em inglês seguem a especificação e o briefing. As descrições dos três públicos e dos seis recursos adotam as propostas editoriais. Os textos, títulos de seção, rótulos e descrições alternativas em português seguem para revisão. A frase de encerramento destaca “One community.” e “Uma comunidade.”. As capturas mantêm o idioma original. O rótulo do protótipo usa status e versão centralizados. [Texto bilíngue para revisão](STAGE_07_REPORT.md#revisão-editorial)
+
+## Etapa 08 — App Showcase
+
+O Showcase usa a abertura aprovada “A CLOSER LOOK / Take a look inside.” e a proposta “UM OLHAR MAIS DE PERTO / Conheça a DevSee por dentro.”. O identificador v0.1 acompanha a descrição de protótipo em cada idioma. Os seis textos de capítulo, alternativas às imagens e rótulos de navegação seguem para revisão editorial. As capturas conservam a interface original. [Texto bilíngue](STAGE_08_REPORT.md#revisão-editorial)

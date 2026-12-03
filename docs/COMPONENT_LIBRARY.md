@@ -81,3 +81,7 @@ BrandFilm recebe o locale da Home e usa Container e SectionHeading. O play é um
 ## Etapa 07 — About e Core Features
 
 AudienceCard recebe um identificador de público e um locale. Resolve a imagem importada, dimensões, texto alternativo e cor do público. FeatureCard recebe um identificador de recurso e um locale. Resolve o ícone decorativo, o recorte da captura real e a hierarquia visual. Ambos usam artigos com H3. Os controles que aparecem nas imagens pertencem à captura do protótipo.
+
+## Etapa 08 — App Showcase
+
+O Showcase reutiliza SmartphoneMockup. O renderizador interno DeviceScreen compartilha dimensões, srcset, qualidade WebP e prioridade entre o Hero, a imagem inicial e as próximas telas. O Hero mantém a API anterior. Na apresentação compacta, seis botões nativos com nomes de tela permitem seleção direta. Em duas colunas, os mesmos botões selecionam o capítulo e o número destaca a posição atual.

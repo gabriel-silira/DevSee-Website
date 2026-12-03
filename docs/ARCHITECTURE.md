@@ -74,3 +74,7 @@ HomePage renderiza BrandFilm após Hero, dentro do WebsiteLayout existente. O HT
 ## Etapa 07 — About e Core Features
 
 HomePage compõe AboutSection e CoreFeatures após BrandFilm. `src/data/home-sections.ts` define a ordem dos públicos, dos recursos e os fragmentos localizados compartilhados com o seletor de idioma. Os componentes Astro geram HTML estático; as imagens passam pelo pipeline local durante o build.
+
+## Etapa 08 — App Showcase
+
+HomePage inclui AppShowcase depois do Bento, sob `#app-showcase`. A configuração em `src/data/showcase.ts` ordena seis IDs que correspondem aos arquivos WebP, suas chaves de tradução e seus acentos. `AppShowcase.astro` gera capítulos, links de fallback e templates inertes. Um custom element TypeScript mantém a seleção. Observadores e listeners são desconectados quando o componente sai do documento.

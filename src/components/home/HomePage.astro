@@ -5,6 +5,8 @@ import { brandFilm } from "@/data/navigation";
 import { sectionIds } from "@/data/home-sections";
 import AboutSection from "./about/AboutSection.astro";
 import CoreFeatures from "./core-features/CoreFeatures.astro";
+import AppShowcase from "./app-showcase/AppShowcase.astro";
+import { showcaseId } from "@/data/showcase";
 import Hero from "./hero/Hero.astro";
 import { localeFromPath } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -20,10 +22,12 @@ const locale = localeFromPath(Astro.url.pathname);
     brandFilm.sectionId,
     sectionIds.about,
     sectionIds.features,
+    showcaseId,
   ]}
 >
   <Hero {locale} />
   <BrandFilm {locale} />
   <AboutSection {locale} />
   <CoreFeatures {locale} />
+  <AppShowcase {locale} />
 </WebsiteLayout>

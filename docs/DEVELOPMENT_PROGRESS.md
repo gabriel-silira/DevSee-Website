@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **7/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **8/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -19,7 +19,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 05 | Home | Immersive Hero | Approved copy, real asset or explicitly labeled dev placeholder, CTA/modal anchors, no overflow. | Technically complete · visual approval pending |
 | 06 | Home | Responsive Brand Film | Poster, one source on demand, native controls, responsive orientation, keyboard focus and reduced motion. | Technically complete · visual approval pending |
 | 07 | Home | About and Core Features | Three audiences and 6 bento cards; truthful prototype status and links. | Technically complete · visual approval pending |
-| 08 | Home | App Showcase | Six real screens or dev-only labeled placeholders; scroll without trapping, mobile tabs. | Not started |
+| 08 | Home | App Showcase | Six real screens or dev-only labeled placeholders; scroll without trapping, mobile tabs. | Technically complete · visual approval pending |
 | 09 | Home | Building in Public and Roadmap Preview | Published-only DevLogs and first four milestones from shared data, correct status. | Not started |
 | 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Not started |
 | 11 | Internal | Features | Approved C/A, all feature sections, navigation and milestone status. | Not started |
@@ -64,3 +64,7 @@ Technically completed on 2026-12-01. Localized anchor, poster-first responsive p
 ## Stage 07 — About and Core Features
 
 Technically completed on 2026-12-03. Both Home pages present three audience portraits and a six-card prototype feature grid. Ten tests, Astro check, lint, formatting, build, 32 browser checks and 46 asset hashes passed. Implementation is **7/20**. Visual and editorial review are pending. Stage 08 awaits authorization. [Report and screenshots](STAGE_07_REPORT.md)
+
+## Stage 08 — App Showcase
+
+Technically completed on 2026-12-03. Six localized chapters share a responsive device with native scrolling, manual navigation and static fallback. Twelve tests, 32 browser combinations and all 46 asset checksums passed. Implementation is **8/20**. Visual and editorial review are pending. Stage 09 awaits authorization. [Report, captures and recordings](STAGE_08_REPORT.md)

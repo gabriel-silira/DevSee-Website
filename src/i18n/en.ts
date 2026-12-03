@@ -132,6 +132,45 @@ export const en = {
       "Connect with developers, makers, and learners who share your curiosity and passion for building.",
     communityAlt: "Lia Torres’s demonstration profile and introduction.",
   },
+  showcase: {
+    eyebrow: "A CLOSER LOOK",
+    heading: "Take a look inside.",
+    description:
+      "Explore our first UI prototype and get a glimpse of what we’re building.",
+    prototype: "UI Prototype",
+    choose: "Choose a prototype screen",
+    screen: "Screen",
+    open: "View screenshot",
+    feed: "Home Feed",
+    feedBody:
+      "Discover what other builders are creating, from first experiments to ambitious projects.",
+    feedAlt:
+      "Home Feed with a Tiny Rover post, a photo of the robot and the bottom navigation.",
+    explore: "Explore",
+    exploreBody:
+      "Find projects, technologies, and ideas that inspire your next creation.",
+    exploreAlt:
+      "Explore with project search and the Tiny Rover and MyGarden entries.",
+    code: "Code Sharing",
+    codeBody:
+      "Share code, explain your approach, and discover different ways to solve problems.",
+    codeAlt: "A post showing a Dart code snippet followed by its comments.",
+    projects: "Projects",
+    projectsBody:
+      "Follow ideas as they evolve from early prototypes into meaningful projects.",
+    projectsAlt:
+      "Projects with discovery filters and the Caderno do Rio project.",
+    devlogs: "DevLogs",
+    devlogsBody:
+      "Document your progress, share milestones, and make every step of the journey visible.",
+    devlogsAlt:
+      "DevLog timeline with dated entries on the moisture dashboard and pump test.",
+    profile: "Profile",
+    profileBody:
+      "Bring your projects, interests, contributions, and building journey together.",
+    profileAlt:
+      "Lia Torres’s demonstration profile with her introduction and posts.",
+  },
   hero: {
     eyebrow: "BUILDING IN PUBLIC",
     lead: "See what",

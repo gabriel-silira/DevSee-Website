@@ -1,3 +1,4 @@
+import { screens, showcaseId, chapterAt } from "../src/data/showcase.ts";
 import { audiences, features, sectionIds } from "../src/data/home-sections.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -257,4 +258,26 @@ test("About and Core Features use ordered, localized card content", () => {
       localizedPath(locale, "home") + "#brand-film",
     );
   }
+});
+
+test("Showcase order, localized screen content and stable section", () => {
+  assert.equal(showcaseId, "app-showcase");
+  assert.deepEqual(
+    screens.map((s) => s.id),
+    ["home-feed", "explore", "code-sharing", "projects", "devlogs", "profile"],
+  );
+  for (const locale of ["en", "pt-br"])
+    for (const { key } of screens)
+      for (const suffix of ["", "Body", "Alt"])
+        assert.ok(t(locale, "showcase", key + suffix).trim());
+});
+test("Chapter selection clamps before and after the sequence and follows reverse scrolling", () => {
+  for (const [line, want] of [
+    [-1, 0],
+    [20, 1],
+    [99, 2],
+    [9, 0],
+    [40, 2],
+  ])
+    assert.equal(chapterAt([0, 20, 40], line), want);
 });
