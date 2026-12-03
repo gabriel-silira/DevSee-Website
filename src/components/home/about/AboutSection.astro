@@ -1,0 +1,56 @@
+---
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import AudienceCard from "./AudienceCard.astro";
+import { audiences, sectionIds } from "@/data/home-sections";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id={sectionIds.about} class="py-section" aria-labelledby="about-title">
+  <Container>
+    <SectionHeading
+      id="about-title"
+      align="center"
+      eyebrow={t(locale, "about", "eyebrow")}
+      heading={t(locale, "about", "heading")}
+      description={t(locale, "about", "description")}
+    />
+    <div class="audiences">
+      {audiences.map((audience) => (
+        <AudienceCard {locale} {audience} />
+      ))}
+    </div>
+    <p class="closing font-display text-h4">
+      {t(locale, "about", "closing")}{" "}
+      <GradientText>{t(locale, "about", "community")}</GradientText>
+    </p>
+  </Container>
+</section>
+<style>
+  section {
+    border-top: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .audiences {
+    display: grid;
+    gap: var(--space-grid);
+    margin: var(--space-10) auto;
+    max-width: 30rem;
+  }
+  .closing {
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (min-width: 48rem) {
+    .audiences {
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

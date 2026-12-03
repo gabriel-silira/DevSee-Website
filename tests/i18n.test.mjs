@@ -1,3 +1,4 @@
+import { audiences, features, sectionIds } from "../src/data/home-sections.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -225,5 +226,35 @@ test("Brand Film section and localized Hero destinations share a stable anchor",
     assert.equal(item.href, localizedPath(locale, "home") + "#brand-film");
     assert.equal(item.label, t(locale, "actions", "film"));
     assert.equal(t(locale, "film", "heading"), heading);
+  }
+});
+
+test("About and Core Features use ordered, localized card content", () => {
+  assert.deepEqual(audiences, ["developers", "makers", "learners"]);
+  assert.deepEqual(features, [
+    "projects",
+    "devlogs",
+    "code",
+    "feed",
+    "explore",
+    "community",
+  ]);
+  assert.deepEqual(Object.values(sectionIds), ["about", "core-features"]);
+  for (const locale of ["en", "pt-br"]) {
+    for (const [group, items] of [
+      ["audiences", audiences],
+      ["features", features],
+    ])
+      for (const id of items)
+        for (const suffix of ["", "Body", "Alt"])
+          assert.ok(t(locale, group, id + suffix).trim());
+    assert.equal(
+      navigationItem("features", locale, { route: "home" }).href,
+      undefined,
+    );
+    assert.equal(
+      navigationItem("film", locale, { route: "home" }).href,
+      localizedPath(locale, "home") + "#brand-film",
+    );
   }
 });

@@ -77,6 +77,65 @@ export const ptBR = {
     error:
       "Não foi possível carregar o vídeo. Selecione Reproduzir para tentar novamente.",
   },
+  about: {
+    eyebrow: "POR QUE ESTAMOS CRIANDO A DEVSEE",
+    heading: "Grandes coisas são construídas em conjunto.",
+    description:
+      "Da sua primeira linha de código à sua próxima grande ideia, a DevSee é um lugar para compartilhar essa jornada.",
+    closing: "Habilidades diferentes. Ideias diferentes.",
+    community: "Uma comunidade.",
+  },
+  audiences: {
+    developers: "Desenvolvedores",
+    developersBody:
+      "Crie software, compartilhe código e conheça outras formas de resolver problemas com quem também gosta de desenvolver.",
+    developersAlt:
+      "Ilustração de uma pessoa com fones de ouvido programando em uma estação com luz roxa.",
+    makers: "Makers",
+    makersBody:
+      "Tire ideias do papel com eletrônica, robótica e hardware. Experimente, monte e teste na bancada.",
+    makersAlt:
+      "Ilustração de uma pessoa conectando fios de um pequeno robô com rodas em uma bancada iluminada de azul.",
+    learners: "Aprendizes",
+    learnersBody:
+      "Explore novas tecnologias, registre o que aprendeu e acompanhe as descobertas de quem também está aprendendo.",
+    learnersAlt:
+      "Ilustração de uma pessoa tomando notas ao lado de livros de programação e um notebook, sob luz verde-menta.",
+  },
+  features: {
+    eyebrow: "A EXPERIÊNCIA DEVSEE",
+    heading: "Muito mais que um feed.",
+    description:
+      "Tudo para descobrir, compartilhar e documentar o que você está criando.",
+    action: "Explore todos os recursos",
+    projects: "Projetos",
+    projectsBody:
+      "Dê espaço às suas ideias. Descubra projetos e acompanhe o caminho de cada um, do primeiro protótipo à próxima conquista.",
+    projectsAlt: "Cartão do projeto Caderno do Rio no protótipo.",
+    devlogs: "DevLogs",
+    devlogsBody:
+      "Cada projeto tem uma história. Registre o processo, compartilhe marcos e mostre como o trabalho evolui.",
+    devlogsAlt:
+      "Linha do tempo de desenvolvimento com o painel de umidade e o primeiro teste da bomba.",
+    code: "Compartilhamento de código",
+    codeBody:
+      "Compartilhe código, explique suas escolhas e descubra como outras pessoas resolvem problemas parecidos.",
+    codeAlt: "Trecho de uma publicação com código em Dart.",
+    feed: "Feed social",
+    feedBody:
+      "Acompanhe o que outras pessoas estão criando, de pequenos experimentos a projetos ambiciosos.",
+    feedAlt: "Feed For You com uma publicação de Rafa Nunes.",
+    explore: "Explorar",
+    exploreBody:
+      "Encontre projetos, tecnologias e ideias que inspirem sua próxima criação.",
+    exploreAlt:
+      "Projetos em destaque na tela Explorar, incluindo o robô Tiny Rover.",
+    community: "Comunidade",
+    communityBody:
+      "Conheça desenvolvedores, makers e aprendizes que compartilham sua curiosidade e vontade de criar.",
+    communityAlt:
+      "Apresentação de Lia Torres em um perfil demonstrativo do protótipo.",
+  },
   hero: {
     eyebrow: "CONSTRUINDO EM PÚBLICO",
     lead: "Veja o que os",

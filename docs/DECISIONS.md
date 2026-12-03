@@ -57,3 +57,7 @@ O filme ganha um destino localizado quando o player acessível existir na etapa 
 ## Etapa 06 — Brand Film
 
 O briefing da etapa 06 definiu navegação nativa para a seção pelo CTA do Hero. Isso substitui a proposta anterior de modal. A edição vertical atende janelas em retrato de até 48rem, com largura visual máxima de 23rem. Após o play, a edição permanece selecionada mesmo em pausa, rotação ou tela cheia. Ao terminar, a próxima sessão usa a condição atual. O MP4 é a primeira escolha pelo tamanho e compatibilidade. O WebM horizontal é alternativa quando o navegador informa não suportar H.264/AAC.
+
+## Etapa 07 — About e Core Features
+
+A grade desktop reserva sete colunas para Projects e cinco para DevLogs, seguidas por quatro cards de três colunas. Tablet usa duas colunas e celular usa uma. Os cards informativos mantêm a leitura na ordem do documento. O destino de “Explore all features” vem de `navigationItem("features", …)` e será ativado pela publicação da página localizada na etapa 11. O destino interno About também permanece reservado para sua futura página.

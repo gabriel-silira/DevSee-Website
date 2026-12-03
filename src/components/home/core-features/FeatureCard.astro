@@ -1,0 +1,182 @@
+---
+import { Image } from "astro:assets";
+import Folder from "@lucide/astro/icons/folder";
+import GitBranch from "@lucide/astro/icons/git-branch";
+import Code from "@lucide/astro/icons/code";
+import Layers from "@lucide/astro/icons/layers";
+import Compass from "@lucide/astro/icons/compass";
+import Users from "@lucide/astro/icons/users";
+import projects from "@/assets/screenshots/v0.1/projects.webp";
+import devlogs from "@/assets/screenshots/v0.1/devlogs.webp";
+import code from "@/assets/screenshots/v0.1/code-sharing.webp";
+import feed from "@/assets/screenshots/v0.1/home-feed.webp";
+import explore from "@/assets/screenshots/v0.1/explore.webp";
+import community from "@/assets/screenshots/v0.1/profile.webp";
+import type { Feature } from "@/data/home-sections";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+  feature: Feature;
+}
+const { locale, feature } = Astro.props;
+const images = { projects, devlogs, code, feed, explore, community };
+const icons = {
+  projects: Folder,
+  devlogs: GitBranch,
+  code: Code,
+  feed: Layers,
+  explore: Compass,
+  community: Users,
+};
+const Icon = icons[feature];
+const primary = feature === "projects" || feature === "devlogs";
+---
+
+<article class:list={["feature", feature, { primary }]} data-feature={feature}>
+  <div class="details">
+    <Icon aria-hidden="true" class="glyph" />
+    <h3 class:list={["font-display", primary ? "text-h3" : "text-h4"]}>
+      {t(locale, "features", feature)}
+    </h3>
+    <p class="text-secondary">{t(locale, "features", `${feature}Body`)}</p>
+  </div>
+  <div class="stage">
+    <div class="excerpt">
+      <Image
+        src={images[feature]}
+        alt={t(locale, "features", `${feature}Alt`)}
+        widths={[240, 320, 480, 640, 800]}
+        sizes={
+          primary
+            ? "(min-width: 48rem) 21rem, 78vw"
+            : "(min-width: 64rem) 18rem, (min-width: 38rem) 40vw, 80vw"
+        }
+        format="webp"
+        quality={90}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+</article>
+<style>
+  .feature {
+    --ink: var(--color-accent-secondary);
+    --offset: 0%;
+    min-width: 0;
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .projects,
+  .feed {
+    --ink: var(--color-accent);
+  }
+  .devlogs,
+  .community {
+    --ink: var(--color-highlight);
+  }
+  .details {
+    padding: var(--space-card);
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+  .glyph {
+    width: var(--space-6);
+    height: var(--space-6);
+    color: var(--ink);
+    margin-bottom: var(--space-2);
+  }
+  .stage {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    padding: var(--space-3) var(--space-4) 0;
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--ink) 12%, transparent),
+      transparent
+    );
+  }
+  .excerpt {
+    width: min(100%, 18rem);
+    height: 6rem;
+    overflow: hidden;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border: 1px solid var(--color-border-elevated);
+    border-bottom: 0;
+    background: var(--color-page);
+  }
+  .excerpt img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateY(var(--offset));
+  }
+  .code {
+    --offset: -38%;
+  }
+  .feed {
+    --offset: -14%;
+  }
+  .explore {
+    --offset: -27%;
+  }
+  .primary .excerpt {
+    width: min(100%, 21rem);
+    height: clamp(12rem, 30vw, 18rem);
+  }
+  .projects {
+    --offset: -31%;
+  }
+  .devlogs {
+    --offset: -7%;
+  }
+  .primary .stage {
+    padding-top: var(--space-5);
+    background: radial-gradient(
+      ellipse at bottom,
+      color-mix(in srgb, var(--ink) 24%, transparent),
+      transparent 75%
+    );
+  }
+
+  @media (min-width: 64rem) {
+    .feature {
+      grid-column: span 3;
+    }
+    .projects {
+      grid-column: span 7;
+    }
+    .devlogs {
+      grid-column: span 5;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .glyph {
+        animation: ink-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 95%;
+      }
+      @keyframes ink-in {
+        from {
+          opacity: 0.65;
+          transform: translateY(var(--space-1));
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+  }
+</style>

@@ -35,3 +35,7 @@ Os rótulos de ação já existentes são “Entrar na lista de espera”, “As
 ## Etapa 06 — Brand Film
 
 A seção usa “THE OFFICIAL BRAND FILM”, “This is DevSee.” e a descrição aprovada na especificação. As propostas em português são “O FILME DA MARCA”, “Esta é a DevSee.” e “Todo projeto começa em algum lugar. É aqui que começa a nossa jornada.” O título da obra permanece “DevSee — The Beginning”. Play, carregamento e erro usam chaves de film. Os controles nativos seguem o idioma do navegador.
+
+## Etapa 07 — About e Core Features
+
+Os títulos e frases de About e Core Features em inglês seguem a especificação e o briefing. As descrições dos três públicos e dos seis recursos adotam as propostas editoriais. Os textos, títulos de seção, rótulos e descrições alternativas em português seguem para revisão. A frase de encerramento destaca “One community.” e “Uma comunidade.”. As capturas mantêm o idioma original. O rótulo do protótipo usa status e versão centralizados. [Texto bilíngue para revisão](STAGE_07_REPORT.md#revisão-editorial)

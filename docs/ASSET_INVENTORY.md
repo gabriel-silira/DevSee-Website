@@ -63,3 +63,7 @@ O horizontal transparente disponível contém o olho e a palavra DevSee. O horiz
 ## Etapa 06 — Brand Film
 
 As três edições e os dois pôsteres foram verificados novamente com FFprobe, leitura das dimensões WebP e SHA-256. As resoluções, tamanhos, codecs e prioridades de reprodução constam no [inventário do filme](STAGE_06_REPORT.md).
+
+## Etapa 07 — About e Core Features
+
+As três ilustrações institucionais geradas por IA em `src/assets/images/` têm 1122 × 1402 px e representam situações de programação, robótica e estudo. Os cards apresentam o quadro completo. As seis capturas de `src/assets/screenshots/v0.1/` têm 1080 × 2400 px. O enquadramento dos trechos do Bento é feito por CSS. Os arquivos de origem mantêm seus hashes.

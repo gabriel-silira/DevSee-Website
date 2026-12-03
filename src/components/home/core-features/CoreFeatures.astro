@@ -1,0 +1,68 @@
+---
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import FeatureCard from "./FeatureCard.astro";
+import { features, sectionIds } from "@/data/home-sections";
+import { navigationItem } from "@/data/navigation";
+import { product } from "@/data/product";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { href } = navigationItem("features", locale, { route: "home" });
+---
+
+<section
+  id={sectionIds.features}
+  class="py-section"
+  aria-labelledby="features-title"
+>
+  <Container>
+    <SectionHeading
+      id="features-title"
+      eyebrow={t(locale, "features", "eyebrow")}
+      heading={t(locale, "features", "heading")}
+      description={t(locale, "features", "description")}
+    />
+    <p class="prototype font-mono text-technical">
+      {t(locale, "status", product.status)} · {product.version}
+    </p>
+    <div class="layout-grid">
+      {features.map((feature) => (
+        <FeatureCard {feature} {locale} />
+      ))}
+    </div>
+    <div class="mt-6">
+      <TextLink
+        {href}
+        arrow="right"
+        title={href ? undefined : t(locale, "shell", "unavailable")}
+      >
+        {t(locale, "features", "action")}
+      </TextLink>
+    </div>
+  </Container>
+</section>
+<style>
+  @media (max-width: 63.999rem) {
+    .layout-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 37.999rem) {
+    .layout-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  section {
+    border-block-start: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .prototype {
+    color: var(--color-highlight);
+    margin: var(--space-5) 0 var(--space-6);
+  }
+</style>

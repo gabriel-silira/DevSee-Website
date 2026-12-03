@@ -2,6 +2,9 @@
 import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
 import BrandFilm from "./brand-film/BrandFilm.astro";
 import { brandFilm } from "@/data/navigation";
+import { sectionIds } from "@/data/home-sections";
+import AboutSection from "./about/AboutSection.astro";
+import CoreFeatures from "./core-features/CoreFeatures.astro";
 import Hero from "./hero/Hero.astro";
 import { localeFromPath } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -12,8 +15,15 @@ const locale = localeFromPath(Astro.url.pathname);
   title={t(locale, "metadata", "title")}
   description={t(locale, "hero", "description")}
   page={{ route: "home" }}
-  anchors={["page-title", brandFilm.sectionId]}
+  anchors={[
+    "page-title",
+    brandFilm.sectionId,
+    sectionIds.about,
+    sectionIds.features,
+  ]}
 >
   <Hero {locale} />
   <BrandFilm {locale} />
+  <AboutSection {locale} />
+  <CoreFeatures {locale} />
 </WebsiteLayout>

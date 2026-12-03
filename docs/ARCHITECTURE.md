@@ -70,3 +70,7 @@ As duas rotas públicas renderizam `HomePage.astro`, que obtém o idioma da URL,
 ## Etapa 06 — Brand Film
 
 HomePage renderiza BrandFilm após Hero, dentro do WebsiteLayout existente. O HTML estático inclui a âncora, um picture responsivo, links MP4 e um único elemento video. O script local aprimora os links com reprodução na página.
+
+## Etapa 07 — About e Core Features
+
+HomePage compõe AboutSection e CoreFeatures após BrandFilm. `src/data/home-sections.ts` define a ordem dos públicos, dos recursos e os fragmentos localizados compartilhados com o seletor de idioma. Os componentes Astro geram HTML estático; as imagens passam pelo pipeline local durante o build.

@@ -34,3 +34,7 @@ O ambiente aparece no instante inicial. A chamada de status, o H1, a descrição
 ## Etapa 06 — Brand Film
 
 A navegação para #brand-film usa a âncora nativa e o recuo global do Header. O pôster e o controle são estáticos, inclusive com movimento reduzido. Som e movimento do filme começam por ação explícita.
+
+## Etapa 07 — About e Core Features
+
+Os retratos e o texto permanecem estáticos. Em browsers que suportam animações CSS vinculadas à entrada no viewport, os ícones decorativos do Bento passam de 65% a 100% de opacidade e percorrem a distância de `--space-1`. Com movimento reduzido ou sem suporte, os ícones já aparecem na posição final. Nenhuma informação depende de hover ou de JavaScript.

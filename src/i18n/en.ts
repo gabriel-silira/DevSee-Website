@@ -75,6 +75,63 @@ export const en = {
     loading: "Loading film…",
     error: "The video could not load. Select Play to try again.",
   },
+  about: {
+    eyebrow: "WHY WE'RE BUILDING DEVSEE",
+    heading: "Great things are built together.",
+    description:
+      "From your first line of code to your next big idea, DevSee is a place to share the journey.",
+    closing: "Different skills. Different ideas.",
+    community: "One community.",
+  },
+  audiences: {
+    developers: "Developers",
+    developersBody:
+      "Build software, share code, discover new approaches, and connect with people who love creating digital experiences.",
+    developersAlt:
+      "Illustration of a programmer wearing headphones at a purple-lit workstation.",
+    makers: "Makers",
+    makersBody:
+      "Bring ideas to life through electronics, robotics, hardware, and hands-on experimentation.",
+    makersAlt:
+      "Illustration of a maker wiring a small wheeled robot at a blue-lit workbench.",
+    learners: "Learners",
+    learnersBody:
+      "Explore new technologies, document your progress, and learn from the journeys of others.",
+    learnersAlt:
+      "Illustration of a learner taking notes beside programming books and a laptop in mint light.",
+  },
+  features: {
+    eyebrow: "THE DEVSEE EXPERIENCE",
+    heading: "More than just a feed.",
+    description:
+      "Everything you need to discover, share, and document your building journey.",
+    action: "Explore all features",
+    projects: "Projects",
+    projectsBody:
+      "Give your ideas a place to grow. Discover projects and follow their progress from the first prototype to the next milestone.",
+    projectsAlt: "Caderno do Rio project card in the prototype.",
+    devlogs: "DevLogs",
+    devlogsBody:
+      "Every build has a story. Document the process, share milestones, and make progress visible.",
+    devlogsAlt:
+      "Development timeline with a moisture panel and a first pump test.",
+    code: "Code Sharing",
+    codeBody:
+      "Share code, explain your approach, and discover how other developers solve problems.",
+    codeAlt: "Excerpt from a post with a Dart code snippet.",
+    feed: "Social Feed",
+    feedBody:
+      "Discover what other builders are working on, from small experiments to ambitious projects.",
+    feedAlt: "For You feed with a post by Rafa Nunes.",
+    explore: "Explore",
+    exploreBody:
+      "Find projects, technologies, and ideas that inspire your next creation.",
+    exploreAlt: "Trending projects in Explore, including the Tiny Rover robot.",
+    community: "Community",
+    communityBody:
+      "Connect with developers, makers, and learners who share your curiosity and passion for building.",
+    communityAlt: "Lia Torres’s demonstration profile and introduction.",
+  },
   hero: {
     eyebrow: "BUILDING IN PUBLIC",
     lead: "See what",

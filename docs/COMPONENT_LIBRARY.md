@@ -77,3 +77,7 @@ O TextLink aceita um destino indisponível. Nesse caso, emite um span com semân
 ## Etapa 06 — Brand Film
 
 BrandFilm recebe o locale da Home e usa Container e SectionHeading. O play é uma âncora acessível por teclado, inclusive com JavaScript desativado. A reprodução aprimorada transfere o foco ao vídeo nativo. Ao terminar ou falhar, o player volta ao pôster e devolve o foco ao acionador quando o vídeo o detinha.
+
+## Etapa 07 — About e Core Features
+
+AudienceCard recebe um identificador de público e um locale. Resolve a imagem importada, dimensões, texto alternativo e cor do público. FeatureCard recebe um identificador de recurso e um locale. Resolve o ícone decorativo, o recorte da captura real e a hierarquia visual. Ambos usam artigos com H3. Os controles que aparecem nas imagens pertencem à captura do protótipo.
