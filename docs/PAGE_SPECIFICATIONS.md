@@ -55,3 +55,7 @@ Template compartilhado: breadcrumb sem rota Legal inexistente, eyebrow TRANSPARE
 
 ## 404 — DevSee Lost Signal C
 ERROR 404 · PAGE NOT FOUND; **We couldn’t see that page.** “The page you’re looking for may have moved or no longer exists. But there’s still plenty to discover.” Logo oficial substitui zero, Searching for Signal. Back to home principal; Explore the roadmap secundário; Features/DevLogs/About como links; Header/Footer; sem formulário. Identificação e navegação disponíveis desde início, mobile empilhado. Noindex e status HTTP 404 real no ambiente publicado; preservar idioma. Sem redirect automático.
+
+## Etapa 10 · Home bilíngue
+
+Após #roadmap-preview, #meet-the-creators apresenta a origem da ideia e a marca que a desenvolve. Header, Hero e Footer usam #waitlist na Home do idioma atual. O visitante encontra o estado de inscrições fechadas. A prévia de estados fica reservada a astro dev.

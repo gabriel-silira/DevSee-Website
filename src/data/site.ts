@@ -1,5 +1,6 @@
 export const siteIdentity = {
   name: "DevSee",
+  creatorsId: "meet-the-creators",
   headerLogo: { desktop: "compact-transparent", mobile: "symbol-transparent" },
   footerLogo: "compact-transparent",
   slogan: "See what devs build.",

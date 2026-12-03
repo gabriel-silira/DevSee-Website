@@ -284,6 +284,12 @@ const previewHome = preview ? home + "layouts" : undefined;
       padding-inline: var(--space-1);
     }
   }
+  /* Without a click handler, let an expanded menu scroll away with the page. */
+  @media (scripting: none) {
+    .site-header:has(.mobile-menu[open]) {
+      position: relative;
+    }
+  }
   @media (max-height: 14rem) {
     .site-header {
       position: relative;

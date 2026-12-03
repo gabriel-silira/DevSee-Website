@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **9/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **10/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -21,7 +21,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 07 | Home | About and Core Features | Three audiences and 6 bento cards; truthful prototype status and links. | Technically complete · visual approval pending |
 | 08 | Home | App Showcase | Six real screens or dev-only labeled placeholders; scroll without trapping, mobile tabs. | Technically complete · visual approval pending |
 | 09 | Home | Building in Public and Roadmap Preview | Published-only DevLogs and first four milestones from shared data, correct status. | Technically complete · visual approval pending |
-| 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Not started |
+| 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Technically complete · visual approval pending |
 | 11 | Internal | Features | Approved C/A, all feature sections, navigation and milestone status. | Not started |
 | 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Not started |
 | 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Not started |
@@ -72,3 +72,7 @@ Technically completed on 2026-12-03. Six localized chapters share a responsive d
 ## Stage 09 — Building in Public & Roadmap Preview
 
 Technically completed on 2026-12-03. Both locales enforce published-only editorial previews and show the first four application milestones. All 17 tests and 46 asset checksums passed. Implementation is **9/20**. Visual and editorial approval are pending. Stage 10 requires explicit authorization. [Report and visual evidence](STAGE_09_REPORT.md)
+
+## Etapa 10 · Home bilíngue
+
+Technically complete on 2026-12-03. Both localized Home pages contain all eleven sections. All 22 tests passed. Visual and editorial approval are pending. Overall progress is **10/20**. Stage 11 requires user authorization. [Report and visual evidence](STAGE_10_REPORT.md).

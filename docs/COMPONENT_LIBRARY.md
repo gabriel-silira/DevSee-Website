@@ -91,3 +91,7 @@ O Showcase reutiliza SmartphoneMockup. O renderizador interno DeviceScreen compa
 BuildingInPublic escolhe entre o aviso de ausência de publicações e a composição editorial. DevLogPreview recebe somente uma entrada publicável. A variante featured usa título maior e a coluna principal. A variante de apoio usa divisória e título menor. A imagem é opcional, com dimensões, alt localizado e carregamento tardio.
 
 RoadmapPreview monta uma lista ordenada. MilestoneCard combina VersionBadge (versão explícita ou atual por padrão), StatusBadge e details/summary com a versão no nome acessível. A partir de 64rem disponíveis, quatro colunas compartilham linhas via subgrid para alinhar os controles mesmo com textos de alturas diferentes. Abaixo disso, a sequência é vertical. TextLink segue a disponibilidade de navigationItem.
+
+## Etapa 10 · Home bilíngue
+
+CreatorPanel usa o perfil central, um ícone de função ou BrandLogo e links TextLink na mesma aba. WaitlistSection usa SectionHeading, a marca e WaitlistForm. Input, Checkbox e Button ficam em um fieldset desabilitado com mensagem de disponibilidade, rótulos e descrições associados. A prévia de desenvolvimento usa os mesmos componentes com IDs distintos para cada exemplo.

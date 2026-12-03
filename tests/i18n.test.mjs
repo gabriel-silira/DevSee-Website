@@ -1,3 +1,11 @@
+import { siteIdentity } from "../src/data/site.ts";
+import {
+  registration,
+  formStates,
+  validateRegistration,
+  interests,
+  statusMessage,
+} from "../src/data/waitlist.ts";
 import { readFileSync } from "node:fs";
 import {
   journalPreview,
@@ -94,6 +102,8 @@ test("Home keeps journal and roadmap after the showcase in both locales", () => 
       "AppShowcase",
       "BuildingInPublic",
       "RoadmapPreview",
+      "MeetTheCreators",
+      "WaitlistSection",
     ],
   );
   assert.deepEqual(
@@ -288,7 +298,12 @@ test("footer and CTA share availability and approved destinations", () => {
         webnest: "https://webnestbr.vercel.app",
         instagram: "https://www.instagram.com/devsee.app/",
       };
-      assert.equal(item.href, external[id]);
+      assert.equal(
+        item.href,
+        id === "waitlist"
+          ? localizedPath(locale, "home") + "#waitlist"
+          : external[id],
+      );
       assert.ok(item.label.trim());
     }
     assert.equal(
@@ -313,7 +328,11 @@ test("Hero headlines, localized feed descriptions and unpublished actions", () =
     );
     assert.match(t(locale, "hero", "feedAlt"), /Tiny Rover/);
 
-    for (const id of ["waitlist", "roadmap"])
+    assert.equal(
+      navigationItem("waitlist", locale, { route: "home" }).href,
+      localizedPath(locale, "home") + "#waitlist",
+    );
+    for (const id of ["roadmap"])
       assert.equal(
         navigationItem(id, locale, { route: "home" }).href,
         undefined,
@@ -383,4 +402,74 @@ test("Chapter selection clamps before and after the sequence and follows reverse
     [40, 2],
   ])
     assert.equal(chapterAt([0, 20, 40], line), want);
+});
+
+test("Creator accounts and official website match the shared credits", () => {
+  assert.equal(siteIdentity.creatorsId, "meet-the-creators");
+  for (const [role, handle] of [
+    ["founder", "oliveiraslr"],
+    ["webnest", "webnest.br"],
+  ]) {
+    assert.deepEqual(siteIdentity.instagram[role], {
+      handle: "@" + handle,
+      href: "https://www.instagram.com/" + handle + "/",
+    });
+  }
+  assert.equal(siteIdentity.webnest, "https://webnestbr.vercel.app");
+});
+test("Waitlist navigation is independent of registration", () => {
+  assert.deepEqual(registration, { available: false, state: "unavailable" });
+  for (const [locale, href] of [
+    ["en", "/#waitlist"],
+    ["pt-br", "/pt-br/#waitlist"],
+  ]) {
+    assert.equal(
+      navigationItem("waitlist", locale, { route: "home" }).href,
+      href,
+    );
+    assert.equal(
+      navigationItem("privacy", locale, { route: "home" }).href,
+      undefined,
+    );
+  }
+});
+test("Email validation follows native validity and requires explicit consent", () => {
+  const valid = { valueMissing: false, typeMismatch: false };
+  assert.equal(
+    validateRegistration({ ...valid, valueMissing: true }, true),
+    "invalidEmail",
+  );
+  assert.equal(
+    validateRegistration({ ...valid, typeMismatch: true }, true),
+    "invalidEmail",
+  );
+  assert.equal(validateRegistration(valid, false), "missingConsent");
+  assert.equal(validateRegistration(valid, true), "valid");
+});
+test("Localized synthetic states and interests never disclose duplicates", () => {
+  assert.equal(new Set(formStates).size, 12);
+  assert.equal(new Set(interests).size, 8);
+  for (const locale of ["en", "pt-br"]) {
+    for (const state of formStates) {
+      assert.ok(t(locale, "examples", state));
+      assert.ok(t(locale, "waitlist", statusMessage(state)));
+    }
+    assert.equal(statusMessage("duplicate"), statusMessage("pending"));
+    for (const interest of interests)
+      assert.ok(t(locale, "interests", interest));
+  }
+});
+test("Both waitlist previews are injected exclusively during dev", async () => {
+  const { default: config } = await import("../astro.config.mjs");
+  const setup = config.integrations.find(
+    (i) => i.name === "devsee-internal-previews",
+  ).hooks["astro:config:setup"];
+  for (const command of ["dev", "build", "preview"]) {
+    const routes = [];
+    setup({ command, injectRoute: (r) => routes.push(r.pattern) });
+    assert.deepEqual(
+      routes.filter((r) => r.endsWith("waitlist-preview")),
+      command === "dev" ? ["/waitlist-preview", "/pt-br/waitlist-preview"] : [],
+    );
+  }
 });

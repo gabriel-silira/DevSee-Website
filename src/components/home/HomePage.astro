@@ -1,7 +1,10 @@
 ---
 import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
 import BrandFilm from "./brand-film/BrandFilm.astro";
-import { brandFilm } from "@/data/navigation";
+import MeetTheCreators from "./meet-the-creators/MeetTheCreators.astro";
+import WaitlistSection from "./waitlist/WaitlistSection.astro";
+import { siteIdentity } from "@/data/site";
+import { brandFilm, waitlist } from "@/data/navigation";
 import { sectionIds } from "@/data/home-sections";
 import AboutSection from "./about/AboutSection.astro";
 import CoreFeatures from "./core-features/CoreFeatures.astro";
@@ -29,6 +32,8 @@ const locale = localeFromPath(Astro.url.pathname);
     showcaseId,
     journalId,
     roadmapId,
+    siteIdentity.creatorsId,
+    waitlist.sectionId,
   ]}
 >
   <Hero {locale} />
@@ -38,4 +43,6 @@ const locale = localeFromPath(Astro.url.pathname);
   <AppShowcase {locale} />
   <BuildingInPublic {locale} />
   <RoadmapPreview {locale} />
+  <MeetTheCreators {locale} />
+  <WaitlistSection {locale} />
 </WebsiteLayout>

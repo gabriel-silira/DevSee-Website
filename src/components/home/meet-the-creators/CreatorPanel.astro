@@ -1,0 +1,98 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Lightbulb from "@lucide/astro/icons/lightbulb";
+import { siteIdentity } from "@/data/site";
+import BrandLogo from "@/components/global/BrandLogo.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+interface Props {
+  locale: Locale;
+  role: "founder" | "webnest";
+}
+const { locale, role } = Astro.props;
+const founder = role === "founder";
+const profile = siteIdentity.instagram[role];
+---
+
+<article class:list={["rounded-lg border border-border text-center", role]}>
+  <h3 class="text-eyebrow font-mono uppercase">
+    {t(locale, "creators", founder ? "vision" : "execution")}
+  </h3>
+  {founder && <span class="sr-only">{t(locale, "creators", "founder")}</span>}
+  <div class="art">
+    {founder ? (
+      <div class="idea" aria-hidden="true">
+        <Lightbulb size={48} stroke-width={1.5} />
+      </div>
+    ) : (
+      <BrandLogo variant="webnest-transparent" width={178} loading="lazy" />
+    )}
+  </div>
+  <p class="grid justify-items-center text-body">
+    {t(locale, "shell", founder ? "founded" : "built")}{" "}
+    <TextLink class="font-display text-h4" href={profile.href}>
+      {profile.handle}
+    </TextLink>
+  </p>
+  <p class="text-secondary mt-2">
+    {t(locale, "creators", founder ? "founderBody" : "webnestBody")}
+  </p>
+  {!founder && (
+    <TextLink
+      href={siteIdentity.webnest}
+      class="mt-3 text-body-sm"
+      arrow="external"
+    >
+      {t(locale, "creators", "visit")}
+    </TextLink>
+  )}
+</article>
+<style>
+  article {
+    --tone: var(--color-accent);
+    padding: var(--space-8) min(6%, var(--space-10));
+    background:
+      radial-gradient(
+        ellipse at 50% 25%,
+        color-mix(in srgb, var(--tone) 12%, transparent),
+        transparent 65%
+      ),
+      color-mix(in srgb, var(--color-surface) 45%, var(--color-page));
+    min-width: 0;
+  }
+  .webnest {
+    --tone: var(--color-highlight);
+  }
+  h3 {
+    color: var(--tone);
+  }
+  .art {
+    height: 180px;
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    place-items: center;
+  }
+  .idea {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: min(66%, 96px);
+    aspect-ratio: 1;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-foreground);
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+  }
+  .idea::before,
+  .idea::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+    inset: -12%;
+  }
+  .idea::after {
+    inset: -24%;
+    opacity: 0.5;
+  }
+</style>

@@ -69,3 +69,7 @@ O modo desktop requer simultaneamente 48rem de largura no componente e 32rem de 
 ## Etapa 09 · 03/12/2026
 
 PAGE_SPECIFICATIONS e DEVELOPMENT_PROGRESS exigem apenas artigos publicados na Home. As cinco ideias em CONTENT_GUIDELINES ficam internas. A ilustração temporária, a tradução e a composição vazia são propostas para aprovação. Quando houver publicações, priorizar #001 se disponível no idioma e usar a primeira publicada como alternativa. A prévia de roadmap segue a tabela de escopos mais detalhada da especificação. O estado next mantém o rótulo existente “Próximo”. Os detalhes nativos preservam a seleção sem hidratação. O Hero continua aguardando a página completa do roadmap.
+
+## Etapa 10 · Home bilíngue
+
+Mantivemos a atribuição compartilhada, o texto BEHIND DEVSEE e os oito interesses previstos na especificação. A lâmpada representa a visão do fundador. A arte oficial identifica a marca de desenvolvimento. O destino da lista está ativo e o cadastro aguarda as etapas 16 e 17. A prévia dos estados usa exemplos sintéticos estáticos. A composição visual, os novos textos e a tradução aguardam revisão.

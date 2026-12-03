@@ -46,3 +46,7 @@ O App Showcase usa rolagem nativa. Um IntersectionObserver observa uma faixa de 
 ## Etapa 09 · Transição da Home
 
 O telefone termina dentro do Showcase. O diário e a sequência de marcos usam o fluxo normal, sem observadores, animação de progresso ou temporizadores. A linha e os marcadores são estáticos. Os detalhes abrem com controles nativos, inclusive com movimento reduzido. The Path Forward permanece reservado à página da etapa 12.
+
+## Etapa 10 · Home bilíngue
+
+As luzes e os círculos da seção de criadores são estáticos. Os CTAs usam âncoras nativas e o espaço de rolagem reservado ao Header. Quando o JavaScript está desligado, o menu móvel aberto acompanha a página para permitir a leitura do destino. O formulário público permanece em repouso.

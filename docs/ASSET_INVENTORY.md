@@ -71,3 +71,7 @@ As três ilustrações institucionais geradas por IA em `src/assets/images/` tê
 ## Etapa 09 · Tratamento editorial provisório
 
 Não há capas editoriais aprovadas. A ilustração linear de livro aberto em BuildingInPublic é um SVG decorativo embutido exclusivo do estado sem publicações. Desaparece quando há destaque. As marcas, capturas e pôsteres continuam aprovados para os usos existentes. Qualquer seleção como capa requer revisão na etapa 13. Nenhuma mídia externa ou alteração no manifesto. Evidências de navegador em [qa/stage-09](qa/stage-09/).
+
+## Etapa 10 · Home bilíngue
+
+O painel da WebNest usa public/brand/webnest-logo-transparente.png e o convite usa public/brand/devsee-simbolo-transparente.png. Os dois PNGs com alfa têm 1254 × 1254 pixels, dimensões intrínsecas e carregamento tardio nas novas seções. O ícone Lucide de lâmpada identifica o papel do fundador. O manifesto preserva os 46 hashes originais.

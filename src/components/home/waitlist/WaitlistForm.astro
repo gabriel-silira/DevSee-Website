@@ -1,0 +1,94 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Input from "@/components/ui/Input.astro";
+import Checkbox from "@/components/ui/Checkbox.astro";
+import Button from "@/components/ui/Button.astro";
+import LockKeyhole from "@lucide/astro/icons/lock-keyhole";
+import { registration, statusMessage, type FormState } from "@/data/waitlist";
+interface Props {
+  locale: Locale;
+  example?: FormState;
+}
+const { locale, example } = Astro.props;
+const state = import.meta.env.DEV && example ? example : registration.state;
+const closed = state === "unavailable";
+const prefix = example ? "example-" + state : "waitlist";
+const messageId = prefix + "-message";
+const filled = !closed && state !== "initial";
+const emailError = state === "invalidEmail";
+const consentError = state === "missingConsent";
+const failure = state === "network" || state === "unexpected";
+---
+
+<fieldset
+  disabled
+  aria-labelledby={messageId}
+  class="mx-auto mt-6 grid min-w-0 max-w-full gap-4 text-body-sm"
+>
+  <p
+    id={messageId}
+    role="status"
+    class:list={[
+      "message",
+      failure || emailError || consentError
+        ? "text-error"
+        : closed
+          ? "text-foreground"
+          : "text-highlight",
+    ]}
+  >
+    {closed && (
+      <LockKeyhole aria-hidden="true" size={17} class="shrink-0 text-accent" />
+    )}
+    {t(locale, "waitlist", statusMessage(state))}
+  </p>
+  <Input
+    id={prefix + "-email"}
+    type="email"
+    autocomplete="email"
+    required
+    disabled
+    label={t(locale, "waitlist", "email")}
+    placeholder={t(locale, "waitlist", "placeholder")}
+    hint={t(locale, "waitlist", "hint")}
+    value={filled ? (emailError ? "demo@" : "demo@example.com") : undefined}
+    error={emailError ? t(locale, "waitlist", "invalidEmail") : undefined}
+    aria-describedby={messageId}
+  />
+  <Checkbox
+    id={prefix + "-consent"}
+    required
+    disabled
+    checked={filled && !consentError && !emailError}
+    label={t(locale, "waitlist", "consent")}
+    error={consentError ? t(locale, "waitlist", "missingConsent") : undefined}
+    aria-describedby={prefix + "-privacy"}
+  />
+  <Button
+    disabled
+    type="button"
+    fullWidth
+    loading={state === "loading"}
+    aria-describedby={messageId}
+  >
+    {t(locale, "actions", "waitlist")}
+  </Button>
+  <p id={prefix + "-privacy"} class="text-secondary text-center">
+    {t(locale, "waitlist", "privacy")}
+  </p>
+</fieldset>
+<style>
+  fieldset {
+    width: 32rem;
+  }
+  .message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-border);
+    font-weight: 600;
+  }
+</style>

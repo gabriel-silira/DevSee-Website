@@ -1,0 +1,41 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import CreatorPanel from "./CreatorPanel.astro";
+import { siteIdentity } from "@/data/site";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section
+  class="py-section wrap-anywhere border-t border-border"
+  id={siteIdentity.creatorsId}
+  aria-labelledby="creators-title"
+>
+  <Container>
+    <SectionHeading
+      id="creators-title"
+      align="center"
+      eyebrow={t(locale, "creators", "eyebrow")}
+      heading={t(locale, "creators", "heading")}
+      description={t(locale, "creators", "description")}
+    />
+    <div class="pair">
+      <CreatorPanel {locale} role="founder" />
+      <CreatorPanel {locale} role="webnest" />
+    </div>
+  </Container>
+</section>
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-grid);
+    max-width: 66rem;
+    margin: var(--space-10) auto 0;
+  }
+</style>

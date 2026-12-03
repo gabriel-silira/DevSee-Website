@@ -22,6 +22,12 @@ export default defineConfig({
             pattern: "/design-system",
             entrypoint: "./src/dev/design-system.astro",
           });
+          for (const pattern of [
+            "/waitlist-preview",
+            "/pt-br/waitlist-preview",
+          ]) {
+            injectRoute({ pattern, entrypoint: "./src/dev/waitlist.astro" });
+          }
           for (const pattern of ["/layouts", "/pt-br/layouts"]) {
             injectRoute({ pattern, entrypoint: "./src/dev/layouts.astro" });
           }

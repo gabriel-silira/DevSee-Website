@@ -1,0 +1,63 @@
+---
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Container from "@/components/global/Container.astro";
+import SectionHeading from "@/components/global/SectionHeading.astro";
+import { waitlist } from "@/data/navigation";
+import BrandLogo from "@/components/global/BrandLogo.astro";
+import WaitlistForm from "./WaitlistForm.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section
+  id={waitlist.sectionId}
+  class="wrap-anywhere"
+  aria-labelledby="waitlist-title"
+  tabindex="-1"
+>
+  <Container>
+    <div class="invitation rounded-xl border border-border-elevated">
+      <BrandLogo
+        variant="symbol-transparent"
+        alt=""
+        width={104}
+        loading="lazy"
+        class="mx-auto"
+      />
+      <SectionHeading
+        id="waitlist-title"
+        align="center"
+        eyebrow={t(locale, "waitlist", "eyebrow")}
+        heading={t(locale, "waitlist", "heading")}
+        description={t(locale, "waitlist", "description")}
+      />
+      <WaitlistForm {locale} />
+    </div>
+  </Container>
+</section>
+<style>
+  section {
+    padding-bottom: var(--space-section);
+  }
+  .invitation {
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, var(--color-accent) 19%, transparent),
+        transparent 52%
+      ),
+      radial-gradient(
+        ellipse at 100% 100%,
+        color-mix(in srgb, var(--color-accent-secondary) 10%, transparent),
+        transparent 50%
+      ),
+      color-mix(in srgb, var(--color-page) 60%, var(--color-surface));
+    padding: var(--space-4) min(5%, var(--space-12)) var(--space-10);
+  }
+  .invitation :global(h2) {
+    text-wrap: balance;
+  }
+</style>

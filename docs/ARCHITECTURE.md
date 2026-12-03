@@ -84,3 +84,7 @@ HomePage inclui AppShowcase depois do Bento, sob `#app-showcase`. A configuraç�
 As duas rotas usam HomePage e registram building-in-public e roadmap-preview entre as âncoras compartilhadas. Em src/data/editorial-previews.ts, journalPreview recebe pautas tipadas e devolve destaque e itens de apoio apenas para traduções publicadas com data válida e destino registrado. Na etapa 13, alimentar publishedSlugs exclusivamente com páginas geradas pela coleção MDX e validar datas, capas e tempo de leitura na origem. Nenhum slug proposto habilita uma rota.
 
 Em src/data/roadmap.ts, a posição na lista define a ordem. O ID identifica o título, o resumo e o escopo nos dicionários (sufixos Body e Scope). home seleciona a prévia. currentMilestone aponta explicitamente para o primeiro marco. product.ts deriva dele a versão para Hero, Footer, Features e Showcase e mantém o estado de protótipo. Ao mudar de versão, revisar o marco atual, status e disponibilidade do produto juntos. A etapa 12 reutilizará os dez registros.
+
+## Etapa 10 · Home bilíngue
+
+HomePage monta MeetTheCreators e WaitlistSection após RoadmapPreview e registra suas âncoras no seletor de idioma. CreatorPanel lê os perfis de src/data/site.ts. A disponibilidade de navegação pertence a src/data/navigation.ts e a de inscrição a src/data/waitlist.ts. WaitlistForm renderiza HTML estático. As rotas bilíngues waitlist-preview são injetadas exclusivamente em astro dev. A integração futura depende de validação no servidor e consentimento aprovado.

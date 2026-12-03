@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/global/Container.astro";
+import WaitlistForm from "@/components/home/waitlist/WaitlistForm.astro";
+import Checkbox from "@/components/ui/Checkbox.astro";
+import { formStates, interests } from "@/data/waitlist";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const title = t(locale, "waitlist", "preview");
+---
+
+<BaseLayout {title}>
+  <Container class="wrap-anywhere py-10">
+    <h1 id="page-title" class="text-h2 font-display">
+      {title}
+    </h1>
+    <p class="text-highlight mt-4">{t(locale, "waitlist", "simulation")}</p>
+    <div class="examples mt-8 grid gap-6">
+      {formStates.map((example) => (
+        <section class="rounded-lg bg-surface p-5 min-w-0">
+          <h2 class="font-display text-h4">{t(locale, "examples", example)}</h2>
+          <WaitlistForm {locale} {example} />
+        </section>
+      ))}
+    </div>
+    <fieldset disabled class="min-w-0 mt-10">
+      <legend class="text-h3 font-display">
+        {t(locale, "waitlist", "interests")}
+      </legend>
+      <p class="text-secondary my-3">{t(locale, "waitlist", "optional")}</p>
+      <div class="examples grid">
+        {interests.map((key) => (
+          <Checkbox
+            disabled
+            id={"interest-" + key}
+            label={t(locale, "interests", key)}
+          />
+        ))}
+      </div>
+    </fieldset>
+  </Container>
+</BaseLayout>
+<style>
+  .examples {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  }
+</style>
