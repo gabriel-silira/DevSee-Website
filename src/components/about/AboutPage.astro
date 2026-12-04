@@ -71,9 +71,7 @@ const destinations = ["roadmap", "devlogs", "changelog"] as const;
             <p class="intro">{copy("intro")}</p>
           </div>
           <div class="mark-field" aria-hidden="true">
-            <div class="orbit">
-              <BrandLogo variant="symbol-transparent" alt="" width={236} />
-            </div>
+            <BrandLogo variant="symbol-transparent" alt="" />
           </div>
         </div>
       </Container>
@@ -203,6 +201,7 @@ const destinations = ["roadmap", "devlogs", "changelog"] as const;
     --section-gap: clamp(var(--space-12), 7vw, var(--space-24));
   }
   .opening {
+    overflow-x: clip;
     border-block-end: 1px solid var(--color-border);
     background: var(--background-image-ambient);
   }
@@ -254,47 +253,53 @@ const destinations = ["roadmap", "devlogs", "changelog"] as const;
     font-size: var(--text-body-lg);
   }
   .mark-field {
-    min-width: 0;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-5);
-    background:
-      radial-gradient(
-        ellipse at center,
-        color-mix(in srgb, var(--color-accent) 18%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        circle,
-        var(--color-border-elevated) 1px,
-        transparent 1.5px
-      );
-    background-size:
-      auto,
-      18px 18px;
-  }
-  .orbit {
     position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
-    inline-size: clamp(7rem, 18vw, 15rem);
-    aspect-ratio: 1;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
+    min-block-size: clamp(10rem, 24vw, 19rem);
   }
-  .orbit::before {
+  .mark-field::before {
     content: "";
     position: absolute;
-    inset: 13%;
-    border: 1px dashed var(--color-border-elevated);
-    border-radius: 50%;
-    pointer-events: none;
+    z-index: -1;
+    inset: -16% -18%;
+    mask-image: radial-gradient(
+      ellipse closest-side,
+      black 40%,
+      transparent 100%
+    );
+    background:
+      radial-gradient(
+        ellipse at 36% 56%,
+        color-mix(in srgb, var(--color-accent) 20%, transparent),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 64% 44%,
+        color-mix(in srgb, var(--color-accent-secondary) 18%, transparent),
+        transparent 53%
+      );
   }
-  .orbit :global(img) {
-    max-width: 76%;
-    z-index: 1;
+  .mark-field::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: -12%;
+    inset-block-start: 57%;
+    block-size: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-accent) 45%, transparent),
+      color-mix(in srgb, var(--color-highlight) 34%, transparent),
+      transparent
+    );
+    transform: rotate(-13deg);
+  }
+  .mark-field :global(img) {
+    position: absolute;
+    inline-size: clamp(10rem, 24vw, 21rem);
   }
   .section-space {
     padding-block: var(--section-gap);
