@@ -24,7 +24,7 @@ const join = navigationItem("waitlist", locale, page);
   {page}
   anchors={["page-title", ...experiences.map((x) => x.id)]}
 >
-  <div class="product-hero wrap-anywhere">
+  <div class="product-hero ambient-under-header wrap-anywhere">
     <Container>
       <Eyebrow>{t(locale, "experience", "eyebrow")}</Eyebrow>
       <h1 id="page-title" class="text-h1 font-display my-4">
@@ -61,7 +61,7 @@ const join = navigationItem("waitlist", locale, page);
 <style>
   .product-hero {
     padding-block: clamp(var(--space-10), 6vw, var(--space-20));
-    background: radial-gradient(
+    --opening-background: radial-gradient(
       ellipse at 80% 0%,
       color-mix(in srgb, var(--color-accent) 15%, transparent),
       transparent 60%

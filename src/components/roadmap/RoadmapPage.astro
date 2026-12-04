@@ -36,7 +36,7 @@ const join = navigationItem("waitlist", locale, page);
   ]}
 >
   <div class="wrap-anywhere">
-    <div class="opening">
+    <div class="opening ambient-under-header">
       <Container>
         <Eyebrow>{t(locale, "roadmap", "eyebrow")}</Eyebrow>
         <h1 id="page-title" class="font-display text-h1 my-4">
@@ -128,7 +128,7 @@ const join = navigationItem("waitlist", locale, page);
 <style>
   .opening {
     padding-block: var(--space-10);
-    background: radial-gradient(
+    --opening-background: radial-gradient(
       ellipse at 75% 0%,
       color-mix(in srgb, var(--color-accent) 12%, transparent),
       transparent 65%

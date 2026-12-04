@@ -42,6 +42,17 @@ const sharedAnchors = ["page-top", "main-content", "site-footer", ...anchors];
   <Footer slot="footer" {page} anchors={sharedAnchors} {queryKeys} {preview} />
 </BaseLayout>
 <style is:global>
+  .ambient-under-header {
+    position: relative;
+    isolation: isolate;
+  }
+  .ambient-under-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--shell-height, 6rem)) 0 0;
+    background: var(--opening-background, var(--background-image-ambient));
+  }
   html:has([data-site-header]) {
     scroll-padding-block-start: min(
       45dvh,

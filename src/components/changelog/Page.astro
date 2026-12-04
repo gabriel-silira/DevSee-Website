@@ -49,7 +49,7 @@ const stories = records.some((r) => r.related?.length)
       />
     ))}
   </Fragment>
-  <div class="mast">
+  <div class="mast ambient-under-header">
     <Container>
       {mode && <p class="text-highlight mb-4 font-mono">{copy(mode)}</p>}
       <Eyebrow>{copy("eyebrow")}</Eyebrow>
@@ -133,7 +133,6 @@ const stories = records.some((r) => r.related?.length)
 <style>
   .mast {
     overflow-wrap: anywhere;
-    background: var(--background-image-ambient);
     margin-block-end: clamp(var(--space-6), 4vw, var(--space-12));
     padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
   }

@@ -27,7 +27,7 @@ const { available, featured } = await journal(locale, preview);
   description={copy("intro")}
   editorialPreview={preview}
 >
-  <div class="mast">
+  <div class="mast ambient-under-header">
     <Container>
       {preview && <p class="text-highlight mb-4">{copy("preview")}</p>}
       <Eyebrow>{copy("eyebrow")}</Eyebrow>
@@ -67,7 +67,6 @@ const { available, featured } = await journal(locale, preview);
 <style>
   .mast {
     padding-block: clamp(var(--space-10), 6vw, var(--space-20));
-    background: var(--background-image-ambient);
   }
   h1 {
     margin-block: var(--space-4);
