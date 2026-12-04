@@ -1,0 +1,80 @@
+<div class="scroll-thumb" data-scroll-thumb aria-hidden="true"></div>
+
+<style>
+  .scroll-thumb {
+    display: none;
+  }
+  @media (pointer: fine) and (forced-colors: none) {
+    :global(html[data-overlay-scroll]) {
+      scrollbar-width: none;
+    }
+    :global(html[data-overlay-scroll]) .scroll-thumb {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto auto;
+      z-index: 100;
+      width: 14px;
+      border-inline: 3px solid transparent;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(
+          var(--color-accent),
+          var(--color-accent-secondary),
+          var(--color-highlight)
+        )
+        padding-box;
+      touch-action: none;
+      user-select: none;
+    }
+    :global(html[data-overlay-scroll]) .scroll-thumb:hover {
+      border-width: 2px;
+    }
+    :global(html[data-overlay-scroll]) .scroll-thumb:active {
+      background: var(--color-highlight) padding-box;
+    }
+  }
+</style>
+
+<script>
+  const thumb = document.querySelector<HTMLElement>("[data-scroll-thumb]");
+  if (thumb && CSS.supports("scrollbar-width", "none")) {
+    const root = document.documentElement;
+    let ratio = 0;
+    let grabOffset = 0;
+
+    function syncPosition() {
+      if (thumb && ratio) {
+        thumb.style.transform = `translateY(${window.scrollY * ratio}px)`;
+      }
+    }
+
+    function measure() {
+      if (!thumb) return;
+      const viewport = root.clientHeight;
+      const total = root.scrollHeight;
+      const height = Math.max(44, (viewport * viewport) / total);
+      ratio = total > viewport ? (viewport - height) / (total - viewport) : 0;
+      thumb.style.height = ratio ? `${height}px` : "0px";
+      syncPosition();
+    }
+
+    thumb.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      grabOffset = event.clientY - thumb.getBoundingClientRect().top;
+      thumb.setPointerCapture(event.pointerId);
+    });
+    thumb.addEventListener("pointermove", (event) => {
+      if (!ratio || !thumb.hasPointerCapture(event.pointerId)) return;
+      window.scrollTo({
+        top: (event.clientY - grabOffset) / ratio,
+        behavior: "instant",
+      });
+    });
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", syncPosition, { passive: true });
+    root.dataset.overlayScroll = "";
+    measure();
+  }
+</script>

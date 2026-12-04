@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import { localeFromPath, documentLanguage } from "@/i18n/config";
 import { localizedSeo, type PageRef } from "@/i18n/routes";
+import ScrollThumb from "@/components/global/ScrollThumb.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 interface Props {
   title: string;
@@ -39,5 +40,6 @@ const seo = page && localizedSeo(Astro.site, locale, page);
       <slot />
     </main>
     <slot name="footer" />
+    <ScrollThumb />
   </body>
 </html>
