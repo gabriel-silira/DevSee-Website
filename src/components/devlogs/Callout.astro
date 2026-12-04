@@ -1,0 +1,31 @@
+---
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  kind: "info" | "important" | "decision" | "lesson";
+}
+const { kind } = Astro.props;
+---
+
+<div class="note" data-kind={kind}>
+  <strong>{t(localeFromPath(Astro.url.pathname), "editor", kind)}</strong>
+  <slot />
+</div>
+<style>
+  .note {
+    border-inline-start: 3px solid var(--color-accent);
+    padding: var(--space-card);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+  }
+  strong {
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+  [data-kind="lesson"] {
+    border-color: var(--color-highlight);
+  }
+  [data-kind="info"] {
+    border-color: var(--color-info);
+  }
+</style>

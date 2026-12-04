@@ -10,6 +10,7 @@ interface Props {
   anchors?: readonly string[];
   queryKeys?: readonly string[];
   preview?: boolean;
+  editorialPreview?: boolean;
 }
 const {
   title,
@@ -22,7 +23,12 @@ const {
 const sharedAnchors = ["page-top", "main-content", "site-footer", ...anchors];
 ---
 
-<BaseLayout {title} {description} page={preview ? undefined : page}>
+<BaseLayout
+  {title}
+  {description}
+  page={preview || Astro.props.editorialPreview ? undefined : page}
+>
+  <slot name="head" slot="head" />
   <Header slot="header" {page} anchors={sharedAnchors} {queryKeys} {preview} />
   <slot />
   <Footer slot="footer" {page} anchors={sharedAnchors} {queryKeys} {preview} />

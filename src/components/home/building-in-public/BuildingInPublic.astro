@@ -1,17 +1,19 @@
 ---
+import Book from "@/components/devlogs/Book.astro";
 import Container from "@/components/global/Container.astro";
 import SectionHeading from "@/components/global/SectionHeading.astro";
 import TextLink from "@/components/ui/TextLink.astro";
 import { navigationItem } from "@/data/navigation";
 import type { Locale } from "@/i18n/config";
 import { t } from "@/i18n/utils";
-import { journalId, journalPreview } from "@/data/editorial-previews";
+import { journal } from "@/data/journal";
+import { journalId } from "@/data/editorial-previews";
 import DevLogPreview from "./DevLogPreview.astro";
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const { featured, supporting } = journalPreview(locale);
+const { featured, supporting } = await journal(locale);
 const { href } = navigationItem("devlogs", locale, { route: "home" });
 ---
 
@@ -32,40 +34,14 @@ const { href } = navigationItem("devlogs", locale, { route: "home" });
         <div class="spread mt-10">
           <DevLogPreview entry={featured} {locale} featured />
           <div class="grid gap-6">
-            {supporting.map((entry) => (
+            {supporting.slice(0, 2).map((entry) => (
               <DevLogPreview {entry} {locale} />
             ))}
           </div>
         </div>
       ) : (
         <figure>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 360 160"
-            fill="none"
-            stroke="url(#ink)"
-            stroke-width="2"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <defs>
-              <linearGradient
-                id="ink"
-                gradientUnits="userSpaceOnUse"
-                x1="55"
-                x2="305"
-              >
-                <stop stop-color="var(--color-accent)" />
-                <stop offset=".52" stop-color="var(--color-accent-secondary)" />
-                <stop offset="1" stop-color="var(--color-highlight)" />
-              </linearGradient>
-            </defs>
-            <path d="M54 42v89q67-15 126 9 59-24 126-9V42M180 52Q140 20 68 29v88q65-9 112 23 47-32 112-23V29q-72-9-112 23v88" />
-            <path
-              opacity=".65"
-              d="M89 51q37-1 68 14M89 68q37-1 68 14M89 85q20 0 38 5M203 65q31-15 68-14M203 82q31-15 68-14M203 99q16-8 36-11"
-            />
-          </svg>
+          <Book />
           <figcaption class="text-secondary text-body-sm">
             {t(locale, "journal", "empty")}
           </figcaption>
@@ -100,10 +76,6 @@ const { href } = navigationItem("devlogs", locale, { route: "home" });
       color-mix(in srgb, var(--color-accent-secondary) 11%, transparent),
       transparent 70%
     );
-  }
-  svg {
-    width: min(100%, 22rem);
-    margin: 0 auto var(--space-4);
   }
   @media (min-width: 60rem) {
     .spread {

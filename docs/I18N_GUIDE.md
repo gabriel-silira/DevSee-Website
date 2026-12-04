@@ -19,7 +19,7 @@ O inglês é o idioma padrão. A URL seleciona o idioma e o Astro pré-renderiza
 | home | `/` | `/pt-br/` | Fundação publicada no build local |
 | features | `/features` | `/pt-br/features` | Implementada no build estático |
 | roadmap | `/roadmap` | `/pt-br/roadmap` | Implementada no build estático |
-| devlogs | `/devlogs` | `/pt-br/devlogs` | Contrato futuro |
+| devlogs | `/devlogs` | `/pt-br/devlogs` | Biblioteca implementada |
 | changelog | `/changelog` | `/pt-br/changelog` | Contrato futuro |
 | about | `/about` | `/pt-br/about` | Contrato futuro |
 | privacy | `/privacy` | `/pt-br/privacy` | Contrato futuro |
@@ -71,3 +71,7 @@ O grupo experience contém o título, as chamadas e os parágrafos exclusivos de
 ## Etapa 12 — Roadmap
 
 O grupo path contém os textos do Hero, da visão geral e dos controles do explorador. Os dez nomes e escopos continuam no grupo roadmap. O seletor de idioma reconhece os dez fragmentos. Com scripting desativado, o link estático abre a página equivalente.
+
+## Etapa 13 — DevLogs e artigos
+
+As traduções de artigos compartilham number e translationKey. Cada slug pertence a um idioma e cada versão recebe aprovação individual. O seletor usa as traduções disponíveis e oferece a Home localizada na ausência de equivalente. Os rótulos de busca, ordenação, cópia, compartilhamento, sumário e estados vazios ficam no grupo editor.

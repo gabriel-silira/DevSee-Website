@@ -58,3 +58,7 @@ A navegação usa âncoras nativas e o comportamento de rolagem suave compartilh
 ## Etapa 12 — Roadmap
 
 The Path Forward dura 3.000 ms. A estrutura e o texto aparecem imediatamente. O traço parte de v0.1, alcança v1.0 a 2.400 ms e conserva o gradiente preenchido. Um pulso de 300 ms identifica cada passagem. Apenas a camada decorativa muda. Em fragmentos diretos, o foco inicial é a versão solicitada. Com movimento reduzido ou scripting indisponível a trajetória exibe o gradiente estático. A consulta de contêiner muda o eixo até 40rem. [Evidências](STAGE_12_REPORT.md).
+
+## Etapa 13 — DevLogs e artigos
+
+No artigo, a barra editorial indica o avanço entre o início e o fim do corpo. O navegador atualiza a escala em resposta à rolagem e ao redimensionamento. O sumário usa âncoras nativas e a preferência de movimento reduzido do layout compartilhado.

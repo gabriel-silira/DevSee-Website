@@ -113,10 +113,7 @@ const join = navigationItem("waitlist", locale, page);
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <Button href={join.href}>{join.label}</Button>
-          <TextLink
-            href={navigationItem("devlogs", locale, page).href}
-            title={t(locale, "shell", "unavailable")}
-          >
+          <TextLink href={navigationItem("devlogs", locale, page).href}>
             {t(locale, "path", "journal")}
           </TextLink>
         </div>

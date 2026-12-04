@@ -81,3 +81,7 @@ Foram mantidos os títulos aprovados de Code Sharing e Community. A navegação 
 ## Etapa 12 — Roadmap
 
 Os fragmentos usam as versões da especificação (#v0.1 a #v1.0). Links nativos sustentam o fallback. Durante a seleção aprimorada o histórico e a tradução acompanham a versão e o controle conserva o foco. A abertura é executada uma vez por visita e conserva o gradiente preenchido. A trajetória horizontal muda para vertical em contêineres estreitos e os dez detalhes continuam disponíveis sem JavaScript.
+
+## Etapa 13 — DevLogs e artigos
+
+A biblioteca usa as seis categorias da especificação aprovada. O registro editorial foi migrado para MDX com estado por idioma. O conteúdo aprovado é estático e os filtros consultam o DOM. A ausência de publicações produz um estado vazio localizado. Os exemplos reutilizam o pôster do filme apenas na prévia identificada.

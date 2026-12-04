@@ -1,0 +1,86 @@
+---
+number: "903"
+translationKey: "sample-2"
+locale: "pt-br"
+slug: "projeto"
+title: "Como entender um projeto à primeira vista"
+description: "Duas telas, um trecho de código e uma pergunta sobre hierarquia."
+category: "development"
+tags: ["interface", "projeto"]
+featured: true
+status: "draft"
+publishedAt: "2000-01-03"
+coverAlt: "Capa de exemplo com o pôster do filme da DevSee"
+---
+
+import Callout from "@/components/devlogs/Callout.astro";
+import Gallery from "@/components/devlogs/Gallery.astro";
+import projects from "@/assets/screenshots/v0.1/projects.webp";
+import logs from "@/assets/screenshots/v0.1/devlogs.webp";
+
+## Comece com uma pergunta
+
+Imagine que você abriu um projeto pela primeira vez. Onde procuraria seu objetivo? E onde buscaria a última mudança? Guarde essas perguntas ao comparar as telas abaixo.
+
+<Callout kind="info">
+  Este é um exercício de leitura com capturas do protótipo.
+</Callout>
+
+### Dois caminhos para um projeto
+
+<Gallery
+  images={[
+    {
+      src: projects,
+      alt: "Lista de projetos no protótipo",
+      caption: "Visão geral do projeto",
+    },
+    {
+      src: logs,
+      alt: "Atualizações de projetos na tela de DevLogs",
+      caption: "Diário de desenvolvimento",
+    },
+  ]}
+/>
+
+## Descreva a ordem de leitura
+
+Neste exemplo, uma função une o título ao contexto. Copie o trecho para examinar a ordem dos rótulos.
+
+<figure>
+<figcaption>labels.ts</figcaption>
+
+```ts
+const label = (title: string, context: string) =>
+  [title, context].filter(Boolean).join(" · ");
+```
+
+</figure>
+
+<Callout kind="decision">
+  Ao percorrer uma lista, comece pelo nome do projeto.
+</Callout>
+
+### Compare os rótulos
+
+| Pergunta     | Procure |
+| ------------ | ------- |
+| O que é?     | Resumo  |
+| O que mudou? | DevLog  |
+
+<Callout kind="important">
+  A ordem também importa para a navegação por teclado.
+</Callout>
+
+## Faça uma segunda leitura
+
+> Qual linha ajudaria você a retomar o projeto amanhã?
+
+- Localize o título antes de ler o resumo.
+- Compare o resumo com a entrada mais recente.
+
+<Callout kind="lesson">
+  Um resumo e uma atualização datada respondem a perguntas diferentes.
+</Callout>
+
+[Explore as telas do protótipo](/pt-br/features#projects)

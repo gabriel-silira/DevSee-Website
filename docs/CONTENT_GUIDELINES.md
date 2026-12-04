@@ -61,3 +61,7 @@ O texto inglês da abertura, os cinco títulos e a hierarquia de Projetos e DevL
 ## Etapa 12 — Roadmap
 
 O roadmap comunica a evolução do aplicativo. A descrição de abertura em inglês vem da especificação. As mensagens sobre escopo variável, segurança e privacidade durante o desenvolvimento, convites beta e objetivo de lançamento seguem para revisão, assim como o texto novo em português. O protótipo concluído representa interfaces com dados locais.
+
+## Etapa 13 — DevLogs e artigos
+
+As cinco pautas existem em MDX com estado planned nos dois idiomas. Categorias, campos e fluxo de aprovação estão no [guia editorial](EDITORIAL_GUIDE.md). Os exemplos de desenvolvimento são fictícios, identificados na interface e excluídos da publicação.

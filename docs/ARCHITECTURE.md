@@ -96,3 +96,7 @@ As duas rotas usam FeaturesPage. ExperienceSection associa chaves da Home às te
 ## Etapa 12 — Roadmap
 
 RoadmapPage compõe o Hero, a trajetória, a visão geral, a linha do tempo, VersionExplorer e o convite final. A ordem, o estado e os fragmentos usam os registros de src/data/roadmap.ts. As associações inversas de recursos são derivadas dos marcos de experiences. Os dois controladores do navegador atuam sobre HTML estático e operam de forma independente.
+
+## Etapa 13 — DevLogs e artigos
+
+A coleção local devlogs usa o loader glob e MDX. O schema em src/data/editorial-previews.ts valida os metadados. src/data/journal.ts verifica as relações e seleciona os registros disponíveis para a Home, a biblioteca e as rotas estáticas por slug. A busca usa o HTML renderizado e as tags. Os exemplos de desenvolvimento são filtrados antes da seleção pública.

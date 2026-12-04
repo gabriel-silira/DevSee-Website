@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import type { ArticlePreview } from "@/data/editorial-previews";
+import { formatDate, t } from "@/i18n/utils";
+interface Props {
+  entry: ArticlePreview;
+  lead?: boolean;
+}
+const {
+  entry: { story: s, href },
+  lead,
+} = Astro.props;
+const category = t(s.locale, "journal", s.category);
+const Heading = lead ? "h2" : "h3";
+---
+
+<article
+  class:list={{ lead }}
+  data-category={s.category}
+  data-tags={lead ? undefined : s.tags.join(" ")}
+>
+  {s.cover && (
+    <Image
+      src={s.cover}
+      alt={s.coverAlt!}
+      widths={[320, 640, 960, 1280]}
+      sizes={
+        lead
+          ? "(min-width: 960px) 54vw, 100vw"
+          : "(min-width: 1024px) 33vw, 100vw"
+      }
+      loading={lead ? "eager" : "lazy"}
+    />
+  )}
+  <div>
+    {lead && (
+      <p class="text-highlight font-mono text-eyebrow uppercase">
+        {t(s.locale, "editor", "featured")}
+      </p>
+    )}
+    <p data-label class="font-mono text-technical text-secondary">
+      DevLog {s.number} · {category}
+    </p>
+    <Heading class:list={["font-display", lead ? "text-h3" : "text-h4"]}>
+      <a href={href}>{s.title}</a>
+    </Heading>
+    <p data-summary class="text-secondary">
+      {s.description}
+    </p>
+    <p class="text-body-sm text-secondary">
+      {s.publishedAt && (
+        <time datetime={s.publishedAt.toISOString()}>
+          {formatDate(s.locale, s.publishedAt, { dateStyle: "long" })}
+        </time>
+      )}
+      {s.readingMinutes &&
+        " · " + s.readingMinutes + " " + t(s.locale, "journal", "minutes")}
+    </p>
+  </div>
+</article>
+<style>
+  article {
+    position: relative;
+    min-width: 0;
+  }
+  article:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  article.lead {
+    margin-bottom: var(--space-10);
+    padding-bottom: var(--space-10);
+    border-bottom: 1px solid var(--color-border);
+  }
+  img {
+    border-radius: var(--radius-md);
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+  }
+  article div {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  a:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: var(--color-highlight);
+  }
+  @media (min-width: 56rem) {
+    article.lead:has(img) {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: var(--space-10);
+    }
+  }
+</style>

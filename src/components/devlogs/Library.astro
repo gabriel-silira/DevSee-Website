@@ -1,0 +1,113 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { localeFromPath } from "@/i18n/config";
+import { localizedPath } from "@/i18n/routes";
+import { t } from "@/i18n/utils";
+import { journal } from "@/data/journal";
+import Book from "./Book.astro";
+import Card from "./Card.astro";
+import Filters from "./Filters.astro";
+interface Props {
+  preview: boolean;
+}
+const { preview } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.editor) =>
+  t(locale, "editor", key);
+const { available, featured } = await journal(locale, preview);
+---
+
+<WebsiteLayout
+  page={{ route: "devlogs" }}
+  title="DevLogs — DevSee"
+  description={copy("intro")}
+  editorialPreview={preview}
+>
+  <div class="mast">
+    <Container>
+      {preview && <p class="text-highlight mb-4">{copy("preview")}</p>}
+      <Eyebrow>{copy("eyebrow")}</Eyebrow>
+      <h1 class="font-display text-h1">
+        {copy("lead")} <GradientText>{copy("accent")}</GradientText>
+      </h1>
+      <p class="text-body-lg text-secondary">{copy("intro")}</p>
+    </Container>
+  </div>
+  <Container class="wrap-anywhere">
+    {featured ? (
+      <section class="pb-section">
+        <Card entry={featured} lead />
+        <h2 class="text-h3 font-display">{copy("all")}</h2>
+        <Filters
+          categories={[...new Set(available.map((e) => e.story.category))]}
+        />
+        <div data-results>
+          {available.map((entry) => (
+            <Card {entry} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <section class="empty">
+        <Book />
+        <div>
+          <h2 class="text-h3 font-display">{copy("empty")}</h2>
+          <TextLink arrow="right" href={localizedPath(locale, "roadmap")}>
+            {t(locale, "actions", "roadmap")}
+          </TextLink>
+        </div>
+      </section>
+    )}
+  </Container>
+</WebsiteLayout>
+<style>
+  .mast {
+    padding-block: clamp(var(--space-10), 6vw, var(--space-20));
+    background: var(--background-image-ambient);
+  }
+  h1 {
+    margin-block: var(--space-4);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 36rem) and (max-width: 70rem) {
+    h1:lang(pt-BR) :global(.gradient-text) {
+      display: block;
+      width: fit-content;
+    }
+  }
+  .mast p:last-child {
+    max-width: 60ch;
+  }
+  .empty {
+    border-block-start: 1px solid var(--color-border);
+    padding-block: var(--space-section);
+    display: grid;
+    align-items: center;
+    gap: var(--space-layout);
+    text-align: center;
+  }
+  .empty h2 {
+    max-width: 24ch;
+    text-wrap: balance;
+    margin: 0 auto var(--space-4);
+  }
+  [data-results] {
+    display: grid;
+    gap: var(--space-grid);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  }
+  @media (min-width: 48rem) {
+    .empty {
+      grid-template-columns: 2fr 3fr;
+      text-align: left;
+    }
+    .empty h2 {
+      margin-inline: 0;
+    }
+  }
+</style>

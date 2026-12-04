@@ -67,3 +67,7 @@ Projetos e DevLogs abrem a apresentação com espaço maior para texto e telas e
 ## Etapa 12 — Roadmap
 
 O Hero dispõe os dez marcos em uma linha horizontal ou vertical conforme o espaço do componente. A cronologia detalhada agrupa versão, estado, resumo e escopo em linhas legíveis. O explorador usa links de versão com fragmentos como #v0.4 e oferece acesso às experiências associadas em Features.
+
+## Etapa 13 — DevLogs e artigos
+
+As duas bibliotecas públicas exibem o estado vazio enquanto as pautas aguardam publicação. A biblioteca preenchida e o artigo completo têm prévias exclusivas de desenvolvimento. O sumário passa a uma coluna lateral em janelas de pelo menos 64rem de largura e 36rem de altura.

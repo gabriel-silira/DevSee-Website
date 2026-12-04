@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **12/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **13/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -24,7 +24,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 10 | Home | Meet the Creators and Waitlist UI | Credits, verified links, accessible form states; no real collection yet. | Technically complete · visual approval pending |
 | 11 | Internal | Features | Approved C/A, all feature sections, navigation and milestone status. | Technically complete · visual approval pending |
 | 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Technically complete · visual approval pending |
-| 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Not started |
+| 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Technically complete · visual and editorial approval pending |
 | 14 | Internal | Changelog | App only, verified entries, version links, grouped changes and filters. | Not started |
 | 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Not started |
 | 16 | Internal | Legal and Error 404 | Shared template, clearly draft legal content until approval; 404 lost signal, keyboard nav and noindex. | Not started |
@@ -84,3 +84,7 @@ Stage 11 technically complete. Both localized Features pages are included in the
 ## Etapa 12 — Roadmap
 
 Technically complete on 2026-12-03. Home, Features and Roadmap are available in both locales. Website progress is **12/20**. The Roadmap and The Path Forward await visual and editorial approval. Stage 13 requires explicit authorization. [Report and recordings](STAGE_12_REPORT.md).
+
+## Etapa 13 — DevLogs e artigos
+
+Stage 13 technically complete. Eight static pages, two journal libraries and a development-only demonstration of the article template. Five stories await individual approval. Website progress is **13/20**. Stage 14 awaits authorization. [Validation and visual evidence](STAGE_13_REPORT.md).

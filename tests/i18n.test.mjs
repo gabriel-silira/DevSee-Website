@@ -9,7 +9,9 @@ import {
 import { readFileSync } from "node:fs";
 import {
   journalPreview,
-  editorialPlan,
+  metadata,
+  readingTime,
+  neighbors,
   journalId,
 } from "../src/data/editorial-previews.ts";
 import { selectedVersion } from "../src/data/roadmap.ts";
@@ -35,46 +37,110 @@ test("Explorer fragments, status and translated roadmap destinations", () => {
 import { roadmap, previewMilestones, roadmapId } from "../src/data/roadmap.ts";
 import { product } from "../src/data/product.ts";
 
-test("Only the five planned topics exist, with no public or draft cards", () => {
-  assert.deepEqual(
-    editorialPlan.map((s) => s.id),
-    ["001", "002", "003", "004", "005"],
-  );
-  assert.ok(editorialPlan.every((s) => s.status === "planned"));
-  assert.equal(editorialPlan.find((s) => s.featured).id, "001");
+import { matches } from "../src/data/search.ts";
+const sample = (number, overrides = {}) =>
+  metadata.parse({
+    number,
+    locale: "en",
+    slug: "story-" + number,
+    translationKey: "story-" + number,
+    title: "Example",
+    description: "Sample summary",
+    category: "design",
+    publishedAt: "2000-01-01",
+    authorId: "devsee",
+    status: "published",
+    ...overrides,
+  });
+test("Planned stories require no publication date and stay outside the public library", () => {
   for (const locale of ["en", "pt-br"]) {
-    assert.deepEqual(journalPreview(locale), {
-      featured: undefined,
-      supporting: [],
+    const plan = ["001", "002", "003", "004", "005"].map((number) => {
+      assert.ok(
+        readFileSync(
+          "src/content/devlogs/" + locale + "/" + number + ".mdx",
+          "utf8",
+        ).length,
+      );
+      return sample(number, {
+        locale,
+        status: "planned",
+        authorId: undefined,
+        publishedAt: undefined,
+      });
     });
-    for (const s of editorialPlan)
-      for (const key of [s.key, s.key + "Body", s.category])
-        assert.ok(t(locale, "journal", key).trim());
+    assert.equal(journalPreview(locale, plan).available.length, 0);
   }
 });
-test("Only verified published translations enter the journal, with a single lead", () => {
-  const make = (i) => ({
-    ...editorialPlan[i],
-    status: "published",
-    publishedAt: new Date(0),
-    publishedSlugs: { en: "test-" + i },
-  });
+test("Published articles require valid metadata", () => {
+  for (const bad of [
+    { publishedAt: undefined },
+    { authorId: undefined },
+    { publishedAt: "2039-02-30" },
+    { slug: "../escape" },
+    { updatedAt: "1999-12-30" },
+    { milestoneId: "invalid" },
+  ])
+    assert.throws(() => sample("101", bad));
+});
+test("Only published translations provide links and Home previews", () => {
+  const original = sample("101"),
+    translation = sample("101", { locale: "pt-br", slug: "exemplo" });
   const entries = [
-    make(1),
-    make(0),
-    { ...make(2), status: "draft" },
-    { ...make(3), status: "planned" },
-    { ...make(4), publishedSlugs: { en: "../bad" } },
-    { ...make(4), publishedAt: new Date(NaN) },
+    original,
+    { ...translation, status: "draft" },
+    sample("102", { status: "planned" }),
   ];
-  const { featured, supporting } = journalPreview("en", entries);
-  assert.equal(featured.href, "/devlogs/test-0");
-  assert.deepEqual(
-    supporting.map((e) => e.href),
-    ["/devlogs/test-1"],
-  );
   assert.equal(journalPreview("pt-br", entries).featured, undefined);
-  assert.equal(journalPreview("en", [make(1)]).featured.story.id, "002");
+  assert.equal(
+    switchDestination("pt-br", journalPreview("en", entries).featured.page)
+      .equivalent,
+    false,
+  );
+  const { featured } = journalPreview("en", [original, translation]);
+  assert.equal(
+    switchDestination("pt-br", featured.page).href,
+    "/pt-br/devlogs/exemplo",
+  );
+  assert.equal(
+    localizedSeo(new URL("https://example.org"), "en", featured.page).alternates
+      .length,
+    3,
+  );
+});
+test("Featured selection, chronology and related stories use eligible records", () => {
+  const entries = [
+    sample("102"),
+    sample("101", { featured: true }),
+    sample("103", { publishedAt: "2000-02-02" }),
+    sample("104"),
+    sample("105", { status: "draft" }),
+  ];
+  const { featured, supporting, available } = journalPreview("en", entries);
+  assert.equal(featured.story.number, "101");
+  assert.deepEqual(
+    supporting.map((e) => e.story.number),
+    ["103", "102", "104"],
+  );
+  const { previous, next, related } = neighbors(available, featured);
+  assert.equal(previous.story.number, "102");
+  assert.equal(next.story.number, "103");
+  assert.deepEqual(
+    related.map((e) => e.story.number),
+    ["104"],
+  );
+  assert.equal(
+    journalPreview("en", entries.slice(2)).featured.story.number,
+    "103",
+  );
+});
+test("Local search combines Portuguese accents, case and category", () => {
+  assert.ok(matches("Uma decisão", "design", "DECISAO", "design"));
+  assert.ok(!matches("Uma decisão", "design", "decisao", "motion"));
+  assert.ok(matches("Title", "design", "", ""));
+});
+test("Reading time ignores imports and empty content", () => {
+  assert.equal(readingTime("import A from 'a'\n"), undefined);
+  assert.equal(readingTime("text ".repeat(201)), 2);
 });
 test("App roadmap has ten ordered milestones and only the first four on Home", () => {
   assert.equal(new Set(roadmap.map((m) => m.id)).size, 10);
@@ -94,12 +160,12 @@ test("App roadmap has ten ordered milestones and only the first four on Home", (
       for (const suffix of ["", "Body", "Scope"])
         assert.ok(t(locale, "roadmap", id + suffix).trim());
 });
-test("Journal waits for publication while roadmap is available", () => {
+test("Journal and roadmap destinations are available", () => {
   for (const locale of ["en", "pt-br"])
     for (const route of ["devlogs", "roadmap"]) {
       assert.equal(
         navigationItem(route, locale, { route: "home" }).href,
-        route === "roadmap" ? localizedPath(locale, route) : undefined,
+        localizedPath(locale, route),
       );
       assert.equal(
         localizedPath(locale, route),
@@ -233,7 +299,7 @@ test("localized formatting is independent of host time zone", () => {
   assert.equal(formatNumber("pt-br", 1234.5), "1.234,5");
 });
 test("planned routes are addressable contracts, only real counterparts are linked", () => {
-  for (const route of ["devlogs", "about", "changelog", "privacy", "terms"]) {
+  for (const route of ["about", "changelog", "privacy", "terms"]) {
     assert.equal(localizedPath("pt-br", route), "/pt-br/" + route);
     assert.equal(publishedPath("en", { route }), undefined);
     assert.deepEqual(switchDestination("pt-br", { route }), {
@@ -308,7 +374,7 @@ test("shared navigation resolves localized destinations and current sections", (
     const home = navigationItem("home", locale, { route: "home" });
     assert.equal(home.href, localizedPath(locale, "home"));
     assert.equal(home.current, "page");
-    for (const route of primaryNavigation.slice(3)) {
+    for (const route of primaryNavigation.slice(4)) {
       const item = navigationItem(route, locale, { route: "home" });
       assert.equal(item.href, undefined);
       assert.equal(item.current, undefined);
@@ -349,7 +415,7 @@ test("footer and CTA share availability and approved destinations", () => {
         item.href,
         id === "waitlist"
           ? localizedPath(locale, "home") + "#waitlist"
-          : id === "features" || id === "roadmap"
+          : id === "features" || id === "roadmap" || id === "devlogs"
             ? localizedPath(locale, id)
             : external[id],
       );
@@ -516,6 +582,10 @@ test("Both waitlist previews are injected exclusively during dev", async () => {
   for (const command of ["dev", "build", "preview"]) {
     const routes = [];
     setup({ command, injectRoute: (r) => routes.push(r.pattern) });
+    assert.equal(
+      routes.filter((r) => r.includes("journal-preview")).length,
+      command === "dev" ? 4 : 0,
+    );
     assert.deepEqual(
       routes.filter((r) => r.endsWith("waitlist-preview")),
       command === "dev" ? ["/waitlist-preview", "/pt-br/waitlist-preview"] : [],

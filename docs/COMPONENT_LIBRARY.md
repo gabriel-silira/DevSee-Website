@@ -103,3 +103,7 @@ FeaturesPage usa WebsiteLayout, VersionBadge, StatusBadge, GradientText, Button 
 ## Etapa 12 — Roadmap
 
 ThePathForward usa CSS para a geometria, os marcadores e o traço que mantém o gradiente ao fim da animação. VersionExplorer combina links nativos de versão, títulos e badges. Timelines, painéis e visão geral reutilizam os rótulos de marco e os estados existentes.
+
+## Etapa 13 — DevLogs e artigos
+
+Library compõe o cabeçalho editorial, o destaque, os filtros e os cartões. Book é o mesmo desenho do estado vazio da Home. Article reúne o sumário derivado dos títulos MDX, a barra de leitura, o compartilhamento e a navegação editorial. Os componentes Callout, Gallery e Video estão descritos no [guia editorial](EDITORIAL_GUIDE.md).

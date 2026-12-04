@@ -18,6 +18,7 @@ const seo = page && localizedSeo(Astro.site, locale, page);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <slot name="head" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {!page && <meta name="robots" content="noindex" />}

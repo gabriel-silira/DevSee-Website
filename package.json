@@ -8,12 +8,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:editorial-build": "node --test tests/editorial-output.test.mjs",
     "test:i18n": "node --test tests/i18n.test.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@astrojs/mdx": "8.1.6",
     "@astrojs/react": "7.1.9",
     "@lucide/astro": "1.84.0",
     "astro": "7.4.13",

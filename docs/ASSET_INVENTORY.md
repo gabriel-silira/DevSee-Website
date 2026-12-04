@@ -75,3 +75,7 @@ Não há capas editoriais aprovadas. A ilustração linear de livro aberto em Bu
 ## Etapa 10 · Home bilíngue
 
 O painel da WebNest usa public/brand/webnest-logo-transparente.png e o convite usa public/brand/devsee-simbolo-transparente.png. Os dois PNGs com alfa têm 1254 × 1254 pixels, dimensões intrínsecas e carregamento tardio nas novas seções. O ícone Lucide de lâmpada identifica o papel do fundador. O manifesto preserva os 46 hashes originais.
+
+## Etapa 13 — DevLogs e artigos
+
+As capas definitivas dos cinco DevLogs estão pendentes. A prévia editorial utiliza o pôster horizontal já inventariado e duas capturas do protótipo. As 46 assinaturas SHA-256 conferem. Capturas e gravações da interface ficam em docs/qa/stage-13.

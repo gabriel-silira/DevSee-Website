@@ -1,0 +1,86 @@
+---
+number: "903"
+translationKey: "sample-2"
+locale: "en"
+slug: "project"
+title: "Reading a project at a glance"
+description: "Two screens, one snippet and a question about hierarchy."
+category: "development"
+tags: ["interface", "project"]
+featured: true
+status: "draft"
+publishedAt: "2000-01-03"
+coverAlt: "Sample cover using the DevSee film poster"
+---
+
+import Callout from "@/components/devlogs/Callout.astro";
+import Gallery from "@/components/devlogs/Gallery.astro";
+import projects from "@/assets/screenshots/v0.1/projects.webp";
+import logs from "@/assets/screenshots/v0.1/devlogs.webp";
+
+## Start with a question
+
+Imagine opening a project for the first time. Where would you look for its purpose? Where would you go next to see what changed? Keep those questions in mind as you compare the screens below.
+
+<Callout kind="info">
+  This is a reading exercise with prototype screenshots.
+</Callout>
+
+### Two ways into a project
+
+<Gallery
+  images={[
+    {
+      src: projects,
+      alt: "Prototype project list",
+      caption: "Project overview",
+    },
+    {
+      src: logs,
+      alt: "Project updates on the DevLogs screen",
+      caption: "The development journal",
+    },
+  ]}
+/>
+
+## Describe the reading order
+
+In this sample, a small function joins the title to its context. Try copying the snippet to inspect the order of the labels.
+
+<figure>
+<figcaption>labels.ts</figcaption>
+
+```ts
+const label = (title: string, context: string) =>
+  [title, context].filter(Boolean).join(" · ");
+```
+
+</figure>
+
+<Callout kind="decision">
+  Lead with the project name when scanning a list.
+</Callout>
+
+### Compare the labels
+
+| Question      | Look for |
+| ------------- | -------- |
+| What is it?   | Summary  |
+| What changed? | DevLog   |
+
+<Callout kind="important">
+  The order also matters for keyboard navigation.
+</Callout>
+
+## Read it again
+
+> Which line would help you return to this project tomorrow?
+
+- Find the title before reading the summary.
+- Compare the summary with the latest entry.
+
+<Callout kind="lesson">
+  A summary and a dated entry answer different questions.
+</Callout>
+
+[Explore the prototype screens](/features#projects)

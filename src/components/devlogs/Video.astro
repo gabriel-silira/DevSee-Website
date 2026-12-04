@@ -1,0 +1,47 @@
+---
+import { localeFromPath, documentLanguage } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+interface Props {
+  src: string;
+  poster: string;
+  caption: string;
+  captions?: string;
+  transcript: string;
+  described?: string;
+}
+const { src, poster, caption, captions, transcript, described } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+for (const file of [src, poster, captions, described])
+  if ((file && !/^\/[\w./-]+$/.test(file)) || file?.startsWith("//"))
+    throw Error("Use local editorial media");
+---
+
+<figure>
+  <video
+    width="1280"
+    height="720"
+    controls
+    playsinline
+    preload="none"
+    {src}
+    {poster}
+    aria-label={caption}
+  >
+    {captions && (
+      <track
+        default
+        kind="captions"
+        srclang={documentLanguage(locale)}
+        src={captions}
+      />
+    )}
+  </video>
+  <figcaption>{caption}</figcaption>
+  <details>
+    <summary>{t(locale, "editor", "transcript")}</summary>
+    {transcript}
+  </details>
+  {described && (
+    <a href={described}>{t(locale, "editor", "audioDescription")}</a>
+  )}
+</figure>

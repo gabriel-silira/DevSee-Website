@@ -1,0 +1,10 @@
+{
+  "internalDestinations": 110,
+  "productionOmissions": [
+    "/journal-preview",
+    "/journal-preview/project",
+    "/devlogs/the-beginning-of-devsee",
+    "/pt-br/devlogs/o-inicio-da-devsee"
+  ],
+  "shareAndClipboardFailure": true
+}

@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defaultLocale, supportedLocales } from "./src/i18n/config.ts";
@@ -13,11 +14,23 @@ export default defineConfig({
   },
   integrations: [
     react(),
+    mdx(),
     {
       name: "devsee-internal-previews",
       hooks: {
         "astro:config:setup": ({ command, injectRoute }) => {
           if (command !== "dev") return;
+          for (const prefix of ["", "/pt-br"]) {
+            injectRoute({
+              pattern: prefix + "/journal-preview",
+              entrypoint: "./src/dev/journal.astro",
+            });
+            injectRoute({
+              pattern: prefix + "/journal-preview/[slug]",
+              entrypoint:
+                "./src/dev/article" + (prefix ? "-pt" : "") + ".astro",
+            });
+          }
           injectRoute({
             pattern: "/design-system",
             entrypoint: "./src/dev/design-system.astro",

@@ -1,0 +1,123 @@
+---
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import type { Story } from "@/data/editorial-previews";
+interface Props {
+  categories: Story["category"][];
+}
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.editor) =>
+  t(locale, "editor", key);
+---
+
+<form hidden role="search" data-filters>
+  <label>
+    {copy("search")}
+    <input type="search" name="q" />
+  </label>
+  <label>
+    {copy("category")}
+    <select name="category">
+      <option value="">{copy("categories")}</option>
+      {Astro.props.categories.map((c) => (
+        <option value={c}>{t(locale, "journal", c)}</option>
+      ))}
+    </select>
+  </label>
+  <label>
+    {copy("sort")}
+    <select name="order">
+      <option value="new">{copy("new")}</option>
+      <option value="old">{copy("old")}</option>
+    </select>
+  </label>
+  <button type="reset">{copy("reset")}</button>
+  <output
+    data-empty={copy("none")}
+    data-category={copy("noCategory")}
+    data-count={copy("results")}
+  ></output>
+</form>
+<style>
+  form:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+  }
+  label {
+    display: grid;
+    gap: var(--space-2);
+    flex: 1 1 12rem;
+    min-width: 0;
+    font-size: var(--text-body-sm);
+  }
+  label:first-child {
+    flex-grow: 2;
+  }
+  input,
+  select,
+  button {
+    min-width: 0;
+    width: 100%;
+    min-height: var(--target-size);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    font-size: 1rem;
+  }
+  button {
+    cursor: pointer;
+    width: auto;
+  }
+  button:hover {
+    border-color: var(--color-highlight);
+  }
+  output {
+    flex-basis: 100%;
+    color: var(--color-secondary);
+  }
+</style>
+<script>
+  import { matches } from "@/data/search";
+  const form = document.querySelector<HTMLFormElement>("[data-filters]");
+  if (form) {
+    const grid = document.querySelector<HTMLElement>("[data-results]")!;
+    const rows = [...grid.querySelectorAll("article")].map((card) => ({
+      card,
+      text: [
+        card.dataset.tags,
+        ...Array.from(
+          card.querySelectorAll("[data-label],a,[data-summary]"),
+          (n) => n.textContent,
+        ),
+      ].join(" "),
+    }));
+    const output = form.querySelector("output")!;
+    function update() {
+      if (!form) return;
+      const data = new FormData(form),
+        query = String(data.get("q")),
+        filter = String(data.get("category"));
+      const oldest = data.get("order") === "old";
+      let count = 0;
+      for (const { card, text } of oldest ? rows.slice().reverse() : rows) {
+        card.hidden = !matches(text, card.dataset.category!, query, filter);
+        if (!card.hidden) count++;
+        grid.append(card);
+      }
+      output.textContent = count
+        ? output.dataset.count + " · " + count
+        : filter
+          ? output.dataset.category!
+          : output.dataset.empty!;
+    }
+    form.hidden = false;
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form.addEventListener("input", update);
+    form.addEventListener("reset", () => queueMicrotask(update));
+    update();
+  }
+</script>

@@ -28,6 +28,12 @@ const locale = localeFromPath(Astro.url.pathname);
             equivalent: true,
           }
         : switchDestination(other, page);
+    if (
+      import.meta.env.DEV &&
+      /\/journal-preview(?:\/|$)/.test(Astro.url.pathname) &&
+      dest.equivalent
+    )
+      dest.href = dest.href.replace("/devlogs", "/journal-preview");
     return other === locale ? (
       <span
         aria-current="page"

@@ -19,3 +19,7 @@ Features emite um H1 e título e descrição específicos por idioma. As página
 ## Etapa 12 — Roadmap
 
 As duas páginas do Roadmap usam WebsiteLayout, o H1 localizado, título Roadmap — DevSee e descrições específicas por idioma. Os metadados absolutos dependem do domínio de produção. Fragmentos identificam versões dentro da mesma página.
+
+## Etapa 13 — DevLogs e artigos
+
+Artigos publicados emitem título, descrição, autor, data e BlogPosting com base no MDX. Com origem HTTPS pública configurada, são emitidos canonical, alternates das traduções publicadas e imagem social absoluta quando há capa aprovada. As prévias locais recebem noindex e ficam fora do build.

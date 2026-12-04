@@ -1,0 +1,420 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { journal } from "@/data/journal";
+import { neighbors } from "@/data/editorial-previews";
+import { siteIdentity } from "@/data/site";
+import { roadmap } from "@/data/roadmap";
+import { localeFromPath, documentLanguage } from "@/i18n/config";
+import { localizedPath, localizedSeo } from "@/i18n/routes";
+import { t, formatDate } from "@/i18n/utils";
+interface Props {
+  slug: string;
+  preview: boolean;
+}
+const { slug, preview } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.editor) =>
+  t(locale, "editor", key);
+const { available, entryFor } = await journal(locale, preview);
+const current = available.find((e) => e.story.slug === slug)!;
+const { story: s, page } = current;
+const { previous, next, related } = neighbors(available, current);
+const { Content, headings } = await render(entryFor(slug));
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const author =
+  s.authorId === "founder"
+    ? siteIdentity.instagram.founder.handle
+    : s.authorId === "devsee"
+      ? siteIdentity.name
+      : undefined;
+const version = roadmap.find((m) => m.id === s.milestoneId)?.version;
+const url = !preview
+  ? localizedSeo(Astro.site, locale, page)?.canonical
+  : undefined;
+const image = url && s.cover ? new URL(s.cover.src, url).href : undefined;
+const post = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: s.title,
+  description: s.description,
+  inLanguage: documentLanguage(locale),
+  datePublished: s.publishedAt,
+  dateModified: s.updatedAt,
+  author: {
+    "@type": s.authorId === "founder" ? "Person" : "Organization",
+    name: author,
+  },
+  url,
+  image,
+};
+const home = localizedPath(locale, "home");
+---
+
+<WebsiteLayout
+  {page}
+  title={s.title + " — DevSee"}
+  description={s.description}
+  editorialPreview={preview}
+>
+  <Fragment slot="head">
+    {!preview && (
+      <>
+        <meta name="author" content={author} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={s.title} />
+        <meta property="og:description" content={s.description} />
+        <meta
+          property="article:published_time"
+          content={s.publishedAt?.toISOString()}
+        />
+        {s.updatedAt && (
+          <meta
+            property="article:modified_time"
+            content={s.updatedAt.toISOString()}
+          />
+        )}
+        {url && <meta property="og:url" content={url} />}
+        {image && (
+          <>
+            <meta property="og:image" content={image} />
+            <meta property="og:image:alt" content={s.coverAlt} />
+          </>
+        )}
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(post).replaceAll("<", "\\u003c")}
+        />
+      </>
+    )}
+  </Fragment>
+  <div class="meter" aria-hidden="true">
+    <i data-progress></i>
+  </div>
+  <article class="wrap-anywhere">
+    <Container size="reading" class="intro">
+      <TextLink
+        arrow="left"
+        href={preview ? home + "journal-preview" : home + "devlogs"}
+      >
+        {copy("back")}
+      </TextLink>
+      {preview && <p class="text-highlight">{copy("preview")}</p>}
+      <p class="font-mono text-highlight text-technical">
+        DevLog {s.number} · {t(locale, "journal", s.category)}{" "}
+        {version && " · " + version}
+      </p>
+      <h1 class="font-display text-h2">{s.title}</h1>
+      <p class="text-secondary text-body-lg">{s.description}</p>
+      <div class="byline text-secondary text-body-sm">
+        {author && <span>{author}</span>}
+        {s.publishedAt && (
+          <time datetime={s.publishedAt.toISOString()}>
+            {formatDate(locale, s.publishedAt, { dateStyle: "long" })}
+          </time>
+        )}
+        {s.updatedAt && (
+          <time datetime={s.updatedAt.toISOString()}>
+            {copy("updated")}{" "}
+            {formatDate(locale, s.updatedAt, { dateStyle: "long" })}
+          </time>
+        )}
+        {s.readingMinutes && (
+          <span>
+            {s.readingMinutes} {t(locale, "journal", "minutes")}
+          </span>
+        )}
+      </div>
+    </Container>
+    {s.cover && (
+      <Container class="cover">
+        <figure>
+          <Image
+            src={s.cover}
+            widths={[480, 800, 1200, 1600]}
+            sizes="(max-width: 1100px) 95vw, 1100px"
+            alt={s.coverAlt!}
+            loading="eager"
+          />
+          {s.credit && <figcaption>{s.credit}</figcaption>}
+        </figure>
+      </Container>
+    )}
+    <Container class={toc.length > 1 ? "reading has-toc" : "reading"}>
+      {toc.length > 1 && (
+        <aside>
+          <details open>
+            <summary>{copy("toc")}</summary>
+            <nav aria-label={copy("toc")}>
+              {toc.map((h) => (
+                <a class:list={{ sub: h.depth === 3 }} href={"#" + h.slug}>
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        </aside>
+      )}
+      <div data-prose class="text-editorial" data-copy={copy("copy")}>
+        <Content />
+      </div>
+    </Container>
+    <Container size="reading" class="outro">
+      {s.tags.length > 0 && (
+        <p class="font-mono text-technical text-secondary">
+          {s.tags.join(" · ")}
+        </p>
+      )}
+      <div
+        data-sharing
+        data-success={copy("done")}
+        data-error={copy("failed")}
+        data-failure={copy("shareFailed")}
+        data-url={url}
+      >
+        <button hidden data-link>
+          {copy("link")}
+        </button>
+        <button hidden data-native>
+          {copy("share")}
+        </button>
+        {url && (
+          <>
+            <a
+              href={
+                "https://www.linkedin.com/sharing/share-offsite/?url=" +
+                encodeURIComponent(url)
+              }
+            >
+              LinkedIn
+            </a>
+            <a href={"https://wa.me/?text=" + encodeURIComponent(url)}>
+              WhatsApp
+            </a>
+          </>
+        )}
+        <output></output>
+      </div>
+      <nav class="neighbors">
+        {previous && (
+          <a href={previous.href}>
+            <small>{copy("previous")}</small>
+            {previous.story.title}
+          </a>
+        )}
+        {next && (
+          <a href={next.href}>
+            <small>{copy("next")}</small>
+            {next.story.title}
+          </a>
+        )}
+      </nav>
+      {related.length > 0 && (
+        <section>
+          <h2 class="text-h4 font-display">{copy("related")}</h2>
+          {related.map((e) => (
+            <div>
+              <TextLink href={e.href}>{e.story.title}</TextLink>
+            </div>
+          ))}
+        </section>
+      )}
+      <TextLink href={home + "#waitlist"} arrow="right">
+        {t(locale, "actions", "waitlist")}
+      </TextLink>
+    </Container>
+  </article>
+</WebsiteLayout>
+<style>
+  .meter {
+    position: fixed;
+    top: var(--shell-height, 6rem);
+    inset-inline: 0;
+    z-index: var(--layer-sticky);
+    pointer-events: none;
+  }
+  .meter i {
+    display: block;
+    height: 3px;
+    background: var(--background-image-brand-full);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .intro,
+  .outro {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-10);
+    justify-items: start;
+  }
+  h1 {
+    text-wrap: balance;
+  }
+  .byline,
+  [data-sharing],
+  .neighbors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .cover {
+    max-width: 68rem;
+    margin-bottom: var(--space-10);
+  }
+  .cover img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+  }
+  .reading {
+    display: grid;
+    gap: var(--space-layout);
+    max-width: var(--container-reading);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  aside {
+    font-size: var(--text-body-sm);
+    border-left: 1px solid var(--color-border);
+    padding-left: var(--space-4);
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+    padding-block: var(--space-2);
+  }
+  aside a {
+    display: block;
+    color: var(--color-secondary);
+    padding-block: var(--space-2);
+  }
+  aside .sub {
+    padding-left: var(--space-4);
+  }
+  aside a[aria-current],
+  aside a:hover,
+  .neighbors a:hover {
+    color: var(--color-highlight);
+    text-decoration: underline;
+  }
+  @media (min-width: 64rem) and (min-height: 36rem) {
+    .reading.has-toc {
+      max-width: 68rem;
+      grid-template-columns: minmax(0, var(--container-reading)) minmax(
+          12rem,
+          1fr
+        );
+    }
+    aside {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: calc(var(--shell-height, 6rem) + var(--space-5));
+      max-height: calc(100dvh - var(--shell-height, 6rem) - var(--space-10));
+      overflow: auto;
+    }
+    [data-prose] {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  [data-prose] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-prose] :global(:is(h2, h3)) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: var(--space-10);
+    scroll-margin-top: var(--space-4);
+  }
+  [data-prose] :global(h2) {
+    font-size: var(--text-h3);
+  }
+  [data-prose] :global(h3) {
+    font-size: var(--text-h4);
+  }
+  [data-prose] :global(> :first-child) {
+    margin-top: 0;
+  }
+  [data-prose] :global(> * + *) {
+    margin-top: var(--space-5);
+  }
+  [data-prose] :global(a),
+  [data-sharing] a {
+    color: var(--color-highlight);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  [data-prose] :global(:is(ol, ul)) {
+    list-style: revert;
+    padding-left: var(--space-6);
+  }
+  [data-prose] :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-5);
+    color: var(--color-secondary);
+  }
+  [data-prose] :global(div:has(> button)) {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-block: var(--space-3);
+  }
+  [data-prose] :global(pre) {
+    max-width: 100%;
+    overflow: auto;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+  }
+  [data-prose] :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow: auto;
+  }
+  [data-prose] :global(:is(th, td)) {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    text-align: start;
+  }
+  [data-prose] :global(button),
+  [data-sharing] button {
+    cursor: pointer;
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    min-height: var(--target-size);
+    color: var(--color-foreground);
+    font-size: var(--text-body-sm);
+  }
+  [data-prose] :global(output) {
+    margin-left: var(--space-3);
+  }
+  .neighbors {
+    width: 100%;
+    border-block: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+  .neighbors:empty {
+    display: none;
+  }
+  .neighbors a {
+    flex: 1 1 14rem;
+    font-weight: 600;
+  }
+  .neighbors small {
+    display: block;
+    font-weight: 400;
+    color: var(--color-secondary);
+  }
+</style>
+<script>
+  import "./reader";
+</script>

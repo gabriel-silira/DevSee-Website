@@ -1,0 +1,7 @@
+---
+import Article from "@/components/devlogs/Article.astro";
+import { paths } from "@/data/journal";
+export const getStaticPaths = () => paths("pt-br", true);
+---
+
+<Article slug={Astro.params.slug!} preview={true} />
