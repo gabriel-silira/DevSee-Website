@@ -1,6 +1,34 @@
 const description =
   "A social app for developers and makers to discover projects, share code, and follow real building journeys.";
 export const en = {
+  changelog: {
+    eyebrow: "Product evolution",
+    lead: "Every update",
+    accent: "moves us forward.",
+    intro:
+      "Explore what’s new, what’s improved, and how DevSee evolves with every release.",
+    current: "Current milestone",
+    history: "Release history",
+    empty: "The first release notes are being prepared.",
+    detail:
+      "Six app interfaces are complete in the internal UI prototype, using local demo data.",
+    milestoneLink: "Explore this milestone",
+    next: "What’s next?",
+    internal: "Internal prototype",
+    public: "Public release",
+    added: "Added",
+    improved: "Improved",
+    changed: "Changed",
+    fixed: "Fixed",
+    removed: "Removed",
+    security: "Security",
+    releaseDate: "Released",
+    milestoneDate: "Milestone completed",
+    versions: "Versions",
+    related: "Related DevLogs",
+    draft: "Development preview · Unpublished draft",
+    sample: "Development preview · Synthetic examples",
+  },
   common: {
     site: "DevSee Website",
     optional: "Optional",

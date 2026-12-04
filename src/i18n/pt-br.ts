@@ -2,6 +2,34 @@ import type { Dictionary } from "./en.ts";
 const description =
   "Uma rede social para desenvolvedores e makers descobrirem projetos, compartilharem código e acompanharem jornadas reais de desenvolvimento.";
 export const ptBR = {
+  changelog: {
+    eyebrow: "Evolução do produto",
+    lead: "Cada atualização",
+    accent: "nos leva adiante.",
+    intro:
+      "Explore as novidades, as melhorias e a evolução do DevSee a cada versão.",
+    current: "Marco atual",
+    history: "Histórico de versões",
+    empty: "As primeiras notas de atualização estão sendo preparadas.",
+    detail:
+      "As seis interfaces do aplicativo estão concluídas no protótipo interno e usam dados locais de demonstração.",
+    milestoneLink: "Explorar este marco",
+    next: "O que vem a seguir?",
+    internal: "Protótipo interno",
+    public: "Lançamento público",
+    added: "Adicionado",
+    improved: "Melhorado",
+    changed: "Alterado",
+    fixed: "Corrigido",
+    removed: "Removido",
+    security: "Segurança",
+    releaseDate: "Lançamento",
+    milestoneDate: "Conclusão do marco",
+    versions: "Versões",
+    related: "DevLogs relacionados",
+    draft: "Prévia de desenvolvimento · Rascunho inédito",
+    sample: "Prévia de desenvolvimento · Exemplos fictícios",
+  },
   common: {
     site: "Site do DevSee",
     optional: "Opcional",

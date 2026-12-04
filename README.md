@@ -1,6 +1,6 @@
 # DevSee Website — Development Starter
 
-Especificação v1.0 · Home bilíngue com as onze seções implementadas. Progresso do site 13/20.
+Especificação v1.0 · Home bilíngue com as onze seções implementadas. Progresso do site 14/20.
 
 Stage 00 organizou este workspace de preparação. Contém a documentação de referência e os assets recuperados e derivados web. O site tem repositório Git local próprio. Não sobrescreva arquivos existentes sem revisar.
 
@@ -47,7 +47,7 @@ Execute `npm run test:i18n` para verificar dicionários, disponibilidade de rota
 
 As duas Homes usam Header, menu móvel e Footer. Consulte a [prévia de layouts em português](http://127.0.0.1:4341/pt-br/layouts), a [versão inglesa](http://127.0.0.1:4341/layouts) e o [relatório com as sete capturas](docs/STAGE_04_REPORT.md).
 
-O progresso de implementação é 13/20. O Header usa as variantes transparentes já existentes. O Footer combina a marca transparente com o slogan em texto. Consulte a [revisão visual da etapa 04.1](docs/STAGE_04_1_REPORT.md). O Hero aguarda aprovação visual. O filme aguarda aprovação visual. [Seção em português](http://127.0.0.1:4341/pt-br/#brand-film) · [Relatório da etapa 06](docs/STAGE_06_REPORT.md). [Relatório, capturas e gravação da etapa 05](docs/STAGE_05_REPORT.md).
+O progresso de implementação é 14/20. O Header usa as variantes transparentes já existentes. O Footer combina a marca transparente com o slogan em texto. Consulte a [revisão visual da etapa 04.1](docs/STAGE_04_1_REPORT.md). O Hero aguarda aprovação visual. O filme aguarda aprovação visual. [Seção em português](http://127.0.0.1:4341/pt-br/#brand-film) · [Relatório da etapa 06](docs/STAGE_06_REPORT.md). [Relatório, capturas e gravação da etapa 05](docs/STAGE_05_REPORT.md).
 
 Revise as novas seções [About](http://127.0.0.1:4341/pt-br/#about) e [Core Features](http://127.0.0.1:4341/pt-br/#core-features). O [relatório da etapa 07](docs/STAGE_07_REPORT.md) reúne as capturas, o texto para aprovação e os resultados de QA.
 
@@ -72,3 +72,7 @@ O roadmap do aplicativo já está disponível em [inglês](http://127.0.0.1:4341
 ## Etapa 13 — DevLogs e artigos
 
 A biblioteca está disponível em [inglês](http://127.0.0.1:4342/devlogs) e [português](http://127.0.0.1:4342/pt-br/devlogs). As cinco pautas aguardam aprovação. [Guia editorial](docs/EDITORIAL_GUIDE.md) · [Relatório e gravações](docs/STAGE_13_REPORT.md).
+
+## Etapa 14 — Changelog
+
+O Release Center apresenta o marco atual do aplicativo e o histórico de notas aprovadas. A primeira nota do protótipo aguarda revisão editorial. [Português](http://127.0.0.1:4362/pt-br/changelog) · [Inglês](http://127.0.0.1:4362/changelog) · [Guia de manutenção](docs/CHANGELOG_GUIDE.md) · [Relatório e revisão visual](docs/STAGE_14_REPORT.md).

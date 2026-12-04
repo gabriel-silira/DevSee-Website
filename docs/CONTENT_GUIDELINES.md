@@ -65,3 +65,7 @@ O roadmap comunica a evolução do aplicativo. A descrição de abertura em ingl
 ## Etapa 13 — DevLogs e artigos
 
 As cinco pautas existem em MDX com estado planned nos dois idiomas. Categorias, campos e fluxo de aprovação estão no [guia editorial](EDITORIAL_GUIDE.md). Os exemplos de desenvolvimento são fictícios, identificados na interface e excluídos da publicação.
+
+## Etapa 14 — Changelog
+
+Cada nota pública do aplicativo exige evidência e aprovação das duas versões linguísticas. Descreva interfaces de demonstração e operações de sessão com seu alcance real. A distribuição do APK do protótipo e o lançamento do produto em produção têm significados distintos. [Procedimento editorial do Changelog](CHANGELOG_GUIDE.md).

@@ -71,3 +71,7 @@ O Hero dispõe os dez marcos em uma linha horizontal ou vertical conforme o espa
 ## Etapa 13 — DevLogs e artigos
 
 As duas bibliotecas públicas exibem o estado vazio enquanto as pautas aguardam publicação. A biblioteca preenchida e o artigo completo têm prévias exclusivas de desenvolvimento. O sumário passa a uma coluna lateral em janelas de pelo menos 64rem de largura e 36rem de altura.
+
+## Etapa 14 — Changelog
+
+O painel do marco atual tem versão, nome, escopo e status. O histórico vazio informa que as primeiras notas estão em preparação. Com várias versões elegíveis, o índice usa links por versão na lateral em desktop e acima do histórico em telas menores. A página termina com o link localizado para o Roadmap. Busca e filtros adicionais ficam para uma necessidade real do acervo.

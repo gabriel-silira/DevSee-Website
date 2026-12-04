@@ -299,7 +299,7 @@ test("localized formatting is independent of host time zone", () => {
   assert.equal(formatNumber("pt-br", 1234.5), "1.234,5");
 });
 test("planned routes are addressable contracts, only real counterparts are linked", () => {
-  for (const route of ["about", "changelog", "privacy", "terms"]) {
+  for (const route of ["about", "privacy", "terms"]) {
     assert.equal(localizedPath("pt-br", route), "/pt-br/" + route);
     assert.equal(publishedPath("en", { route }), undefined);
     assert.deepEqual(switchDestination("pt-br", { route }), {
@@ -374,7 +374,7 @@ test("shared navigation resolves localized destinations and current sections", (
     const home = navigationItem("home", locale, { route: "home" });
     assert.equal(home.href, localizedPath(locale, "home"));
     assert.equal(home.current, "page");
-    for (const route of primaryNavigation.slice(4)) {
+    for (const route of primaryNavigation.slice(5)) {
       const item = navigationItem(route, locale, { route: "home" });
       assert.equal(item.href, undefined);
       assert.equal(item.current, undefined);
@@ -415,7 +415,10 @@ test("footer and CTA share availability and approved destinations", () => {
         item.href,
         id === "waitlist"
           ? localizedPath(locale, "home") + "#waitlist"
-          : id === "features" || id === "roadmap" || id === "devlogs"
+          : id === "features" ||
+              id === "roadmap" ||
+              id === "devlogs" ||
+              id === "changelog"
             ? localizedPath(locale, id)
             : external[id],
       );

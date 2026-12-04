@@ -1,0 +1,300 @@
+---
+import { List, GitBranch, Milestone } from "@lucide/astro";
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import Entry from "./ReleaseEntry.astro";
+import { currentMilestone } from "@/data/roadmap";
+import { publishedReleases, type Release } from "@/data/changelog";
+import { journal } from "@/data/journal";
+import { localeFromPath } from "@/i18n/config";
+import { localizedPath } from "@/i18n/routes";
+import { t } from "@/i18n/utils";
+interface Props {
+  records?: Release[];
+  mode?: "draft" | "sample";
+}
+const { records = publishedReleases, mode } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.changelog) =>
+  t(locale, "changelog", key);
+const roadmap = localizedPath(locale, "roadmap");
+const stories = records.some((r) => r.related?.length)
+  ? (await journal(locale)).available
+  : [];
+---
+
+<WebsiteLayout
+  page={{ route: "changelog" }}
+  title={
+    t(locale, "navigation", "changelog") + " — " + copy("eyebrow") + " · DevSee"
+  }
+  description={copy("intro")}
+  anchors={records.map((r) => r.version)}
+  queryKeys={[]}
+  editorialPreview={!!mode}
+>
+  <Fragment slot="head">
+    {["sora", "inter", "jetbrains-mono"].map((f) => (
+      <link
+        rel="preload"
+        as="font"
+        type="font/woff2"
+        href={"/fonts/" + f + "-latin.woff2"}
+        crossorigin="anonymous"
+      />
+    ))}
+  </Fragment>
+  <div class="mast">
+    <Container>
+      {mode && <p class="text-highlight mb-4 font-mono">{copy(mode)}</p>}
+      <Eyebrow>{copy("eyebrow")}</Eyebrow>
+      <h1 class="font-display text-h1">
+        {copy("lead")} <GradientText>{copy("accent")}</GradientText>
+      </h1>
+      <p class="intro text-secondary text-body-lg">{copy("intro")}</p>
+    </Container>
+  </div>
+  <Container class="release-center">
+    <section class="milestone" aria-labelledby="milestone-title">
+      <div class="milestone-body">
+        <p class="kicker">
+          <Milestone size={18} aria-hidden="true" />
+          {copy("current")}
+        </p>
+        <div class="name">
+          <VersionBadge version={currentMilestone.version} />
+          <h2 class="text-h2 font-display" id="milestone-title">
+            {t(locale, "roadmap", currentMilestone.id)}
+          </h2>
+        </div>
+        <TextLink arrow="right" href={roadmap + "#" + currentMilestone.version}>
+          {copy("milestoneLink")}
+        </TextLink>
+      </div>
+      <div class="scope">
+        <div class="flex flex-wrap gap-2">
+          <StatusBadge />
+          <StatusBadge status={currentMilestone.status} />
+        </div>
+        <p>{copy("detail")}</p>
+      </div>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <h2 class="text-h2 font-display" id="history-title">
+        {copy("history")}
+      </h2>
+      {records.length > 0 ? (
+        <div
+          class:list={["history-layout", { "has-index": records.length > 1 }]}
+        >
+          {records.length > 1 && (
+            <nav aria-label={copy("versions")} class="index">
+              <h3 class="kicker">{copy("versions")}</h3>
+              <ul>
+                {records.map((r) => (
+                  <li>
+                    <a href={"#" + r.version}>{r.version}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          <ol class="timeline">
+            {records.map((r) => (
+              <li>
+                <Entry record={r} {locale} {stories} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <div class="empty">
+          <List size={24} aria-hidden="true" />
+          <p>{copy("empty")}</p>
+        </div>
+      )}
+    </section>
+    <section class="next">
+      <h2 class="font-display text-h3">
+        <GitBranch size={22} aria-hidden="true" />
+        {copy("next")}
+      </h2>
+      <TextLink arrow="right" href={roadmap}>
+        {t(locale, "actions", "roadmap")}
+      </TextLink>
+    </section>
+  </Container>
+</WebsiteLayout>
+<style>
+  .mast {
+    overflow-wrap: anywhere;
+    background: var(--background-image-ambient);
+    margin-block-end: clamp(var(--space-6), 4vw, var(--space-12));
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  h1 {
+    overflow-wrap: anywhere;
+    margin-block: var(--space-4);
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 62ch;
+  }
+  .release-center {
+    overflow-wrap: anywhere;
+  }
+  .milestone,
+  .history-layout {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .name h2,
+  .scope,
+  .milestone-body,
+  .timeline {
+    min-width: 0;
+  }
+  .milestone {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 4vw, 3rem);
+    display: grid;
+    gap: var(--space-6);
+  }
+  .milestone::before {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-6);
+    height: 2px;
+    background: var(--background-image-brand-full);
+    inset-block-start: 0;
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .kicker svg,
+  .next svg,
+  .empty svg {
+    flex: none;
+    color: var(--color-highlight);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-block: var(--space-3) var(--space-1);
+  }
+  .scope {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-5);
+    align-self: center;
+  }
+  .scope p {
+    color: var(--color-secondary);
+    margin-top: var(--space-3);
+    max-width: 48ch;
+  }
+  .history {
+    margin-block: clamp(3rem, 7vw, 6rem);
+  }
+  .history-layout,
+  .empty {
+    margin-block-start: var(--space-6);
+  }
+  .empty {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    border-block: 1px solid var(--color-border);
+    padding: var(--space-6) 0;
+    color: var(--color-secondary);
+  }
+  .next,
+  .next h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .next {
+    justify-content: space-between;
+    margin-block-end: var(--space-section);
+  }
+  .index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-interactive);
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .history-layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .timeline {
+    margin-inline-start: var(--space-2);
+    padding-inline-start: clamp(1rem, 3vw, 2.25rem);
+    border-inline-start: 1px solid var(--color-border-interactive);
+  }
+  .timeline > li {
+    position: relative;
+    padding-block-end: var(--space-10);
+  }
+  .timeline > li:last-child {
+    padding-block-end: 0;
+  }
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    inset-inline-start: calc(-1 * clamp(1rem, 3vw, 2.25rem) - 0.34rem);
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--color-highlight);
+  }
+  @media (min-width: 50rem) {
+    .milestone {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+    .scope {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--color-border);
+      padding: var(--space-2) 0 var(--space-2) var(--space-8);
+    }
+    .has-index {
+      grid-template-columns: minmax(9rem, 1fr) 4fr;
+    }
+    .index ul {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

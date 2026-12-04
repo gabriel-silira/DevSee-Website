@@ -1,0 +1,133 @@
+---
+import {
+  Plus,
+  TrendingUp,
+  RefreshCw,
+  Wrench,
+  Minus,
+  ShieldCheck,
+} from "@lucide/astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { changeGroups, relatedArticles, type Release } from "@/data/changelog";
+import { roadmap } from "@/data/roadmap";
+import type { ArticlePreview } from "@/data/editorial-previews";
+import type { Locale } from "@/i18n/config";
+import { localizedPath } from "@/i18n/routes";
+import { t, formatDate } from "@/i18n/utils";
+interface Props {
+  record: Release;
+  locale: Locale;
+  stories: ArticlePreview[];
+}
+const { record, locale, stories } = Astro.props;
+const icons = {
+  added: Plus,
+  improved: TrendingUp,
+  changed: RefreshCw,
+  fixed: Wrench,
+  removed: Minus,
+  security: ShieldCheck,
+};
+const linked = relatedArticles(record, stories),
+  milestone = roadmap.find((m) => m.id === record.milestone);
+---
+
+<article id={record.version} tabindex="-1">
+  <div class="meta">
+    <VersionBadge version={record.version} />
+    <span>{t(locale, "changelog", record.classification)}</span>
+  </div>
+  <h3 class="text-h3 font-display">{record.title[locale]}</h3>
+  {(["releaseDate", "milestoneDate"] as const).map((key) => {
+    const value = record[key];
+    return (
+      value && (
+        <p class="text-caption text-secondary">
+          {t(locale, "changelog", key)} ·{" "}
+          <time datetime={value}>
+            {formatDate(locale, new Date(value), { dateStyle: "long" })}
+          </time>
+        </p>
+      )
+    );
+  })}
+  <p class="text-secondary">{record.summary[locale]}</p>
+  {changeGroups(record, locale).map(({ category, items }) => {
+    const Icon = icons[category];
+    return (
+      <section class="group">
+        <h4 class="font-display text-h4">
+          <Icon size={18} aria-hidden="true" />
+          <span>{t(locale, "changelog", category)}</span>
+        </h4>
+        <ul>
+          {items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+  {linked.length > 0 && (
+    <section class="group">
+      <h4>{t(locale, "changelog", "related")}</h4>
+      <ul>
+        {linked.map((e) => (
+          <li>
+            <TextLink href={e.href}>{e.story.title}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {milestone && (
+    <TextLink
+      href={localizedPath(locale, "roadmap") + "#" + milestone.version}
+      arrow="right"
+    >
+      {t(locale, "changelog", "milestoneLink")}
+    </TextLink>
+  )}
+</article>
+<style>
+  article {
+    max-width: 72ch;
+  }
+  .meta,
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .meta {
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+  }
+  h3 {
+    margin-block: var(--space-4) var(--space-2);
+  }
+  .group {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+  }
+  h4 span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  h4 svg {
+    color: var(--color-accent);
+  }
+  ul {
+    list-style: disc;
+    padding-inline-start: var(--space-5);
+    margin-block: var(--space-3);
+  }
+  li + li {
+    margin-top: var(--space-2);
+  }
+</style>

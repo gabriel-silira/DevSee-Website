@@ -75,3 +75,7 @@ O grupo path contém os textos do Hero, da visão geral e dos controles do explo
 ## Etapa 13 — DevLogs e artigos
 
 As traduções de artigos compartilham number e translationKey. Cada slug pertence a um idioma e cada versão recebe aprovação individual. O seletor usa as traduções disponíveis e oferece a Home localizada na ausência de equivalente. Os rótulos de busca, ordenação, cópia, compartilhamento, sumário e estados vazios ficam no grupo editor.
+
+## Etapa 14 — Changelog
+
+O grupo `changelog` dos dicionários concentra a interface do Release Center. A estrutura de dados exige título, resumo e cada item de alteração nos dois idiomas. Identificadores de versão e fragmentos são compartilhados. Datas de calendário usam o formatador UTC do projeto. A troca de idioma preserva o fragmento elegível com JavaScript e oferece a rota equivalente em HTML.

@@ -1,0 +1,56 @@
+---
+import Page from "@/components/changelog/Page.astro";
+import {
+  orderReleases,
+  releases,
+  textPair,
+  categories,
+  type Release,
+} from "@/data/changelog";
+const sample = Astro.url.pathname.replace(/\/$/, "").endsWith("/sample");
+const example: Release = {
+  id: "sample-record",
+  product: "devsee-app",
+  version: "v9.10",
+  status: "draft",
+  classification: "public",
+  title: textPair(
+    "Sample release for layout review",
+    "Versão fictícia para revisão do layout",
+  ),
+  summary: textPair(
+    "Synthetic notes show how a longer release reads across screen sizes.",
+    "Notas fictícias mostram como uma atualização mais longa se organiza em telas de tamanhos diferentes.",
+  ),
+  evidence: ["Development fixture"],
+  releaseDate: "2000-02-01",
+  changes: Object.fromEntries(
+    categories.map((c) => [
+      c,
+      [
+        textPair(
+          "This synthetic entry demonstrates how a longer change description wraps within the release timeline when read on a narrow display.",
+          "Este item fictício demonstra como uma descrição de alteração mais longa se distribui por várias linhas do histórico de versões durante a leitura em uma tela estreita.",
+        ),
+      ],
+    ]),
+  ),
+};
+const records = sample
+  ? orderReleases([
+      example,
+      {
+        ...example,
+        id: "sample-older",
+        version: "v9.2",
+        classification: "internal",
+        releaseDate: undefined,
+        changes: {
+          added: [textPair("Short synthetic entry.", "Item fictício curto.")],
+        },
+      },
+    ])
+  : releases.filter((r) => r.status === "draft");
+---
+
+<Page {records} mode={sample ? "sample" : "draft"} />

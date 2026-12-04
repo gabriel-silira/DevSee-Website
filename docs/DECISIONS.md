@@ -85,3 +85,7 @@ Os fragmentos usam as versões da especificação (#v0.1 a #v1.0). Links nativos
 ## Etapa 13 — DevLogs e artigos
 
 A biblioteca usa as seis categorias da especificação aprovada. O registro editorial foi migrado para MDX com estado por idioma. O conteúdo aprovado é estático e os filtros consultam o DOM. A ausência de publicações produz um estado vazio localizado. Os exemplos reutilizam o pôster do filme apenas na prévia identificada.
+
+## Etapa 14 — Changelog
+
+O marco público do Roadmap continua `v0.1`. A tag `v0.1.0` e o pacote `0.1.0+1` identificam o protótipo verificado. A publicação do APK não altera a classificação do marco. As primeiras notas ficam em rascunho até aprovação. O site adota um histórico único do aplicativo e navegação por fragmentos nativos.

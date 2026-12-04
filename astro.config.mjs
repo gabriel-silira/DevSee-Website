@@ -21,6 +21,11 @@ export default defineConfig({
         "astro:config:setup": ({ command, injectRoute }) => {
           if (command !== "dev") return;
           for (const prefix of ["", "/pt-br"]) {
+            for (const suffix of ["", "/sample"])
+              injectRoute({
+                pattern: prefix + "/changelog-preview" + suffix,
+                entrypoint: "./src/dev/changelog.astro",
+              });
             injectRoute({
               pattern: prefix + "/journal-preview",
               entrypoint: "./src/dev/journal.astro",

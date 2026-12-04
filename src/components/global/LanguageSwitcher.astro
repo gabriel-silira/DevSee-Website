@@ -34,6 +34,17 @@ const locale = localeFromPath(Astro.url.pathname);
       dest.equivalent
     )
       dest.href = dest.href.replace("/devlogs", "/journal-preview");
+    if (
+      import.meta.env.DEV &&
+      /\/changelog-preview(?:\/|$)/.test(Astro.url.pathname) &&
+      dest.equivalent
+    )
+      dest.href = dest.href.replace(
+        "/changelog",
+        Astro.url.pathname.slice(
+          Astro.url.pathname.indexOf("/changelog-preview"),
+        ),
+      );
     return other === locale ? (
       <span
         aria-current="page"

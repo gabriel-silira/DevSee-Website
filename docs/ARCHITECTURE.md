@@ -100,3 +100,7 @@ RoadmapPage compõe o Hero, a trajetória, a visão geral, a linha do tempo, Ver
 ## Etapa 13 — DevLogs e artigos
 
 A coleção local devlogs usa o loader glob e MDX. O schema em src/data/editorial-previews.ts valida os metadados. src/data/journal.ts verifica as relações e seleciona os registros disponíveis para a Home, a biblioteca e as rotas estáticas por slug. A busca usa o HTML renderizado e as tags. Os exemplos de desenvolvimento são filtrados antes da seleção pública.
+
+## Etapa 14 — Changelog
+
+O Release Center é gerado em Astro a partir de `src/data/changelog.ts`. Duas rotas usam a mesma composição. A seleção pública ocorre no build e consulta o catálogo editorial somente quando um registro tem referências. A página usa âncoras HTML e os scripts globais existentes. Os exemplos ficam no ponto de entrada exclusivo do servidor de desenvolvimento.

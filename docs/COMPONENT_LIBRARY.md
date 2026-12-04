@@ -107,3 +107,7 @@ ThePathForward usa CSS para a geometria, os marcadores e o traço que mantém o 
 ## Etapa 13 — DevLogs e artigos
 
 Library compõe o cabeçalho editorial, o destaque, os filtros e os cartões. Book é o mesmo desenho do estado vazio da Home. Article reúne o sumário derivado dos títulos MDX, a barra de leitura, o compartilhamento e a navegação editorial. Os componentes Callout, Gallery e Video estão descritos no [guia editorial](EDITORIAL_GUIDE.md).
+
+## Etapa 14 — Changelog
+
+`components/changelog/Page.astro` reúne a abertura, o painel do marco, o índice condicional, a linha do tempo e o estado vazio. `ReleaseEntry.astro` apresenta uma versão com classificação textual, datas verificadas, categorias com ícone decorativo e referências disponíveis. Reutiliza Container, Eyebrow, GradientText, VersionBadge, StatusBadge e TextLink.

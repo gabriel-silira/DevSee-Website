@@ -23,3 +23,7 @@ As duas páginas do Roadmap usam WebsiteLayout, o H1 localizado, título Roadmap
 ## Etapa 13 — DevLogs e artigos
 
 Artigos publicados emitem título, descrição, autor, data e BlogPosting com base no MDX. Com origem HTTPS pública configurada, são emitidos canonical, alternates das traduções publicadas e imagem social absoluta quando há capa aprovada. As prévias locais recebem noindex e ficam fora do build.
+
+## Etapa 14 — Changelog
+
+As rotas oficiais `/changelog` e `/pt-br/changelog` usam títulos e descrições localizados e a política central de canonical e alternates condicionada a um domínio público configurado. As prévias locais de rascunhos e exemplos recebem `noindex` e ficam fora do build.
