@@ -20,6 +20,13 @@ const page = { route: "home" } as const;
 const waitlist = navigationItem("waitlist", locale, page);
 const film = navigationItem("film", locale, page);
 const roadmap = navigationItem("roadmap", locale, page);
+// Fixed positions keep the backdrop identical between renders and locales.
+const stars = Array.from({ length: 152 }, (_, i) => ({
+  x: (i * 733) % 1200,
+  y: (i * i * 13 + i * 47) % 780,
+  radius: 0.45 + (i % 5) * 0.18,
+  opacity: 0.2 + (i % 7) * 0.09,
+}));
 const pending = t(locale, "shell", "unavailable");
 ---
 
@@ -69,14 +76,60 @@ const pending = t(locale, "shell", "unavailable");
         </TextLink>
       </div>
     </div>
-    <figure class="showcase enter">
-      <div class="field" aria-hidden="true"></div>
-      <SmartphoneMockup
-        src={feed}
-        alt={t(locale, "hero", "feedAlt")}
-        lighting
-        priority
-      />
+    <figure class="showcase">
+      <svg class="field" aria-hidden="true" viewBox="0 0 1200 800">
+        <defs>
+          <linearGradient id="horizon">
+            <stop stop-color="var(--color-accent)" stop-opacity="0" />
+            <stop offset=".27" stop-color="var(--color-accent)" />
+            <stop offset=".55" stop-color="var(--color-accent-secondary)" />
+            <stop offset=".76" stop-color="var(--color-highlight)" />
+            <stop
+              offset="1"
+              stop-color="var(--color-accent-secondary)"
+              stop-opacity="0"
+            />
+          </linearGradient>
+          <path id="orbit" d="M0 740 Q460 242 1200 272" />
+        </defs>
+        <g fill="currentColor">
+          {stars.map(({ x, y, radius, opacity }) => (
+            <circle cx={x} cy={y} r={radius} opacity={opacity} />
+          ))}
+        </g>
+        <g fill="none" stroke="url(#horizon)">
+          <use href="#orbit" class="air" stroke-width="88" />
+          <use href="#orbit" class="glow" stroke-width="14" />
+          <use href="#orbit" stroke-width="2" />
+          <use href="#orbit" stroke="white" stroke-width=".85" />
+          <path
+            d="M0 772 Q460 218 1200 268 M0 702 Q460 274 1200 282"
+            opacity=".36"
+          />
+        </g>
+      </svg>
+      <div class="handset">
+        <div class="chassis" aria-hidden="true">
+          <div class="rear"></div>
+          {/* Tangent strips join the side rail to the curved ends. */}
+          {["top", "bottom"].map((end) => (
+            <div class:list={["corner", end]}>
+              {Array.from({ length: 12 }, (_, i) => (
+                <span style={{ "--angle": (i + 0.5) * 7.5 + "deg" }} />
+              ))}
+            </div>
+          ))}
+          <div class="rail">
+            <span class="rocker"></span>
+            <span class="power"></span>
+          </div>
+        </div>
+        <SmartphoneMockup
+          src={feed}
+          alt={t(locale, "hero", "feedAlt")}
+          priority
+        />
+      </div>
       <figcaption>
         <Layers class="size-4 shrink-0 text-highlight" aria-hidden="true" />
         <span>{t(locale, "status", product.status)}</span>
@@ -91,34 +144,164 @@ const pending = t(locale, "shell", "unavailable");
     isolation: isolate;
     overflow: clip;
   }
-  .hero::before {
+  .copy {
+    position: relative;
+    z-index: 1;
+    container-type: inline-size;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .handset {
+    position: relative;
+    width: min(100%, 65vw, 16rem);
+    transform-style: preserve-3d;
+    transform: perspective(80rem) translateX(0) rotateZ(5deg) rotateY(-17deg)
+      scale(1);
+  }
+  .chassis {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+  .rear {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(-22px);
+    border-radius: var(--radius-xl);
+    background: #272b42;
+    box-shadow: -16px 32px 44px -12px var(--color-page);
+    border: 1px solid #abb5c9;
+  }
+  .corner {
+    position: absolute;
+    right: var(--radius-xl);
+    transform-style: preserve-3d;
+    --metal: #373c52;
+  }
+  .top {
+    top: var(--radius-xl);
+    transform: scaleY(-1);
+  }
+  .bottom {
+    bottom: var(--radius-xl);
+    --metal: #25293c;
+  }
+  .corner span,
+  .chassis::before,
+  .chassis::after {
+    position: absolute;
+    background: linear-gradient(
+      90deg,
+      #141629,
+      var(--metal, #545a75) 12% 83%,
+      #16182b
+    );
+    transform-origin: left center;
+    width: 22px;
+  }
+  .corner span {
+    height: calc(var(--radius-xl) * 0.132 + 1px);
+    transform: translateY(-50%) rotateZ(var(--angle))
+      translateX(var(--radius-xl)) rotateY(90deg);
+  }
+  .chassis::before,
+  .chassis::after {
+    content: "";
+    left: 50%;
+
+    /* The short edges span the width between the two corner radii. */
+    width: calc(100% - 2 * var(--radius-xl));
+    height: 22px;
+    transform-origin: top center;
+    transform: translateX(-50%) rotateX(-90deg);
+  }
+  .chassis::after {
+    top: 100%;
+  }
+  .rail {
+    position: absolute;
+    top: var(--radius-xl);
+    bottom: var(--radius-xl);
+    left: 100%;
+    width: 22px;
+    transform-origin: left;
+    transform: rotateY(90deg) translateZ(0px);
+    background:
+      linear-gradient(
+        transparent 4%,
+        #161928 4% 4.6%,
+        transparent 4.6% 94%,
+        #161928 94% 94.6%,
+        transparent 94.6%
+      ),
+      linear-gradient(90deg, #141629, transparent 12% 83%, #16182b),
+      linear-gradient(
+        170deg,
+        #373c52,
+        #939cb0 9%,
+        #38495c 20%,
+        #25273a 36%,
+        #8cd7cf 49%,
+        #52657a 56%,
+        #27283e 72%,
+        #766ba8 90%,
+        #25293c
+      );
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 120%;
+    background-position: bottom;
+  }
+  .rocker,
+  .power {
+    position: absolute;
+    top: 18%;
+    inset-inline: 6px;
+    height: 15%;
+    border-radius: 5px;
+    border: 1px solid #101222;
+    background: linear-gradient(90deg, #454b61, #abb7ce 30%, #40465a 80%);
+    box-shadow:
+      2px 2px 2px #101322,
+      inset 0 1px 1px white;
+    transform: translateZ(2px);
+  }
+  .power {
+    top: 38%;
+    height: 9%;
+  }
+  .hero :global(.device) {
+    width: 100%;
+    transform: translateZ(0.1px);
+    box-shadow:
+      inset 2px 0 3px var(--color-accent),
+      inset -2px 0 3px var(--color-highlight);
+  }
+  .hero :global(.device)::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(
-        ellipse at 78% 48%,
-        color-mix(in srgb, var(--color-accent) 12%, transparent),
-        transparent 45%
-      ),
-      radial-gradient(
-        ellipse at 91% 56%,
-        color-mix(in srgb, var(--color-accent-secondary) 10%, transparent),
-        transparent 40%
-      );
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        transparent 38%,
+        rgb(255 255 255 / 0.14) 48%,
+        transparent 56%
+      )
+      0% 0% / 300% 100%;
   }
   .hero :global(.hero-layout) {
+    min-height: min(88svh, 56rem);
     display: grid;
     align-items: center;
     gap: var(--space-10);
     padding-block: var(--space-10) var(--space-14);
   }
-  .copy {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
+
   .eyebrow {
     display: flex;
     align-items: center;
@@ -132,10 +315,15 @@ const pending = t(locale, "shell", "unavailable");
     background: var(--background-image-brand-full);
   }
   h1 {
-    max-inline-size: 10ch;
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    letter-spacing: -0.04em;
     margin-block: var(--space-5);
     text-wrap: balance;
     overflow-wrap: anywhere;
+  }
+  h1 :global(.gradient-text) {
+    display: block;
+    width: fit-content;
   }
   .description {
     max-width: 43ch;
@@ -147,8 +335,20 @@ const pending = t(locale, "shell", "unavailable");
     gap: var(--space-3);
     margin-top: var(--space-8);
   }
-  .actions :global([role="link"]) {
-    font-size: var(--text-body-sm);
+  @container (width < 26rem) {
+    .actions :global(a:not(:last-child)) {
+      flex: 1 0 auto;
+      font-size: var(--text-body-sm);
+      padding-inline: var(--space-2);
+    }
+    .actions :global(a:last-child) {
+      margin-inline: auto;
+    }
+  }
+  @container (width < 20.5rem) {
+    .actions :global(a:not(:last-child)) {
+      flex-basis: 100%;
+    }
   }
   .showcase {
     isolation: isolate;
@@ -156,34 +356,50 @@ const pending = t(locale, "shell", "unavailable");
     display: grid;
     justify-items: center;
     align-content: center;
-    gap: var(--space-4);
+    gap: var(--space-8);
     min-width: 0;
   }
+
+  .showcase::before,
   .field {
     position: absolute;
-    pointer-events: none;
     z-index: -1;
-    top: 50%;
+    pointer-events: none;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(155%, 40rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
+    top: 46%;
+    translate: -50% -50%;
+    width: clamp(45rem, 175%, 84rem);
+    aspect-ratio: 3/2;
+    mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
+  }
+  .showcase::before {
+    content: "";
     background:
       radial-gradient(
-        closest-side,
-        transparent 64%,
-        color-mix(in srgb, var(--color-accent) 18%, transparent) 64.3%,
-        transparent 64.8%,
-        transparent 88%,
-        color-mix(in srgb, var(--color-accent-secondary) 17%, transparent) 88.3%,
-        transparent 88.8%
+        ellipse 25% 29% at 64% 40%,
+        color-mix(in srgb, var(--color-highlight) 32%, transparent),
+        transparent
       ),
       radial-gradient(
-        ellipse at center,
-        color-mix(in srgb, var(--color-accent-secondary) 15%, transparent),
-        transparent 70%
+        ellipse 36% 46% at 40% 52%,
+        color-mix(in srgb, var(--color-accent) 48%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        ellipse closest-side,
+        color-mix(in srgb, var(--color-accent-secondary) 54%, transparent),
+        transparent
       );
+  }
+  .field {
+    overflow: visible;
+  }
+  .air {
+    filter: blur(36px);
+    opacity: 0.64;
+  }
+  .glow {
+    filter: blur(7px);
   }
   figcaption {
     display: inline-flex;
@@ -212,43 +428,75 @@ const pending = t(locale, "shell", "unavailable");
       gap: var(--space-6);
       padding-block: clamp(var(--space-8), 4vw, var(--space-16)) var(--space-16);
     }
+    h1 {
+      font-size: clamp(3rem, 6.65vw, 6rem);
+    }
+    .handset {
+      width: clamp(14rem, min(24vw, 32svh), 19rem);
+    }
     .actions {
       column-gap: var(--space-4);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     .enter,
-    .hero::before {
-      animation: arrive var(--motion-entrance) var(--ease-entrance) backwards;
-      animation-delay: calc(var(--step, 0) * var(--motion-stagger));
-    }
-    .hero::before {
-      animation-name: illuminate;
-    }
-    .eyebrow {
-      --step: 1;
+    figcaption {
+      animation: arrive 0.75s var(--ease-entrance) backwards;
     }
     h1 {
-      --step: 2;
+      animation-delay: 60ms;
     }
     .description {
-      --step: 3;
+      animation-delay: 140ms;
     }
     .actions {
-      --step: 4;
+      animation-delay: 200ms;
     }
-    .showcase {
-      --step: 5;
+    figcaption {
+      animation-delay: 560ms;
+    }
+    .field,
+    .showcase::before {
+      animation: dawn 1.65s var(--ease-entrance) backwards;
+    }
+    .handset {
+      animation: focus-device 1.65s cubic-bezier(0.22, 0.62, 0.24, 1) backwards;
+    }
+    .rail {
+      animation: shine 1.65s ease-out backwards;
+    }
+    .rear {
+      animation: cast 1.65s ease-out backwards;
+    }
+    @keyframes cast {
+      from {
+        box-shadow: -50px 50px 62px -16px var(--color-page);
+      }
+    }
+    .hero :global(.device)::after {
+      animation: shine 1.2s 0.25s ease-in-out backwards;
+    }
+    @keyframes shine {
+      from {
+        background-position: 100% 0%;
+      }
     }
     @keyframes arrive {
       from {
-        opacity: 0;
-        transform: translateY(var(--space-3));
+        opacity: 0.35;
+        transform: translateY(16px);
       }
     }
-    @keyframes illuminate {
+    @keyframes dawn {
       from {
-        opacity: 0;
+        opacity: 0.15;
+        transform: translateY(12%) scale(0.88);
+      }
+    }
+    @keyframes focus-device {
+      from {
+        transform: perspective(80rem) translateX(12%) rotateZ(8deg)
+          rotateY(-72deg) scale(0.88);
       }
     }
   }

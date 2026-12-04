@@ -29,7 +29,7 @@ As durações de interação, entrada e stagger passam a 0 ms em movimento reduz
 
 ## Entrada do Hero da Home
 
-O ambiente aparece no instante inicial. A chamada de status, o H1, a descrição, as ações e o smartphone começam aos 60, 120, 180, 240 e 300 ms. Cada entrada dura 500 ms com `--ease-entrance`. O ambiente usa opacidade. Os demais elementos combinam opacidade e deslocamento de 12 px até a posição final. A composição se estabiliza em 800 ms. A animação CSS ocorre ao carregar a página e a rolagem comum preserva a posição final. Com `prefers-reduced-motion: reduce`, a composição já aparece completa. Nenhum script ou temporizador controla a visibilidade.
+Na Home, o horizonte luminoso sobe atrás do aparelho em 1,65 s. O smartphone gira de −72° a −17° em 1,65 s. Vidro, chassi e botões laterais compartilham a perspectiva CSS 3D. A sombra se aproxima do aparelho enquanto a luz percorre o metal e um reflexo atravessa o vidro. Título, descrição, ações e legenda entram em sequência, com o conteúdo disponível desde o primeiro quadro. A abertura usa apenas CSS, sem bloquear a navegação ou reiniciar ao rolar. Com `prefers-reduced-motion: reduce`, a cena aparece diretamente na posição final.
 
 ## Etapa 06 — Brand Film
 
