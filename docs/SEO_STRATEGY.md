@@ -27,3 +27,7 @@ Artigos publicados emitem título, descrição, autor, data e BlogPosting com ba
 ## Etapa 14 — Changelog
 
 As rotas oficiais `/changelog` e `/pt-br/changelog` usam títulos e descrições localizados e a política central de canonical e alternates condicionada a um domínio público configurado. As prévias locais de rascunhos e exemplos recebem `noindex` e ficam fora do build.
+
+## Etapa 15 — Sobre
+
+About e Sobre possuem título e descrição localizados, uma H1 e links para páginas implementadas. Usam a política comum de canonical e alternates condicionada ao domínio público. A atribuição pública limita-se aos perfis aprovados. A revisão abrangente de domínio, SEO e compartilhamento continua na etapa 18.

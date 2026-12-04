@@ -30,6 +30,68 @@ export const ptBR = {
     draft: "Prévia de desenvolvimento · Rascunho inédito",
     sample: "Prévia de desenvolvimento · Exemplos fictícios",
   },
+  institution: {
+    eyebrow: "Este é o DevSee",
+    lead: "Feito para quem",
+    accent: "ama construir.",
+    intro:
+      "O DevSee está sendo criado para reunir quem programa, experimenta e aprende, pela curiosidade, pela criatividade e pelo prazer de construir.",
+    story: "Nossa história",
+    origin: "Tudo começou com uma ideia simples.",
+    storyBody:
+      "Um projeto pode aproximar pessoas enquanto ainda está tomando forma. O DevSee surgiu da ideia de um aplicativo social para descobrir projetos, compartilhar código e acompanhar o trabalho por trás de cada criação.",
+    stageBody:
+      "A ideia já ganhou identidade visual e um protótipo de interface navegável. Suas seis telas principais usam dados locais de demonstração.",
+    problem: "O problema",
+    problemTitle: "O resultado é só parte da história.",
+    problemBody:
+      "Um circuito pronto raramente mostra o teste que fez tudo funcionar. Algumas linhas de código podem esconder horas de busca pela pergunta certa. Queremos dar espaço a esses momentos para que outras pessoas possam aprender com eles.",
+    mission: "Nossa missão",
+    missionTitle:
+      "Fazer da jornada de criação algo que vale a pena compartilhar.",
+    missionBody:
+      "Dar às pessoas um espaço para compartilhar o que estão criando, registrar seu progresso e aprender umas com as outras.",
+    vision: "Nossa visão",
+    visionTitle: "Um mundo conectado pela criação.",
+    visionBody:
+      "Imaginamos uma comunidade em que um primeiro experimento possa iniciar uma conversa entre pessoas com habilidades diferentes, onde quer que elas vivam.",
+    values: "Nossos valores",
+    curiosity: "Curiosidade",
+    curiosityBody:
+      "Perguntar como algo funciona, testar outro caminho e compartilhar a dúvida que surgir.",
+    creativity: "Criatividade",
+    creativityBody:
+      "Dar forma a uma ideia que outras pessoas possam explorar, de um esboço ou trecho de código a um protótipo.",
+    community: "Comunidade",
+    communityBody:
+      "Oferecer uma explicação útil, ouvir outra perspectiva e dar crédito a quem ajudou.",
+    transparency: "Transparência",
+    transparencyBody:
+      "Registrar as decisões junto com os testes e aprendizados que levaram a elas.",
+    inclusivity: "Inclusão",
+    inclusivityBody:
+      "Abrir espaço para primeiras tentativas, trajetórias diferentes e habilidades que ainda não conhecemos.",
+    learning: "Aprendizado contínuo",
+    learningBody:
+      "Levar uma lição de cada projeto para o próximo e deixar um registro para quem vier depois.",
+    audienceHeading: "Para quem criamos",
+    audienceIntro:
+      "Uma primeira linha de código, um sensor na bancada ou um caderno cheio de perguntas podem ser pontos de partida.",
+    publicLabel: "Construindo em público",
+    publicTitle: "Compartilhamos o caminho, além do resultado.",
+    publicBody:
+      "Queremos registrar as decisões, os experimentos e os aprendizados que dão forma ao DevSee. Acompanhe a parte dessa jornada que mais interessa a você.",
+    roadmapBody: "Explore os marcos planejados e o que cada um abrange.",
+    devlogsBody:
+      "Acompanhe as histórias do desenvolvimento à medida que forem publicadas.",
+    changelogBody:
+      "Consulte o marco atual do aplicativo e as mudanças verificadas à medida que suas notas forem aprovadas.",
+    future: "Nosso futuro",
+    futureTitle: "Nossa jornada está só começando.",
+    futureBody:
+      "Queremos criar um espaço onde um projeto de software e um experimento de hardware possam conviver e onde as pessoas por trás deles possam trocar o que aprenderam.",
+    more: "Saiba mais sobre o DevSee",
+  },
   common: {
     site: "Site do DevSee",
     optional: "Opcional",

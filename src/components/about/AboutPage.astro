@@ -1,0 +1,463 @@
+---
+import {
+  Compass,
+  Lightbulb,
+  Users,
+  ScanEye,
+  DoorOpen,
+  BookOpen,
+  Telescope,
+  Flag,
+  ArrowUpRight,
+} from "@lucide/astro";
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import BrandLogo from "@/components/global/BrandLogo.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import WaitlistCta from "@/components/global/header/WaitlistCta.astro";
+import VersionBadge from "@/components/global/VersionBadge.astro";
+import StatusBadge from "@/components/global/StatusBadge.astro";
+import AudienceCard from "@/components/home/about/AudienceCard.astro";
+import CreatorPanel from "@/components/home/meet-the-creators/CreatorPanel.astro";
+import { audiences } from "@/data/home-sections";
+import { currentMilestone } from "@/data/roadmap";
+import { values } from "@/data/values";
+import { localizedPath } from "@/i18n/routes";
+import { localeFromPath } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.institution) =>
+  t(locale, "institution", key);
+const icons = {
+  curiosity: Compass,
+  creativity: Lightbulb,
+  community: Users,
+  transparency: ScanEye,
+  inclusivity: DoorOpen,
+  learning: BookOpen,
+};
+const destinations = ["roadmap", "devlogs", "changelog"] as const;
+---
+
+<WebsiteLayout
+  title={t(locale, "navigation", "about") + " — DevSee"}
+  description={copy("intro")}
+  page={{ route: "about" }}
+  anchors={["story", "values", "builders", "people", "in-public", "future"]}
+  queryKeys={[]}
+>
+  <Fragment slot="head">
+    {["sora", "inter", "jetbrains-mono"].map((f) => (
+      <link
+        rel="preload"
+        as="font"
+        type="font/woff2"
+        href={"/fonts/" + f + "-latin.woff2"}
+        crossorigin="anonymous"
+      />
+    ))}
+  </Fragment>
+  <div class="institution">
+    <header class="opening">
+      <Container>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <Eyebrow>{copy("eyebrow")}</Eyebrow>
+            <h1>
+              {copy("lead")} <GradientText>{copy("accent")}</GradientText>
+            </h1>
+            <p class="intro">{copy("intro")}</p>
+          </div>
+          <div class="mark-field" aria-hidden="true">
+            <div class="orbit">
+              <BrandLogo variant="symbol-transparent" alt="" width={236} />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </header>
+    <Container>
+      <div class="narrative section-space" id="story">
+        <section>
+          <Eyebrow>{copy("story")}</Eyebrow>
+          <h2>{copy("origin")}</h2>
+          <p>{copy("storyBody")}</p>
+          <p>{copy("stageBody")}</p>
+          <div class="stage">
+            <VersionBadge version={currentMilestone.version} />
+            <TextLink
+              href={
+                localizedPath(locale, "roadmap") +
+                "#" +
+                currentMilestone.version
+              }
+            >
+              {t(locale, "roadmap", currentMilestone.id)}
+            </TextLink>
+            <StatusBadge />
+            <StatusBadge status={currentMilestone.status} />
+          </div>
+        </section>
+        <section class="problem">
+          <Eyebrow>{copy("problem")}</Eyebrow>
+          <h2>{copy("problemTitle")}</h2>
+          <p>{copy("problemBody")}</p>
+        </section>
+      </div>
+      <div class="purpose" data-purpose>
+        {(["mission", "vision"] as const).map((key) => {
+          const Icon = key === "mission" ? Flag : Telescope;
+          return (
+            <section>
+              <div class="purpose-label">
+                <Icon aria-hidden="true" size={25} />
+                <Eyebrow>{copy(key)}</Eyebrow>
+              </div>
+              <h2>{copy(`${key}Title`)}</h2>
+              <p>{copy(`${key}Body`)}</p>
+            </section>
+          );
+        })}
+      </div>
+      <section id="values" class="section-space">
+        <h2>{copy("values")}</h2>
+        <ul class="values">
+          {values.map((id) => {
+            const Icon = icons[id];
+            return (
+              <li>
+                <Icon aria-hidden="true" size={24} />
+                <h3>{copy(id)}</h3>
+                <p>{copy(`${id}Body`)}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </Container>
+    <div class="band">
+      <Container>
+        <section id="builders" class="section-space">
+          <h2>{copy("audienceHeading")}</h2>
+          <p class="intro">{copy("audienceIntro")}</p>
+          <div class="audiences">
+            {audiences.map((audience) => (
+              <AudienceCard {audience} {locale} />
+            ))}
+          </div>
+        </section>
+      </Container>
+    </div>
+    <Container>
+      <section id="people" class="section-space">
+        <Eyebrow>{t(locale, "creators", "eyebrow")}</Eyebrow>
+        <h2>{t(locale, "creators", "heading")}</h2>
+        <div class="people">
+          <CreatorPanel {locale} role="founder" />
+          <CreatorPanel {locale} role="webnest" />
+        </div>
+      </section>
+      <section class="journal" id="in-public">
+        <div>
+          <Eyebrow>{copy("publicLabel")}</Eyebrow>
+          <h2>{copy("publicTitle")}</h2>
+          <p>{copy("publicBody")}</p>
+        </div>
+        <ul>
+          {destinations.map((key) => (
+            <li>
+              <a href={localizedPath(locale, key)}>
+                <span>{t(locale, "navigation", key)}</span>
+                <ArrowUpRight aria-hidden="true" size={21} />
+              </a>
+              <p>{copy(`${key}Body`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="future section-space" id="future">
+        <div>
+          <Eyebrow>{copy("future")}</Eyebrow>
+          <h2>{copy("futureTitle")}</h2>
+          <p>{copy("futureBody")}</p>
+          <TextLink arrow="right" href={localizedPath(locale, "roadmap")}>
+            {t(locale, "actions", "roadmap")}
+          </TextLink>
+        </div>
+      </section>
+      <section class="closing">
+        <div>
+          <h2>{t(locale, "waitlist", "heading")}</h2>
+          <p>{t(locale, "waitlist", "unavailable")}</p>
+        </div>
+        <WaitlistCta />
+      </section>
+    </Container>
+  </div>
+</WebsiteLayout>
+<style>
+  .institution {
+    overflow-wrap: anywhere;
+    --section-gap: clamp(var(--space-12), 7vw, var(--space-24));
+  }
+  .opening {
+    border-block-end: 1px solid var(--color-border);
+    background: var(--background-image-ambient);
+  }
+  .hero-grid {
+    display: grid;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: clamp(var(--space-8), 5vw, var(--space-20));
+  }
+  .hero-copy {
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3,
+  .journal a {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.13;
+    letter-spacing: -0.045em;
+    font-weight: 650;
+  }
+  h1 {
+    font-size: var(--text-h1);
+    margin-block: var(--space-4);
+    max-width: 18ch;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    max-width: 24ch;
+  }
+  h3 {
+    font-size: var(--text-h4);
+  }
+  p:not(:global(.text-eyebrow)) {
+    max-width: 62ch;
+    color: var(--color-secondary);
+    line-height: 1.65;
+  }
+  h2 + p,
+  h3 + p,
+  p + p {
+    margin-block-start: var(--space-4);
+  }
+  :global(.text-eyebrow) + h2 {
+    margin-top: var(--space-3);
+  }
+  .intro {
+    font-size: var(--text-body-lg);
+  }
+  .mark-field {
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    background:
+      radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--color-accent) 18%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        circle,
+        var(--color-border-elevated) 1px,
+        transparent 1.5px
+      );
+    background-size:
+      auto,
+      18px 18px;
+  }
+  .orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: clamp(7rem, 18vw, 15rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+  }
+  .orbit::before {
+    content: "";
+    position: absolute;
+    inset: 13%;
+    border: 1px dashed var(--color-border-elevated);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orbit :global(img) {
+    max-width: 76%;
+    z-index: 1;
+  }
+  .section-space {
+    padding-block: var(--section-gap);
+  }
+  .narrative,
+  .purpose,
+  .people,
+  .journal,
+  .audiences {
+    display: grid;
+    gap: var(--space-grid);
+  }
+  .narrative,
+  .purpose,
+  .people,
+  .journal,
+  .audiences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+  .narrative {
+    align-items: start;
+    gap: var(--space-10);
+  }
+  .stage {
+    margin-top: var(--space-5);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+  }
+  .problem {
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--color-highlight);
+  }
+  .purpose section,
+  .values li {
+    border-radius: var(--radius-lg);
+    padding: clamp(var(--space-5), 3vw, var(--space-10));
+    border: 1px solid var(--color-border);
+    min-width: 0;
+  }
+  .purpose section {
+    background: var(--color-surface);
+    border-block-start: 2px solid var(--color-accent);
+  }
+  .purpose section + section {
+    border-block-start-color: var(--color-accent-secondary);
+  }
+  .purpose-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-accent);
+    margin-block-end: var(--space-5);
+  }
+  .purpose section + section .purpose-label {
+    color: var(--color-accent-secondary);
+  }
+  .purpose h2,
+  .closing h2 {
+    font-size: var(--text-h3);
+  }
+  .values,
+  .audiences,
+  .people {
+    margin-top: var(--space-8);
+  }
+  .values {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .values li {
+    background: color-mix(in srgb, var(--color-surface) 45%, var(--color-page));
+  }
+  .values svg {
+    color: var(--color-accent);
+    margin-bottom: var(--space-5);
+  }
+  .values li:nth-child(3n + 2) svg {
+    color: var(--color-accent-secondary);
+  }
+  .values li:nth-child(3n) svg {
+    color: var(--color-highlight);
+  }
+  .band,
+  .journal {
+    border-block: 1px solid var(--color-border);
+  }
+  .band {
+    background: color-mix(in srgb, var(--color-surface) 36%, var(--color-page));
+  }
+  .journal {
+    padding-block: var(--section-gap);
+    gap: var(--space-8);
+  }
+  .journal li {
+    border-block-end: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+  }
+  .journal li:first-child {
+    padding-block-start: 0;
+  }
+  .journal a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: var(--target-size);
+    color: var(--color-accent);
+    font-size: var(--text-h4);
+  }
+  .journal a:hover {
+    text-decoration: underline;
+  }
+  .journal a + p {
+    margin-top: var(--space-1);
+  }
+  .future :global(a) {
+    margin-top: var(--space-3);
+  }
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--section-gap);
+    padding: clamp(var(--space-5), 4vw, var(--space-12));
+    border: 1px solid var(--color-border-elevated);
+    border-radius: var(--radius-lg);
+    background: var(--background-image-ambient);
+  }
+  .closing p {
+    margin-top: var(--space-2);
+  }
+  @media (min-width: 48rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+    .narrative,
+    .purpose,
+    .people,
+    .journal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .narrative,
+    .journal {
+      column-gap: clamp(2rem, 7vw, 7rem);
+    }
+    .audiences {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .problem {
+      margin-top: var(--space-8);
+    }
+    .values {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

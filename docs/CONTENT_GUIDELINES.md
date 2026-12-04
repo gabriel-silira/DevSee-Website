@@ -69,3 +69,7 @@ As cinco pautas existem em MDX com estado planned nos dois idiomas. Categorias, 
 ## Etapa 14 — Changelog
 
 Cada nota pública do aplicativo exige evidência e aprovação das duas versões linguísticas. Descreva interfaces de demonstração e operações de sessão com seu alcance real. A distribuição do APK do protótipo e o lançamento do produto em produção têm significados distintos. [Procedimento editorial do Changelog](CHANGELOG_GUIDE.md).
+
+## Etapa 15 — Sobre
+
+Na página Sobre, a ideia do produto, o estágio de protótipo, os públicos e os créditos se baseiam no overview e nas evidências das etapas 07, 10 e 14. Missão, visão de futuro, descrição dos valores e novas traduções têm revisão editorial pendente. O exemplo do circuito ilustra uma motivação de design. A narrativa não atribui esse episódio à biografia do fundador. [Registro de conteúdo](STAGE_15_REPORT.md).

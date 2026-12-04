@@ -89,3 +89,7 @@ A biblioteca usa as seis categorias da especificação aprovada. O registro edit
 ## Etapa 14 — Changelog
 
 O marco público do Roadmap continua `v0.1`. A tag `v0.1.0` e o pacote `0.1.0+1` identificam o protótipo verificado. A publicação do APK não altera a classificação do marco. As primeiras notas ficam em rascunho até aprovação. O site adota um histórico único do aplicativo e navegação por fragmentos nativos.
+
+## Etapa 15 — Sobre
+
+A página institucional combina os fatos verificados do protótipo com textos sobre a intenção do produto. As ilustrações aprovadas representam os três públicos. O fundador mantém a lâmpada abstrata e o perfil confirmado. A WebNest aparece como marca de desenvolvimento do fundador. A página direciona a Roadmap, DevLogs, Changelog e Waitlist sem alterar a disponibilidade editorial ou o cadastro.

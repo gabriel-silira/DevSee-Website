@@ -111,3 +111,7 @@ Library compõe o cabeçalho editorial, o destaque, os filtros e os cartões. Bo
 ## Etapa 14 — Changelog
 
 `components/changelog/Page.astro` reúne a abertura, o painel do marco, o índice condicional, a linha do tempo e o estado vazio. `ReleaseEntry.astro` apresenta uma versão com classificação textual, datas verificadas, categorias com ícone decorativo e referências disponíveis. Reutiliza Container, Eyebrow, GradientText, VersionBadge, StatusBadge e TextLink.
+
+## Etapa 15 — Sobre
+
+AboutPage reúne os blocos editoriais de propósito, valores, públicos, criadores, Building in Public e futuro. Reutiliza AudienceCard, CreatorPanel, BrandLogo, VersionBadge, StatusBadge, TextLink e WaitlistCta. Os valores são painéis informativos; somente destinos reais recebem tratamento interativo.

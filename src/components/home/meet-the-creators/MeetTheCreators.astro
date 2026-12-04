@@ -1,6 +1,8 @@
 ---
 import type { Locale } from "@/i18n/config";
 import { t } from "@/i18n/utils";
+import TextLink from "@/components/ui/TextLink.astro";
+import { localizedPath } from "@/i18n/routes";
 import Container from "@/components/global/Container.astro";
 import SectionHeading from "@/components/global/SectionHeading.astro";
 import CreatorPanel from "./CreatorPanel.astro";
@@ -27,6 +29,11 @@ const { locale } = Astro.props;
     <div class="pair">
       <CreatorPanel {locale} role="founder" />
       <CreatorPanel {locale} role="webnest" />
+    </div>
+    <div class="mt-4 text-center">
+      <TextLink arrow="right" href={localizedPath(locale, "about")}>
+        {t(locale, "institution", "more")}
+      </TextLink>
     </div>
   </Container>
 </section>

@@ -29,6 +29,66 @@ export const en = {
     draft: "Development preview · Unpublished draft",
     sample: "Development preview · Synthetic examples",
   },
+  institution: {
+    eyebrow: "This is DevSee",
+    lead: "Built for people",
+    accent: "who love to build.",
+    intro:
+      "DevSee is being created to bring developers, makers, and learners together through curiosity, creativity, and the joy of building.",
+    story: "Our story",
+    origin: "It started with a simple idea.",
+    storyBody:
+      "A project can bring people together while it’s still taking shape. DevSee grew from the idea of a social app where people could discover projects, share code and follow the work behind both.",
+    stageBody:
+      "That idea now has a visual identity and a working interface prototype. Its six main screens use local demo data.",
+    problem: "The problem",
+    problemTitle: "The result is only part of the story.",
+    problemBody:
+      "A finished circuit rarely shows the test that made it work. A few lines of code can hide hours spent asking the right question. We want to make room for those moments, so someone else can learn from them.",
+    mission: "Our mission",
+    missionTitle: "Make the building journey worth sharing.",
+    missionBody:
+      "Give people a place to share what they’re making, document their progress and learn from one another.",
+    vision: "Our vision",
+    visionTitle: "A world connected by building.",
+    visionBody:
+      "We imagine a community where a first experiment can start a conversation between people with different skills, wherever they live.",
+    values: "Our values",
+    curiosity: "Curiosity",
+    curiosityBody:
+      "Ask how something works. Try a different approach and share the question it leaves you with.",
+    creativity: "Creativity",
+    creativityBody:
+      "Give an idea a form others can explore, from a sketch or a code snippet to a working prototype.",
+    community: "Community",
+    communityBody:
+      "Offer a useful explanation, listen to another perspective and give credit to those who helped.",
+    transparency: "Transparency",
+    transparencyBody:
+      "Document decisions along with the experiments and lessons that led to them.",
+    inclusivity: "Inclusivity",
+    inclusivityBody:
+      "Make room for first attempts, different backgrounds and people who bring unfamiliar skills.",
+    learning: "Continuous Learning",
+    learningBody:
+      "Take a lesson from each project into the next one, and leave a note for whoever follows.",
+    audienceHeading: "Who we build for",
+    audienceIntro:
+      "A first line of code, a sensor on a workbench or a notebook full of questions can all be starting points.",
+    publicLabel: "Building in Public",
+    publicTitle: "We’re sharing the journey, not just the result.",
+    publicBody:
+      "We want to leave a record of the decisions, experiments and lessons that shape DevSee. Follow the part of the journey that interests you.",
+    roadmapBody: "Explore the planned milestones and the scope of each one.",
+    devlogsBody: "Read development stories as they are published.",
+    changelogBody:
+      "Find the current app milestone and verified updates as their notes are approved.",
+    future: "Our future",
+    futureTitle: "Our journey is just beginning.",
+    futureBody:
+      "We’re working toward a place where a software project and a hardware experiment can sit side by side, and the people behind them can exchange what they learned.",
+    more: "More about DevSee",
+  },
   common: {
     site: "DevSee Website",
     optional: "Optional",

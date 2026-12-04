@@ -1,4 +1,6 @@
 ---
+import TextLink from "@/components/ui/TextLink.astro";
+import { localizedPath } from "@/i18n/routes";
 import Container from "@/components/global/Container.astro";
 import SectionHeading from "@/components/global/SectionHeading.astro";
 import GradientText from "@/components/global/GradientText.astro";
@@ -30,6 +32,11 @@ const { locale } = Astro.props;
       {t(locale, "about", "closing")}{" "}
       <GradientText>{t(locale, "about", "community")}</GradientText>
     </p>
+    <div class="mt-4 text-center">
+      <TextLink arrow="right" href={localizedPath(locale, "about")}>
+        {t(locale, "institution", "more")}
+      </TextLink>
+    </div>
   </Container>
 </section>
 <style>

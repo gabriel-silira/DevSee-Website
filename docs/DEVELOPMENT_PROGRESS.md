@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **14/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **15/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -26,7 +26,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 12 | Internal | Roadmap and The Path Forward | Ten milestones, explorer, direct anchors, 3s animation and static reduced-motion. | Technically complete · visual approval pending |
 | 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Technically complete · visual and editorial approval pending |
 | 14 | Internal | Changelog | App only, verified records, native version index and populated categories. | Technically complete · visual and content approval pending |
-| 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Not started |
+| 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Technically complete · visual and editorial approval pending |
 | 16 | Internal | Legal and Error 404 | Shared template, clearly draft legal content until approval; 404 lost signal, keyboard nav and noindex. | Not started |
 | 17 | Infrastructure | Supabase and Waitlist | Approved provider/environment first; secure server endpoints, private schema, tests for tokens/duplicates/opt-out; no live email without approval. | Not started |
 | 18 | Infrastructure | Content, assets and SEO | Verified assets, translated published articles, approved legal texts, metadata/sitemap/RSS/canonical; real domain when chosen. | Not started |
@@ -92,3 +92,7 @@ Stage 13 technically complete. Eight static pages, two journal libraries and a d
 ## Etapa 14 — Changelog
 
 Etapa tecnicamente concluída. Dez páginas estáticas, marco atual baseado no Roadmap e primeiro registro do protótipo em rascunho. Progresso de implementação **14/20**. A revisão visual e de conteúdo aguarda aprovação. A etapa 15 depende de autorização. [Relatório e evidências](STAGE_14_REPORT.md).
+
+## Etapa 15 — Sobre
+
+Etapa tecnicamente concluída, com 12 rotas estáticas e 39 testes. A Home mantém 11/11 seções. Progresso do site **15/20**. A página Sobre aguarda aprovação visual e editorial. A etapa 16 depende de autorização. [Relatório e evidências](STAGE_15_REPORT.md).

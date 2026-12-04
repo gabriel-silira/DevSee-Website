@@ -104,3 +104,7 @@ A coleção local devlogs usa o loader glob e MDX. O schema em src/data/editoria
 ## Etapa 14 — Changelog
 
 O Release Center é gerado em Astro a partir de `src/data/changelog.ts`. Duas rotas usam a mesma composição. A seleção pública ocorre no build e consulta o catálogo editorial somente quando um registro tem referências. A página usa âncoras HTML e os scripts globais existentes. Os exemplos ficam no ponto de entrada exclusivo do servidor de desenvolvimento.
+
+## Etapa 15 — Sobre
+
+As duas rotas About usam `components/about/AboutPage.astro` e WebsiteLayout. O HTML estático combina a narrativa institucional com os componentes já usados na Home para públicos, criadores, identidade e CTA. A ordem dos valores está em `data/values.ts`. A página usa os dados de marco e os destinos localizados existentes.

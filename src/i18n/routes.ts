@@ -31,6 +31,7 @@ const published: Partial<Record<StaticRoute, readonly Locale[]>> = {
   roadmap: supportedLocales,
   devlogs: supportedLocales,
   changelog: supportedLocales,
+  about: supportedLocales,
 };
 export function localizedPath(locale: Locale, route: StaticRoute): string {
   return (locale === defaultLocale ? "/" : `/${locale}/`) + paths[route];

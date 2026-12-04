@@ -79,3 +79,7 @@ As traduções de artigos compartilham number e translationKey. Cada slug perten
 ## Etapa 14 — Changelog
 
 O grupo `changelog` dos dicionários concentra a interface do Release Center. A estrutura de dados exige título, resumo e cada item de alteração nos dois idiomas. Identificadores de versão e fragmentos são compartilhados. Datas de calendário usam o formatador UTC do projeto. A troca de idioma preserva o fragmento elegível com JavaScript e oferece a rota equivalente em HTML.
+
+## Etapa 15 — Sobre
+
+O grupo `institution` guarda a nova narrativa de `/about` e `/pt-br/about`. Públicos, alternativas das imagens, criadores, status, navegação e Waitlist usam suas traduções compartilhadas. Os fragmentos de seção são equivalentes nos dois idiomas. Os novos textos e a tradução dos títulos institucionais aguardam aprovação.
