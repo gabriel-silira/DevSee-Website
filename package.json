@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:editorial-build": "node --test tests/editorial-output.test.mjs",
+    "test:legal": "node --test tests/legal.test.mjs",
     "test:about": "node --test tests/about.test.mjs",
     "test:changelog": "node --test tests/changelog.test.mjs tests/changelog-output.test.mjs",
     "test:i18n": "node --test tests/i18n.test.mjs",

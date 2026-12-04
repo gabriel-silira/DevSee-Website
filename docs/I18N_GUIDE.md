@@ -83,3 +83,7 @@ O grupo `changelog` dos dicionários concentra a interface do Release Center. A 
 ## Etapa 15 — Sobre
 
 O grupo `institution` guarda a nova narrativa de `/about` e `/pt-br/about`. Públicos, alternativas das imagens, criadores, status, navegação e Waitlist usam suas traduções compartilhadas. Os fragmentos de seção são equivalentes nos dois idiomas. Os novos textos e a tradução dos títulos institucionais aguardam aprovação.
+
+## Etapa 16 — Documentação legal e 404
+
+O modelo legal mantém textos EN e PT-BR no mesmo registro e compartilha identificadores de seção. A troca de idioma preserva âncoras conhecidas com JavaScript. O 404 usa o idioma do caminho em desenvolvimento. Na prévia estática, o seletor oferece explicitamente o documento de erro equivalente.

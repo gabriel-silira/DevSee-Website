@@ -21,7 +21,10 @@ test("Public About routes coexist with the Home fragment and preserve locale equ
     assert.ok(home.includes('id="' + sectionIds.about + '"'));
     assert.ok(home.includes('href="' + localizedPath(locale, "about") + '"'));
     for (const route of ["privacy", "terms"])
-      assert.equal(navigationItem(route, locale, about).href, undefined);
+      assert.equal(
+        navigationItem(route, locale, about).href,
+        localizedPath(locale, route),
+      );
   }
 });
 for (const locale of ["en", "pt-br"]) {

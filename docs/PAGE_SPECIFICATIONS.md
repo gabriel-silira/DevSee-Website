@@ -79,3 +79,7 @@ O painel do marco atual tem versão, nome, escopo e status. O histórico vazio i
 ## Etapa 15 — Sobre
 
 A Home mantém `#about` e oferece links para `/about` nas seções About e Meet the Creators. A página institucional usa o símbolo transparente oficial na abertura, reserva espaço para a narrativa e o marco atual, apresenta os valores antes das três ilustrações de públicos e encerra com o caminho para a Waitlist da Home.
+
+## Etapa 16 — Documentação legal e 404
+
+Os documentos provisórios exibem fatos e estado Em revisão. O índice alterna entre barra lateral e disclosure nativo. O 404 mantém Home e Roadmap em destaque, com links adicionais de recuperação para Features, DevLogs e Sobre.

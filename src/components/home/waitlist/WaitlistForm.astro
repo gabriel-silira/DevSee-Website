@@ -3,6 +3,8 @@ import type { Locale } from "@/i18n/config";
 import { t } from "@/i18n/utils";
 import Input from "@/components/ui/Input.astro";
 import Checkbox from "@/components/ui/Checkbox.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { publishedPath } from "@/i18n/routes";
 import Button from "@/components/ui/Button.astro";
 import LockKeyhole from "@lucide/astro/icons/lock-keyhole";
 import { registration, statusMessage, type FormState } from "@/data/waitlist";
@@ -78,6 +80,13 @@ const failure = state === "network" || state === "unexpected";
     {t(locale, "waitlist", "privacy")}
   </p>
 </fieldset>
+<p class="flex flex-wrap justify-center gap-x-4 text-body-sm">
+  {(["privacy", "terms"] as const).map((route) => (
+    <TextLink href={publishedPath(locale, { route })}>
+      {t(locale, "navigation", route)}
+    </TextLink>
+  ))}
+</p>
 <style>
   fieldset {
     width: 32rem;

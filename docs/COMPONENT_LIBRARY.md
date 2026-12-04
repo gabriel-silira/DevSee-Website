@@ -115,3 +115,7 @@ Library compõe o cabeçalho editorial, o destaque, os filtros e os cartões. Bo
 ## Etapa 15 — Sobre
 
 AboutPage reúne os blocos editoriais de propósito, valores, públicos, criadores, Building in Public e futuro. Reutiliza AudienceCard, CreatorPanel, BrandLogo, VersionBadge, StatusBadge, TextLink e WaitlistCta. Os valores são painéis informativos; somente destinos reais recebem tratamento interativo.
+
+## Etapa 16 — Documentação legal e 404
+
+LegalDocument renderiza o estado, duas apresentações do sumário e a leitura por seções. LegalLinks deriva links da mesma lista que o artigo. Error404Page reutiliza BrandLogo, WebsiteLayout e controles nativos. A animação decorativa é CSS.

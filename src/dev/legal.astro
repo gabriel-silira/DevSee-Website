@@ -1,0 +1,48 @@
+---
+import LegalDocument from "@/components/legal/LegalDocument.astro";
+import ErrorPage from "@/components/error/Error404Page.astro";
+import {
+  legalTypes,
+  legalStates,
+  legalContent,
+  section,
+  visibleDocument,
+} from "@/data/legal";
+import { internalTopics } from "./legal-topics";
+const lastSegment = Astro.url.pathname.split("/").filter(Boolean).at(-1);
+const type = legalTypes.find((key) => key === lastSegment);
+const example = legalStates.find((value) => value === lastSegment);
+const doc = type
+  ? legalContent.parse({
+      type,
+      status: "draft",
+      sections: [...visibleDocument(type).sections, ...internalTopics[type]],
+    })
+  : example
+    ? legalContent.parse({
+        type: "privacy",
+        status: example,
+        version:
+          example === "approved" || example === "effective"
+            ? "0.0-preview"
+            : undefined,
+        approvalRef:
+          example === "approved" || example === "effective"
+            ? "Synthetic fixture"
+            : undefined,
+        effectiveDate: example === "effective" ? "2000-01-01" : undefined,
+        sections: [
+          section(
+            "example",
+            "Simulated status",
+            "Estado simulado",
+            "Layout example only. No legal effect.",
+            "Exemplo exclusivo de layout. Sem efeito jurídico.",
+          ),
+        ],
+      })
+    : undefined;
+if (!doc) Astro.response.status = 404;
+---
+
+{doc ? <LegalDocument document={doc} internal /> : <ErrorPage />}

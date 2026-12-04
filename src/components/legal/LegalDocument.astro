@@ -1,0 +1,239 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import Eyebrow from "@/components/global/Eyebrow.astro";
+import Badge from "@/components/ui/Badge.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import LegalLinks from "./LegalLinks.astro";
+import { localizeDocument, type LegalContent } from "@/data/legal";
+import { localeFromPath } from "@/i18n/config";
+import { localizedPath } from "@/i18n/routes";
+import { t, formatDate } from "@/i18n/utils";
+interface Props {
+  document: LegalContent;
+  internal?: boolean;
+}
+const { document, internal = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const doc = localizeDocument(document, locale);
+const other = doc.type === "privacy" ? "terms" : "privacy";
+const copy = (key: keyof typeof import("@/i18n/en").en.legal) =>
+  t(locale, "legal", key);
+---
+
+<WebsiteLayout
+  page={{ route: doc.type }}
+  title={doc.title + " — DevSee"}
+  description={doc.description}
+  noindex={internal || doc.status !== "effective"}
+  anchors={doc.sections.map((s) => s.id)}
+  queryKeys={[]}
+>
+  <div class:list={["legal", doc.type]}>
+    <header class="mast">
+      <Container size="reading">
+        <Eyebrow>{copy("eyebrow")}</Eyebrow>
+        <h1 class="font-display text-h1">{doc.title}</h1>
+        <div class="meta">
+          <Badge tone={doc.status === "effective" ? "success" : "warning"}>
+            {copy(doc.status)}
+          </Badge>
+          <span>{copy("scope")}</span>
+          {doc.version && (
+            <span>
+              {copy("version")} {doc.version}
+            </span>
+          )}
+        </div>
+        {internal ? (
+          <p class="notice">{copy("internal")}</p>
+        ) : (
+          doc.status !== "effective" && <p class="notice">{copy("review")}</p>
+        )}
+        {(["effectiveDate", "modifiedDate"] as const).map((key) => {
+          const date = doc[key];
+          return (
+            date && (
+              <p class="text-secondary">
+                {copy(key)} ·{" "}
+                <time datetime={date}>
+                  {formatDate(locale, new Date(date), { dateStyle: "long" })}
+                </time>
+              </p>
+            )
+          );
+        })}
+      </Container>
+    </header>
+    <Container>
+      <div class="reading">
+        <nav class="desktop-index" aria-label={copy("contents")}>
+          <p class="font-display text-h4">{copy("contents")}</p>
+          <LegalLinks sections={doc.sections} />
+        </nav>
+        <details class="mobile-index">
+          <summary>{copy("contents")}</summary>
+          <nav aria-label={copy("contents")}>
+            <LegalLinks sections={doc.sections} />
+          </nav>
+        </details>
+        <article>
+          {doc.sections.map((section, index) => (
+            <section class="clause" id={section.id} tabindex="-1">
+              <p class="number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <div>
+                <h2 class="font-display text-h3">{section.title}</h2>
+                <p class="body">{section.body}</p>
+              </div>
+            </section>
+          ))}
+          <div class="related">
+            <p>{copy("other")}</p>
+            <TextLink href={localizedPath(locale, other)} arrow="right">
+              {t(locale, "navigation", other)}
+            </TextLink>
+          </div>
+        </article>
+      </div>
+    </Container>
+  </div>
+</WebsiteLayout>
+<style>
+  .legal {
+    --ink: var(--color-highlight);
+    overflow-wrap: anywhere;
+  }
+  .legal.terms {
+    --ink: var(--color-accent);
+  }
+  .mast {
+    background: var(--background-image-ambient);
+    padding-block: clamp(var(--space-8), 5vw, var(--space-16));
+    border-bottom: 1px solid var(--color-border);
+  }
+  h1 {
+    margin-block: var(--space-3) var(--space-5);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    color: var(--color-secondary);
+  }
+  .notice {
+    border-inline-start: 2px solid var(--ink);
+    padding-inline-start: var(--space-4);
+    margin-block-start: var(--space-5);
+    color: var(--color-secondary);
+    max-width: 65ch;
+  }
+  .reading {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-8) var(--space-section);
+    max-width: 66rem;
+    margin-inline: auto;
+  }
+  .desktop-index {
+    display: none;
+  }
+  .mobile-index {
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  summary {
+    cursor: pointer;
+    padding: var(--space-3) var(--space-4);
+    min-height: var(--target-size);
+    font-weight: 600;
+  }
+  .mobile-index nav {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  article {
+    min-width: 0;
+    max-width: 72ch;
+  }
+  .clause {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+  .clause:first-child {
+    padding-block-start: var(--space-4);
+  }
+  .clause:target {
+    border-block-start-color: var(--ink);
+  }
+  .number {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    padding-top: 0.3em;
+  }
+  .body {
+    color: var(--color-secondary);
+    margin-block-start: var(--space-3);
+    line-height: 1.7;
+  }
+  .related {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-5);
+    color: var(--color-secondary);
+  }
+  @media (min-width: 56rem) and (min-height: 32rem) {
+    .reading {
+      grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+    .mobile-index {
+      display: none;
+    }
+    .desktop-index {
+      display: grid;
+      align-self: start;
+      gap: var(--space-3);
+      position: sticky;
+      top: calc(var(--shell-height, 6rem) + var(--space-4));
+      max-height: calc(100dvh - var(--shell-height, 6rem) - var(--space-8));
+      overflow: auto;
+      padding: var(--space-2) var(--space-4);
+      border-inline-start: 1px solid var(--ink);
+      scroll-padding: var(--space-2);
+    }
+  }
+  @media print {
+    .desktop-index,
+    .mobile-index,
+    .related,
+    :global([data-site-header]),
+    :global(footer) {
+      display: none !important;
+    }
+    .mast,
+    .legal {
+      background: white;
+      color: black;
+    }
+    .body,
+    .meta,
+    .notice {
+      color: black;
+    }
+    .reading,
+    .clause {
+      display: block;
+    }
+    .clause {
+      break-inside: avoid;
+    }
+  }
+</style>

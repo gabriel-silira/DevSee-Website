@@ -38,7 +38,7 @@ src--assets--screenshots--v0.1--projects,authentic screenshot,projects.webp,src/
 devsee-logo-compact,pending,,,,,,,,,,pending,Logo compacto transparente
 devsee-symbol-reviewed,pending,,,,,,,,,,pending,Símbolo DevSee isolado revisado
 transparent-variants,pending,,,,,,,,,,pending,Variantes transparentes de produção
-favicon,pending,,,,,,,,,,pending,Favicon
+favicon,brand asset,favicon.png,public/favicon.png,png,64,64,3328,4b1c1c1092b0f6ce773f90536bf317340dbe906b57f99bd282a76472443d28a9,64px derivative of the official transparent DevSee symbol,Website favicon,validated,Original artwork preserved
 apple-touch-icon,pending,,,,,,,,,,pending,Apple Touch Icon
 web-icons,pending,,,,,,,,,,pending,Resoluções web adicionais
 fonts,pending,,,,,,,,,,pending,Fontes oficiais e licenças

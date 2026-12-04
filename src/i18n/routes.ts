@@ -32,6 +32,8 @@ const published: Partial<Record<StaticRoute, readonly Locale[]>> = {
   devlogs: supportedLocales,
   changelog: supportedLocales,
   about: supportedLocales,
+  privacy: supportedLocales,
+  terms: supportedLocales,
 };
 export function localizedPath(locale: Locale, route: StaticRoute): string {
   return (locale === defaultLocale ? "/" : `/${locale}/`) + paths[route];
@@ -59,7 +61,12 @@ export function publishedPath(
     ? localizedPath(locale, page.route)
     : undefined;
 }
+export function errorPath(locale: Locale) {
+  return localizedPath(locale, "home") + "404";
+}
 export function switchDestination(locale: Locale, page: PageRef) {
+  if (page.route === "notFound")
+    return { href: errorPath(locale), equivalent: true };
   const path = publishedPath(locale, page);
   return {
     href: path ?? localizedPath(locale, "home"),

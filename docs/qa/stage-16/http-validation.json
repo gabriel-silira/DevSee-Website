@@ -1,0 +1,122 @@
+[
+  {
+    "url": "http://127.0.0.1:4361/missing-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/nested/no-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/devlogs/no-such-article",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/lost?focus=1",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/invalid-%C3%A7",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/encoded-%3Ctag%3E",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/missing-signal",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/nested/no-signal",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/devlogs/no-such-article",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/lost?focus=1",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/invalid-%C3%A7",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4361/pt-br/encoded-%3Ctag%3E",
+    "status": 404,
+    "lang": "pt-BR"
+  },
+  {
+    "url": "http://127.0.0.1:4362/missing-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/nested/no-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/devlogs/no-such-article",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/lost?focus=1",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/invalid-%C3%A7",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/encoded-%3Ctag%3E",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/missing-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/nested/no-signal",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/devlogs/no-such-article",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/lost?focus=1",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/invalid-%C3%A7",
+    "status": 404,
+    "lang": "en"
+  },
+  {
+    "url": "http://127.0.0.1:4362/pt-br/encoded-%3Ctag%3E",
+    "status": 404,
+    "lang": "en"
+  }
+]

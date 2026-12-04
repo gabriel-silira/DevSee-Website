@@ -89,6 +89,34 @@ export const en = {
       "We’re working toward a place where a software project and a hardware experiment can sit side by side, and the people behind them can exchange what they learned.",
     more: "More about DevSee",
   },
+  legal: {
+    eyebrow: "Transparency & trust",
+    contents: "On this page",
+    scope: "Website & Waitlist",
+    draft: "Draft",
+    underReview: "Under review",
+    approved: "Approved",
+    effective: "Effective",
+    effectiveDate: "Effective date",
+    modifiedDate: "Last updated",
+    version: "Version",
+    review:
+      "This page describes the current website while the final document is being prepared.",
+    internal: "Development preview. For review only.",
+    other: "Related document",
+  },
+  error: {
+    title: "Page Not Found",
+    label: "Error 404 · Page not found",
+    headline: "We couldn’t see that page.",
+    description:
+      "The page you’re looking for may have moved or no longer exists. But there’s still plenty to discover.",
+    search: "Searching for Signal",
+    lost: "Signal Lost",
+    home: "Back to home",
+    features: "Explore Features",
+    more: "More places to explore",
+  },
   common: {
     site: "DevSee Website",
     optional: "Optional",
@@ -268,7 +296,8 @@ export const en = {
     hint: "Joining the list does not guarantee beta access.",
     consent:
       "I agree to receive DevSee updates and possible beta invitations by email.",
-    privacy: "Privacy information will be available before registration opens.",
+    privacy:
+      "Final privacy information will be available before registration opens.",
     unavailable: "Waitlist registrations are not open yet.",
     initial: "Start with your email address.",
     valid: "Email format and consent are valid.",

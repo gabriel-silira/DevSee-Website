@@ -1,0 +1,15 @@
+---
+import TextLink from "@/components/ui/TextLink.astro";
+interface Props {
+  sections: readonly { id: string; title: string }[];
+}
+const { sections } = Astro.props;
+---
+
+<ol class="grid gap-1">
+  {sections.map((section) => (
+    <li>
+      <TextLink href={"#" + section.id}>{section.title}</TextLink>
+    </li>
+  ))}
+</ol>

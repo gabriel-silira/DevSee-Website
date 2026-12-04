@@ -12,3 +12,7 @@ Provider e-mail TBD (Resend candidato), anti-spam TBD (Turnstile candidato), hos
 ## Etapa 10 · Home bilíngue
 
 A interface pública implementa #waitlist nos dois idiomas. O grupo desabilitado contém apenas e-mail e consentimento inicialmente desmarcado, sem formulário enviável. A divulgação de privacidade antecederá a abertura. A prévia estática usa endereços fictícios e permite revisar também o envio, a confirmação, a duplicidade genérica, as falhas e o cancelamento. validateRegistration recebe a validade nativa do e-mail e o valor do consentimento. Os oito interesses da especificação permanecem opcionais e posteriores à confirmação. A etapa 16 trata dos documentos legais. A etapa 17 deverá integrar e verificar as operações no servidor antes de abrir as inscrições.
+
+## Etapa 16 — Documentação legal e 404
+
+Links informativos da Política e dos Termos ficam ao lado dos controles desativados. Antes de abrir inscrições, concilie a operação real, documentos aprovados, canal de privacidade e fluxos de consentimento e cancelamento. [Registro de dependências](LEGAL_DEPENDENCIES.md).

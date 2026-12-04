@@ -45,6 +45,16 @@ const locale = localeFromPath(Astro.url.pathname);
           Astro.url.pathname.indexOf("/changelog-preview"),
         ),
       );
+    if (
+      import.meta.env.DEV &&
+      page.route !== "notFound" &&
+      /\/legal-preview\//.test(Astro.url.pathname)
+    ) {
+      const suffix = Astro.url.pathname.slice(
+        Astro.url.pathname.indexOf("/legal-preview/"),
+      );
+      dest.href = (other === "en" ? "" : "/pt-br") + suffix;
+    }
     return other === locale ? (
       <span
         aria-current="page"

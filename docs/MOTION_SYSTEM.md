@@ -62,3 +62,7 @@ The Path Forward dura 3.000 ms. A estrutura e o texto aparecem imediatamente. O 
 ## Etapa 13 — DevLogs e artigos
 
 No artigo, a barra editorial indica o avanço entre o início e o fim do corpo. O navegador atualiza a escala em resposta à rolagem e ao redimensionamento. O sumário usa âncoras nativas e a preferência de movimento reduzido do layout compartilhado.
+
+## Etapa 16 — Documentação legal e 404
+
+Searching for Signal usa uma única sequência visual de 2,2 s em CSS. Texto e links estão disponíveis imediatamente. Movimento reduzido apresenta a composição final. A sequência não se repete e nenhuma fase é anunciada por regiões vivas.

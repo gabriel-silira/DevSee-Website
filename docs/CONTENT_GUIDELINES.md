@@ -73,3 +73,7 @@ Cada nota pública do aplicativo exige evidência e aprovação das duas versõe
 ## Etapa 15 — Sobre
 
 Na página Sobre, a ideia do produto, o estágio de protótipo, os públicos e os créditos se baseiam no overview e nas evidências das etapas 07, 10 e 14. Missão, visão de futuro, descrição dos valores e novas traduções têm revisão editorial pendente. O exemplo do circuito ilustra uma motivação de design. A narrativa não atribui esse episódio à biografia do fundador. [Registro de conteúdo](STAGE_15_REPORT.md).
+
+## Etapa 16 — Documentação legal e 404
+
+Os fatos do site e da Waitlist aparecem em páginas provisórias. Propostas de cláusulas e lembretes de revisão ficam na prévia de desenvolvimento. Controller, contato, bases, retenção e jurisdição dependem de confirmação. [Registro de dependências](LEGAL_DEPENDENCIES.md).

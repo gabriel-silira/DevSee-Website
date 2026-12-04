@@ -11,6 +11,7 @@ interface Props {
   queryKeys?: readonly string[];
   preview?: boolean;
   editorialPreview?: boolean;
+  noindex?: boolean;
 }
 const {
   title,
@@ -26,7 +27,14 @@ const sharedAnchors = ["page-top", "main-content", "site-footer", ...anchors];
 <BaseLayout
   {title}
   {description}
-  page={preview || Astro.props.editorialPreview ? undefined : page}
+  page={
+    preview ||
+    Astro.props.editorialPreview ||
+    Astro.props.noindex ||
+    page.route === "notFound"
+      ? undefined
+      : page
+  }
 >
   <slot name="head" slot="head" />
   <Header slot="header" {page} anchors={sharedAnchors} {queryKeys} {preview} />

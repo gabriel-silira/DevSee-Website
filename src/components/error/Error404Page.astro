@@ -1,0 +1,241 @@
+---
+import WebsiteLayout from "@/layouts/WebsiteLayout.astro";
+import Container from "@/components/global/Container.astro";
+import GradientText from "@/components/global/GradientText.astro";
+import BrandLogo from "@/components/global/BrandLogo.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { localeFromPath } from "@/i18n/config";
+import { localizedPath } from "@/i18n/routes";
+import { t } from "@/i18n/utils";
+const locale = localeFromPath(Astro.url.pathname);
+const copy = (key: keyof typeof import("@/i18n/en").en.error) =>
+  t(locale, "error", key);
+const headline = copy("headline");
+const [before, accent, after] =
+  locale === "en" ? headline.split(/\b(see)\b/, 3) : [headline];
+---
+
+<WebsiteLayout
+  page={{ route: "notFound" }}
+  queryKeys={[]}
+  title={"404 · " + copy("title") + " — DevSee"}
+  description={copy("description")}
+>
+  <section class="lost" aria-labelledby="lost-title">
+    <Container>
+      <div class="composition">
+        <div class="scene" aria-hidden="true">
+          <div class="display">
+            <span class="digit">4</span>
+            <span class="eye">
+              <BrandLogo variant="symbol-transparent" alt="" width={210} />
+            </span>
+            <span class="digit">4</span>
+          </div>
+          <div class="indicator font-mono">
+            <span class="search">{copy("search")}</span>
+            <span class="final">{copy("lost")}</span>
+          </div>
+          <div class="beam"></div>
+        </div>
+        <div class="recovery">
+          <p class="font-mono text-eyebrow text-highlight uppercase">
+            {copy("label")}
+          </p>
+          <h1 id="lost-title" class="font-display text-h1">
+            {accent ? (
+              <>
+                {before}
+                <GradientText>{accent}</GradientText>
+                {after}
+              </>
+            ) : (
+              before
+            )}
+          </h1>
+          <p class="description text-body-lg text-secondary">
+            {copy("description")}
+          </p>
+          <div class="actions">
+            <Button href={localizedPath(locale, "home")}>{copy("home")}</Button>
+            <Button href={localizedPath(locale, "roadmap")} variant="outline">
+              {t(locale, "actions", "roadmap")}
+            </Button>
+          </div>
+          <nav aria-label={copy("more")} class="places">
+            {(["features", "devlogs", "about"] as const).map((route) => (
+              <TextLink href={localizedPath(locale, route)}>
+                {route === "features"
+                  ? copy("features")
+                  : t(locale, "navigation", route)}
+              </TextLink>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </Container>
+  </section>
+</WebsiteLayout>
+<style>
+  .lost {
+    background: var(--background-image-ambient);
+    padding-block: clamp(var(--space-8), 6vw, var(--space-20));
+    overflow-wrap: anywhere;
+  }
+  .composition {
+    display: grid;
+    align-items: center;
+    gap: clamp(var(--space-6), 6vw, var(--space-20));
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene {
+    --scan-time: 2.2s;
+    isolation: isolate;
+    position: relative;
+    background-color: var(--color-surface);
+    background-image:
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px),
+      linear-gradient(var(--color-border) 1px, transparent 1px),
+      radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--color-accent) 15%, transparent),
+        transparent 66%
+      );
+    background-size:
+      24px 24px,
+      24px 24px,
+      100% 100%;
+    border: 1px solid var(--color-border-elevated);
+    border-radius: var(--radius-lg);
+    padding: clamp(var(--space-4), 4vw, var(--space-10));
+    overflow: hidden;
+  }
+  .display {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1.45fr) 1fr;
+    align-items: center;
+    text-align: center;
+    line-height: 1;
+  }
+  .digit {
+    font: 650 clamp(2.25rem, 10vw, 8rem)/1 var(--font-display);
+    color: var(--color-foreground);
+  }
+  .eye {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+  }
+  .eye :global(img) {
+    width: 100% !important;
+  }
+  .indicator {
+    position: relative;
+    border-top: 1px solid var(--color-border-elevated);
+    padding-block-start: var(--space-3);
+    color: var(--color-secondary);
+    font-size: var(--text-technical);
+    display: grid;
+  }
+  .indicator > span {
+    grid-area: 1/1;
+  }
+  .search {
+    opacity: 0;
+  }
+  .beam {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: var(--background-image-brand-full);
+    box-shadow: 0 2px 20px var(--color-accent-secondary);
+    opacity: 0;
+    pointer-events: none;
+  }
+  h1 {
+    margin-block: var(--space-3) var(--space-4);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .description {
+    max-width: 42ch;
+  }
+  .actions,
+  .places {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    flex-wrap: wrap;
+    margin-block-start: var(--space-6);
+  }
+  .places {
+    margin-block-start: var(--space-2);
+  }
+  @media (min-width: 58rem) {
+    .composition {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .beam {
+      animation: sweep var(--scan-time) ease-out both;
+    }
+    .digit {
+      animation: resolve var(--scan-time) ease-out both;
+    }
+    .search {
+      animation: search var(--scan-time) steps(1, end) both;
+    }
+    .final {
+      animation: final var(--scan-time) steps(1, end) both;
+    }
+  }
+  @keyframes sweep {
+    0% {
+      top: 10%;
+      opacity: 0;
+    }
+    14% {
+      opacity: 1;
+    }
+    59% {
+      top: 76%;
+      opacity: 1;
+    }
+    81%,
+    100% {
+      top: 88%;
+      opacity: 0;
+    }
+  }
+  @keyframes resolve {
+    0%,
+    55% {
+      opacity: 0.56;
+    }
+    77%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes search {
+    0% {
+      opacity: 1;
+    }
+    60%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes final {
+    0% {
+      opacity: 0;
+    }
+    60%,
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

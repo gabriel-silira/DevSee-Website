@@ -1,6 +1,6 @@
 # Development progress
 
-Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **15/20**.
+Visual planning: complete (10 page types, 11 Home sections). Technical architecture: approved. Workspace and documentation: organized. Hosting: pending decision. Deployment: not started. Implementation: **16/20**.
 
 ## Stage 00 — Workspace & Asset Organization
 
@@ -27,7 +27,7 @@ Complete stages in order. After each stage record date, files, commands/results,
 | 13 | Internal | DevLogs and DevLog Article | MDX collections, drafts excluded, search/filter, TOC, keyboard/media, related published only. | Technically complete · visual and editorial approval pending |
 | 14 | Internal | Changelog | App only, verified records, native version index and populated categories. | Technically complete · visual and content approval pending |
 | 15 | Internal | About | Approved C/A, real identity, story and values, links and CTA. | Technically complete · visual and editorial approval pending |
-| 16 | Internal | Legal and Error 404 | Shared template, clearly draft legal content until approval; 404 lost signal, keyboard nav and noindex. | Not started |
+| 16 | Internal | Legal and Error 404 | Shared template, clearly draft legal content until approval; 404 lost signal, keyboard nav and noindex. | Technically complete · visual and legal approval pending |
 | 17 | Infrastructure | Supabase and Waitlist | Approved provider/environment first; secure server endpoints, private schema, tests for tokens/duplicates/opt-out; no live email without approval. | Not started |
 | 18 | Infrastructure | Content, assets and SEO | Verified assets, translated published articles, approved legal texts, metadata/sitemap/RSS/canonical; real domain when chosen. | Not started |
 | 19 | Infrastructure | Tests and optimization | Build, typecheck, Vitest, Playwright, accessibility/manual checks, Lighthouse, video/device tests; report failures. | Not started |
@@ -96,3 +96,7 @@ Etapa tecnicamente concluída. Dez páginas estáticas, marco atual baseado no R
 ## Etapa 15 — Sobre
 
 Etapa tecnicamente concluída, com 12 rotas estáticas e 39 testes. A Home mantém 11/11 seções. Progresso do site **15/20**. A página Sobre aguarda aprovação visual e editorial. A etapa 16 depende de autorização. [Relatório e evidências](STAGE_15_REPORT.md).
+
+## Etapa 16 — Documentação legal e 404
+
+Etapa tecnicamente concluída, com 16 rotas de conteúdo e dois documentos de erro. O site chega a **16/20**. A aprovação jurídica e visual permanece pendente. A inscrição continua fechada e a etapa 17 aguarda autorização. [Relatório e evidências](STAGE_16_REPORT.md).

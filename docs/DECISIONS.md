@@ -93,3 +93,7 @@ O marco público do Roadmap continua `v0.1`. A tag `v0.1.0` e o pacote `0.1.0+1`
 ## Etapa 15 — Sobre
 
 A página institucional combina os fatos verificados do protótipo com textos sobre a intenção do produto. As ilustrações aprovadas representam os três públicos. O fundador mantém a lâmpada abstrata e o perfil confirmado. A WebNest aparece como marca de desenvolvimento do fundador. A página direciona a Roadmap, DevLogs, Changelog e Waitlist sem alterar a disponibilidade editorial ou o cadastro.
+
+## Etapa 16 — Documentação legal e 404
+
+A publicação legal usa fatos em revisão até que exista documento efetivo com versão, aprovação e vigência. O erro 404 preserva a URL desconhecida e a resposta real no fallback Astro. A hospedagem futura precisa selecionar o documento localizado apropriado com status 404.

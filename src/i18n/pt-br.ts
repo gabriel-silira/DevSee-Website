@@ -92,6 +92,34 @@ export const ptBR = {
       "Queremos criar um espaço onde um projeto de software e um experimento de hardware possam conviver e onde as pessoas por trás deles possam trocar o que aprenderam.",
     more: "Saiba mais sobre o DevSee",
   },
+  legal: {
+    eyebrow: "Transparência e confiança",
+    contents: "Nesta página",
+    scope: "Site e lista de espera",
+    draft: "Rascunho",
+    underReview: "Em revisão",
+    approved: "Aprovado",
+    effective: "Em vigor",
+    effectiveDate: "Data de vigência",
+    modifiedDate: "Última atualização",
+    version: "Versão",
+    review:
+      "Esta página descreve o site atual enquanto o documento definitivo é preparado.",
+    internal: "Prévia de desenvolvimento. Uso interno para revisão.",
+    other: "Documento relacionado",
+  },
+  error: {
+    title: "Página não encontrada",
+    label: "Erro 404 · Página não encontrada",
+    headline: "Não conseguimos encontrar essa página.",
+    description:
+      "A página que você procura pode ter mudado de endereço ou deixado de existir. Ainda há muito para descobrir.",
+    search: "Buscando sinal",
+    lost: "Sinal perdido",
+    home: "Voltar ao início",
+    features: "Explorar recursos",
+    more: "Mais para explorar",
+  },
   common: {
     site: "Site do DevSee",
     optional: "Opcional",
@@ -273,7 +301,7 @@ export const ptBR = {
     consent:
       "Aceito receber por e-mail novidades da DevSee e possíveis convites para o beta.",
     privacy:
-      "As informações de privacidade estarão disponíveis antes da abertura das inscrições.",
+      "As informações definitivas sobre privacidade estarão disponíveis antes da abertura das inscrições.",
     unavailable:
       "As inscrições para a lista de espera ainda não estão abertas.",
     initial: "Comece pelo seu endereço de e-mail.",

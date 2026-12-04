@@ -298,13 +298,13 @@ test("localized formatting is independent of host time zone", () => {
   assert.equal(formatNumber("en", 1234.5), "1,234.5");
   assert.equal(formatNumber("pt-br", 1234.5), "1.234,5");
 });
-test("planned routes are addressable contracts, only real counterparts are linked", () => {
+test("legal routes are available in both languages and error pages remain outside normal routes", () => {
   for (const route of ["privacy", "terms"]) {
     assert.equal(localizedPath("pt-br", route), "/pt-br/" + route);
-    assert.equal(publishedPath("en", { route }), undefined);
+    assert.equal(publishedPath("en", { route }), "/" + route);
     assert.deepEqual(switchDestination("pt-br", { route }), {
-      href: "/pt-br/",
-      equivalent: false,
+      href: "/pt-br/" + route,
+      equivalent: true,
     });
   }
   assert.equal(publishedPath("en", { route: "notFound" }), undefined);
@@ -376,7 +376,7 @@ test("shared navigation resolves localized destinations and current sections", (
     assert.equal(home.current, "page");
     for (const route of ["privacy", "terms"]) {
       const item = navigationItem(route, locale, { route: "home" });
-      assert.equal(item.href, undefined);
+      assert.equal(item.href, localizedPath(locale, route));
       assert.equal(item.current, undefined);
       assert.equal(item.label, t(locale, "navigation", route));
     }
@@ -419,7 +419,9 @@ test("footer and CTA share availability and approved destinations", () => {
               id === "roadmap" ||
               id === "devlogs" ||
               id === "changelog" ||
-              id === "about"
+              id === "about" ||
+              id === "privacy" ||
+              id === "terms"
             ? localizedPath(locale, id)
             : external[id],
       );
@@ -548,7 +550,7 @@ test("Waitlist navigation is independent of registration", () => {
     );
     assert.equal(
       navigationItem("privacy", locale, { route: "home" }).href,
-      undefined,
+      localizedPath(locale, "privacy"),
     );
   }
 });

@@ -21,6 +21,17 @@ export default defineConfig({
         "astro:config:setup": ({ command, injectRoute }) => {
           if (command !== "dev") return;
           for (const prefix of ["", "/pt-br"]) {
+            for (const pattern of [
+              "/legal-preview/privacy",
+              "/legal-preview/terms",
+              ...["draft", "underReview", "approved", "effective"].map(
+                (state) => "/legal-preview/examples/" + state,
+              ),
+            ])
+              injectRoute({
+                pattern: prefix + pattern,
+                entrypoint: "./src/dev/legal.astro",
+              });
             for (const suffix of ["", "/sample"])
               injectRoute({
                 pattern: prefix + "/changelog-preview" + suffix,

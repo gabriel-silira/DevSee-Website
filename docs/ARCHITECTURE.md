@@ -108,3 +108,7 @@ O Release Center é gerado em Astro a partir de `src/data/changelog.ts`. Duas ro
 ## Etapa 15 — Sobre
 
 As duas rotas About usam `components/about/AboutPage.astro` e WebsiteLayout. O HTML estático combina a narrativa institucional com os componentes já usados na Home para públicos, criadores, identidade e CTA. A ordem dos valores está em `data/values.ts`. A página usa os dados de marco e os destinos localizados existentes.
+
+## Etapa 16 — Documentação legal e 404
+
+Quatro rotas legais reutilizam LegalDocument e o modelo bilíngue validado em `src/data/legal.ts`. O fallback Astro usa `404.html`. A composição portuguesa também gera `pt-br/404/index.html` para seleção manual ou uso pela hospedagem que puder responder com status 404 preservando a URL solicitada.

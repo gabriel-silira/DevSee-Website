@@ -31,3 +31,7 @@ As rotas oficiais `/changelog` e `/pt-br/changelog` usam títulos e descrições
 ## Etapa 15 — Sobre
 
 About e Sobre possuem título e descrição localizados, uma H1 e links para páginas implementadas. Usam a política comum de canonical e alternates condicionada ao domínio público. A atribuição pública limita-se aos perfis aprovados. A revisão abrangente de domínio, SEO e compartilhamento continua na etapa 18.
+
+## Etapa 16 — Documentação legal e 404
+
+Documentos legais provisórios e respostas 404 recebem noindex, sem canonical nem alternates de cabeçalho. A etapa 18 deve incluir no sitemap apenas documentos legais efetivos que estiverem autorizados para indexação. A etapa 20 valida os status HTTP e a apresentação localizada na infraestrutura final.
