@@ -16,7 +16,7 @@ const features = publishedPath(locale, { route: "features" });
 
 <section
   data-explorer
-  class="py-section border-t border-border"
+  class="explorer py-section border-t border-border"
   aria-labelledby="versions-title"
 >
   <h2 id="versions-title" class="text-h2 font-display">
@@ -51,50 +51,66 @@ const features = publishedPath(locale, { route: "features" });
         >
       )[m.id];
       return (
-        <article
-          id={m.version}
-          class="panel rounded-lg bg-surface border border-border"
-          aria-labelledby={"detail-" + m.id}
-        >
-          <div class="panel-content">
-            <div class="panel-intro">
-              <div class="flex flex-wrap gap-2">
-                <VersionBadge version={m.version} />
-                <StatusBadge status={m.status} {locale} />
-              </div>
-              <h3 class="font-display text-h3" id={"detail-" + m.id}>
-                {t(locale, "roadmap", m.id)}
-              </h3>
-              <p class="text-body-lg">{t(locale, "roadmap", `${m.id}Body`)}</p>
-            </div>
-            <div class="panel-detail">
-              <h4 class="font-semibold">{t(locale, "path", "scope")}</h4>
-              <p class="text-secondary">
-                {t(locale, "roadmap", `${m.id}Scope`)}
-              </p>
-              {note && <p class="text-secondary">{t(locale, "path", note)}</p>}
-            </div>
-            {links.length > 0 && (
-              <div class="panel-detail">
-                <h4 class="font-semibold">{t(locale, "path", "features")}</h4>
-                <div class="flex flex-wrap gap-x-4 gap-y-2">
-                  {links.map((x) => (
-                    <TextLink href={features + "#" + x.id}>
-                      {x.key === "explore"
-                        ? t(locale, "experience", "discover")
-                        : t(locale, "features", x.key)}
-                    </TextLink>
-                  ))}
+        <>
+          <span class="version-anchor" id={m.version} aria-hidden="true"></span>
+          <article
+            data-version={m.version}
+            class="panel rounded-lg bg-surface border border-border"
+            aria-labelledby={"detail-" + m.id}
+          >
+            <div class="panel-content">
+              <div class="panel-intro">
+                <div class="flex flex-wrap gap-2">
+                  <VersionBadge version={m.version} />
+                  <StatusBadge status={m.status} {locale} />
                 </div>
+                <h3 class="font-display text-h3" id={"detail-" + m.id}>
+                  {t(locale, "roadmap", m.id)}
+                </h3>
+                <p class="text-body-lg">
+                  {t(locale, "roadmap", `${m.id}Body`)}
+                </p>
               </div>
-            )}
-          </div>
-        </article>
+              <div class="panel-detail">
+                <h4 class="font-semibold">{t(locale, "path", "scope")}</h4>
+                <p class="text-secondary">
+                  {t(locale, "roadmap", `${m.id}Scope`)}
+                </p>
+                {note && (
+                  <p class="text-secondary">{t(locale, "path", note)}</p>
+                )}
+              </div>
+              {links.length > 0 && (
+                <div class="panel-detail">
+                  <h4 class="font-semibold">{t(locale, "path", "features")}</h4>
+                  <div class="flex flex-wrap gap-x-4 gap-y-2">
+                    {links.map((x) => (
+                      <TextLink href={features + "#" + x.id}>
+                        {x.key === "explore"
+                          ? t(locale, "experience", "discover")
+                          : t(locale, "features", x.key)}
+                      </TextLink>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        </>
       );
     })}
   </div>
 </section>
 <style>
+  .explorer {
+    position: relative;
+  }
+  .version-anchor {
+    position: absolute;
+    inset-block-start: var(--space-section);
+    inset-inline-start: 0;
+    scroll-margin-block-start: var(--space-10);
+  }
   .choices {
     margin-block: var(--space-6);
   }
@@ -143,8 +159,8 @@ const features = publishedPath(locale, { route: "features" });
     .panels[data-ready] > .panel[data-selected] {
       display: block;
     }
-    .panels:not([data-ready]) > .panel:target,
-    .panels:not([data-ready]):not(:has(:target)) > .panel:first-child {
+    .panels:not([data-ready]) > .version-anchor:target + .panel,
+    .panels:not([data-ready]):not(:has(:target)) > .panel:first-of-type {
       display: block;
     }
   }
@@ -158,8 +174,13 @@ const features = publishedPath(locale, { route: "features" });
     const sync = () => {
       const selected = selectedVersion(location.hash);
       panels.dataset.ready = "";
-      for (const panel of panels.children)
-        panel.toggleAttribute("data-selected", panel.id === selected);
+      for (const panel of panels.querySelectorAll<HTMLElement>(
+        "[data-version]",
+      ))
+        panel.toggleAttribute(
+          "data-selected",
+          panel.dataset.version === selected,
+        );
       for (const a of anchors) {
         if (a.hash === "#" + selected)
           a.setAttribute("aria-current", "location");
