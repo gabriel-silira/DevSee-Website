@@ -34,7 +34,7 @@ for (const locale of ["en", "pt-br"]) {
   );
   test(
     locale +
-      " About includes localized metadata, approved values and audience illustrations",
+      " About includes localized metadata, approved values and audience cards",
     () => {
       assert.ok(
         page.includes(
@@ -55,8 +55,12 @@ for (const locale of ["en", "pt-br"]) {
         assert.ok(page.includes(t(locale, "institution", id)));
         assert.ok(page.includes(t(locale, "institution", id + "Body")));
       }
-      for (const id of audiences)
-        assert.ok(page.includes(t(locale, "audiences", id + "Alt")));
+      for (const id of audiences) {
+        assert.ok(page.includes(t(locale, "audiences", id)));
+        assert.ok(page.includes(t(locale, "audiences", id + "Body")));
+      }
+      for (const icon of ["code-xml", "microchip", "book-open"])
+        assert.ok(page.includes("lucide-" + icon));
     },
   );
   test(

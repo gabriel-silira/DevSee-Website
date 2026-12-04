@@ -427,18 +427,12 @@ export const ptBR = {
     developers: "Desenvolvedores",
     developersBody:
       "Crie software, compartilhe código e conheça outras formas de resolver problemas com quem também gosta de desenvolver.",
-    developersAlt:
-      "Ilustração de uma pessoa com fones de ouvido programando em uma estação com luz roxa.",
     makers: "Makers",
     makersBody:
       "Tire ideias do papel com eletrônica, robótica e hardware. Experimente, monte e teste na bancada.",
-    makersAlt:
-      "Ilustração de uma pessoa conectando fios de um pequeno robô com rodas em uma bancada iluminada de azul.",
     learners: "Aprendizes",
     learnersBody:
       "Explore novas tecnologias, registre o que aprendeu e acompanhe as descobertas de quem também está aprendendo.",
-    learnersAlt:
-      "Ilustração de uma pessoa tomando notas ao lado de livros de programação e um notebook, sob luz verde-menta.",
   },
   features: {
     eyebrow: "A EXPERIÊNCIA DEVSEE",

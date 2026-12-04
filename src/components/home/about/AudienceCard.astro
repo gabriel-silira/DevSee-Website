@@ -1,8 +1,7 @@
 ---
-import { Image } from "astro:assets";
-import developers from "@/assets/images/developers.webp";
-import makers from "@/assets/images/makers.webp";
-import learners from "@/assets/images/learners.webp";
+import BookOpen from "@lucide/astro/icons/book-open";
+import CodeXml from "@lucide/astro/icons/code-xml";
+import Microchip from "@lucide/astro/icons/microchip";
 import type { Audience } from "@/data/home-sections";
 import type { Locale } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -11,35 +10,37 @@ interface Props {
   locale: Locale;
 }
 const { audience, locale } = Astro.props;
-const images = { developers, makers, learners };
+const icons = { developers: CodeXml, makers: Microchip, learners: BookOpen };
+const Icon = icons[audience];
 ---
 
 <article class:list={["audience", audience]}>
-  <Image
-    src={images[audience]}
-    alt={t(locale, "audiences", `${audience}Alt`)}
-    widths={[320, 480, 640, 800]}
-    sizes="(min-width: 86rem) 411px, (min-width: 48rem) 32vw, (min-width: 34rem) 30rem, 90vw"
-    format="webp"
-    loading="lazy"
-    decoding="async"
-  />
-  <div class="p-card">
-    <h3 class="font-display text-h3">{t(locale, "audiences", audience)}</h3>
-    <p class="mt-2 text-secondary">
-      {t(locale, "audiences", `${audience}Body`)}
-    </p>
+  <div class="card-heading">
+    <span class="symbol" aria-hidden="true">
+      <Icon size={22} />
+    </span>
+    <h3 class="font-display text-h4">{t(locale, "audiences", audience)}</h3>
   </div>
+  <p class="text-secondary">{t(locale, "audiences", `${audience}Body`)}</p>
 </article>
 <style>
   .audience {
     --ink: var(--color-accent);
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
     min-width: 0;
-    overflow: hidden;
+    padding: var(--space-card);
     overflow-wrap: anywhere;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    background:
+      radial-gradient(
+        ellipse 80% 95% at 0% 0%,
+        color-mix(in srgb, var(--ink) 16%, transparent),
+        transparent
+      ),
+      var(--color-surface);
   }
   .makers {
     --ink: var(--color-accent-secondary);
@@ -47,13 +48,36 @@ const images = { developers, makers, learners };
   .learners {
     --ink: var(--color-highlight);
   }
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
+  .card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
-  h3 {
-    border-inline-start: 3px solid var(--ink);
-    padding-inline-start: var(--space-3);
+  .symbol {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--space-10);
+    block-size: var(--space-10);
+    border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--ink) 18%, var(--color-surface));
+    color: color-mix(in srgb, var(--ink) 82%, var(--color-foreground));
+  }
+  @media (48rem <= width < 64rem) {
+    .audience {
+      padding: var(--space-4);
+    }
+    .card-heading {
+      gap: var(--space-2);
+    }
+    h3 {
+      font-size: var(--text-body);
+    }
+    .symbol {
+      inline-size: var(--space-8);
+      block-size: var(--space-8);
+    }
   }
 </style>

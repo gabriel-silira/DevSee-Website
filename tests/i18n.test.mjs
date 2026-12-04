@@ -490,7 +490,9 @@ test("About and Core Features use ordered, localized card content", () => {
       ["features", features],
     ])
       for (const id of items)
-        for (const suffix of ["", "Body", "Alt"])
+        for (const suffix of group === "audiences"
+          ? ["", "Body"]
+          : ["", "Body", "Alt"])
           assert.ok(t(locale, group, id + suffix).trim());
     assert.equal(
       navigationItem("features", locale, { route: "home" }).href,

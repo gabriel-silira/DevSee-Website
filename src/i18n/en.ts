@@ -421,18 +421,12 @@ export const en = {
     developers: "Developers",
     developersBody:
       "Build software, share code, discover new approaches, and connect with people who love creating digital experiences.",
-    developersAlt:
-      "Illustration of a programmer wearing headphones at a purple-lit workstation.",
     makers: "Makers",
     makersBody:
       "Bring ideas to life through electronics, robotics, hardware, and hands-on experimentation.",
-    makersAlt:
-      "Illustration of a maker wiring a small wheeled robot at a blue-lit workbench.",
     learners: "Learners",
     learnersBody:
       "Explore new technologies, document your progress, and learn from the journeys of others.",
-    learnersAlt:
-      "Illustration of a learner taking notes beside programming books and a laptop in mint light.",
   },
   features: {
     eyebrow: "THE DEVSEE EXPERIENCE",
