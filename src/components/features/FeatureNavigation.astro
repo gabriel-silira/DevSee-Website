@@ -1,4 +1,9 @@
 ---
+import Folder from "@lucide/astro/icons/folder";
+import GitBranch from "@lucide/astro/icons/git-branch";
+import Code from "@lucide/astro/icons/code";
+import Compass from "@lucide/astro/icons/compass";
+import Users from "@lucide/astro/icons/users";
 import Container from "@/components/global/Container.astro";
 import { experiences } from "@/data/home-sections";
 import type { Locale } from "@/i18n/config";
@@ -7,49 +12,82 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const icons = {
+  projects: Folder,
+  devlogs: GitBranch,
+  code: Code,
+  explore: Compass,
+  community: Users,
+};
 ---
 
 <nav data-feature-nav aria-label={t(locale, "experience", "nav")}>
   <Container>
     <ul>
-      {experiences.map(({ id, key }) => (
-        <li>
-          <a href={"#" + id}>
-            {key === "explore"
-              ? t(locale, "experience", "discover")
-              : t(locale, "features", key)}
-          </a>
-        </li>
-      ))}
+      {experiences.map(({ id, key }) => {
+        const Icon = icons[key];
+        return (
+          <li>
+            <a href={"#" + id}>
+              <Icon size={19} aria-hidden="true" />
+              <span>
+                {key === "explore"
+                  ? t(locale, "experience", "discover")
+                  : t(locale, "features", key)}
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </Container>
 </nav>
 <style>
   nav {
+    padding-block: var(--space-3);
     background: var(--color-page);
-    border-block: 1px solid var(--color-border);
     z-index: calc(var(--layer-navigation) - 1);
   }
   ul {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-2);
-    padding-block: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  li {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    max-inline-size: 13rem;
+  }
+  li:has(a[href="#code-sharing"]) {
+    flex-basis: 11rem;
   }
   a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: var(--target-size);
-    padding-inline: var(--space-4);
-    border: 1px solid var(--color-border-interactive);
+    justify-content: center;
+    gap: var(--space-2);
+    block-size: 100%;
+    min-block-size: var(--target-size);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-surface);
     color: var(--color-foreground);
+    font-size: var(--text-body-sm);
     font-weight: 600;
     overflow-wrap: anywhere;
   }
+  a :global(svg) {
+    flex: none;
+    color: var(--color-secondary);
+  }
   a:hover {
-    border-color: var(--color-accent);
+    border-color: var(--color-border-interactive);
+    background: var(--color-elevated);
   }
   a[aria-current] {
     border-color: var(--color-accent);
@@ -58,9 +96,40 @@ const { locale } = Astro.props;
       var(--color-accent) 12%,
       var(--color-surface)
     );
-    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.25em;
+  }
+  a[aria-current] :global(svg) {
+    color: var(--color-accent);
+  }
+  @media (max-width: 27rem) {
+    li {
+      flex-basis: 7.5rem;
+    }
+    li:has(a[href="#code-sharing"]) {
+      flex-basis: 100%;
+      max-inline-size: none;
+    }
+  }
+  @media (48rem <= width < 65rem) {
+    a {
+      flex-direction: column;
+      text-align: center;
+      padding-inline: var(--space-2);
+    }
+  }
+  @media (min-width: 48rem) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(
+          2,
+          minmax(0, 1fr)
+        );
+      gap: var(--space-3);
+    }
+    li {
+      max-inline-size: none;
+    }
   }
   @media (min-width: 60rem) and (min-height: 36rem) {
     nav {
