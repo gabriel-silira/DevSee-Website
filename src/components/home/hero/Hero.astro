@@ -155,11 +155,16 @@ const pending = t(locale, "shell", "unavailable");
   .handset {
     position: relative;
     width: min(100%, 65vw, 16rem);
-    transform-style: preserve-3d;
+    isolation: isolate;
+  }
+  /* Rotate both faces together, but paint the screen above the entire 3D chassis. */
+  .chassis,
+  .handset :global(.device) {
     transform: perspective(80rem) translateX(0) rotateZ(5deg) rotateY(-17deg)
       scale(1);
   }
   .chassis {
+    z-index: 0;
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
@@ -275,7 +280,7 @@ const pending = t(locale, "shell", "unavailable");
   }
   .hero :global(.device) {
     width: 100%;
-    transform: translateZ(0.1px);
+    z-index: 1;
     box-shadow:
       inset 2px 0 3px var(--color-accent),
       inset -2px 0 3px var(--color-highlight);
@@ -459,7 +464,8 @@ const pending = t(locale, "shell", "unavailable");
     .showcase::before {
       animation: dawn 1.65s var(--ease-entrance) backwards;
     }
-    .handset {
+    .chassis,
+    .handset :global(.device) {
       animation: focus-device 1.65s cubic-bezier(0.22, 0.62, 0.24, 1) backwards;
     }
     .rail {
